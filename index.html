@@ -802,7 +802,7 @@ function renderList() {
   $("locate").disabled = people.length >= MAX_PEOPLE || locating;
   if (!result && !anim.running) setHud(people.length >= 2 ? `Where should ${people.length} friends meet?` : "Add at least two people", "");
 }
-function refresh() { updateUnits(); renderList(); syncMarkers(); save(); }
+function refresh() { updateUnits(); renderList(); syncMarkers(); save(); if ($("panel").classList.contains("compact")) renderSummary(); }
 
 // Usage events for GoatCounter (no personal data: never names or locations)
 function track(name, title) {
@@ -2834,6 +2834,7 @@ async function planShare() {
 function renderPlanBar(msg) {
   const bar = $("planbar");
   renderGroups();
+  setTimeout(() => { try { layoutMode(); } catch (e) {} }, 0);
   $("invite-row").hidden = !!plan;
   if (!plan) { bar.hidden = true; bar.textContent = ""; return; }
   bar.hidden = false;
@@ -2847,7 +2848,8 @@ function renderPlanBar(msg) {
     action = `<p class="pb-hint">${plan.hostKey ? "Add yourself so you can vote." : "You're invited to plan where to meet. Add your name to join."}</p>
       <form class="pb-form" id="pb-join"><input id="pb-name" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><button class="primary">Join</button></form>`;
   } else if (me && me.lat == null) {
-    action = `<p class="pb-hint">Now add where you're coming from: tap <b>Use my location</b> or search an address below.</p>`;
+    action = `<p class="pb-hint">Now add where you're coming from:</p>
+      <div class="pb-btns"><button class="primary" id="pb-locate">📍 Use my location</button><button id="pb-search">Search my address</button></div>`;
   } else if (d.locked) {
     action = `<p class="pb-hint">Plan locked in. See the details under the map results.</p>`;
   } else {
@@ -2860,6 +2862,8 @@ function renderPlanBar(msg) {
 document.addEventListener("click", (e) => {
   const t = e.target;
   if (t.closest("#pb-share")) return planShare();
+  if (t.closest("#pb-locate")) { $("locate").click(); return; }
+  if (t.closest("#pb-search")) { editingSetup = true; layoutMode(); if (typeof setSheet === "function") setSheet("full"); setTimeout(() => $("q").focus(), 50); return; }
   if (t.closest("#pb-leave")) return planLeave();
   const me = t.closest("#planbar button[data-me]");
   if (me) { if (me.dataset.me) planChooseMe(me.dataset.me); else { plan.meId = null; plan.choseNone = true; renderPlanBar(); } return; }
@@ -2997,10 +3001,12 @@ function renderSummary() {
 }
 const setHidden = (el, v) => { if (el.hidden !== v) el.hidden = v; }; // avoid re-triggering the observer
 function layoutMode() {
-  const compact = hasResults() && !editingSetup && !REEL;
+  // keep setup open for someone in a group plan who still needs to add their location
+  const needsLocation = !!(plan && plan.meId && planMe() && planMe().lat == null);
+  const compact = hasResults() && !editingSetup && !REEL && !needsLocation;
   if ($("panel").classList.contains("compact") !== compact) $("panel").classList.toggle("compact", compact);
   setHidden($("summary"), !compact);
-  if (compact && !$("summary").firstChild) renderSummary();
+  if (compact) renderSummary();
   applyTabs();
 }
 document.addEventListener("click", (e) => {
