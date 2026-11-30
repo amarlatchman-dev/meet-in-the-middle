@@ -203,6 +203,16 @@ jobs:
           aws s3 cp upload/index.json "s3://$R2_BUCKET/index.json" --endpoint-url "$EP" \
             --content-type application/json --cache-control "public, max-age=600"
           echo "R2_READY=1" >> "$GITHUB_ENV"
+          echo "Regions now in R2:"; aws s3 cp "s3://$R2_BUCKET/index.json" - --endpoint-url "$EP" | python3 -c "import json,sys; d=json.load(sys.stdin); [print(' ', r['id'], round(r['bytes']/1e6,1), 'MB') for r in d['regions']]"
+
+      - name: Check the tiles are readable from the website
+        if: env.R2_READY == '1'
+        run: |
+          for base in https://tiles.halfwise.app; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$base/index.json")
+            cors=$(curl -s -D - -o /dev/null -H "Origin: https://halfwise.app" "$base/index.json" | grep -i "access-control-allow-origin" | tr -d '\r')
+            echo "$base/index.json -> HTTP $code; CORS: ${cors:-none}"
+          done
 
       - name: Keep tiles on the run (when R2 is not set up)
         if: env.R2_READY != '1'

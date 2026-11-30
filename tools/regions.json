@@ -40,5 +40,11 @@
   {"id": "louisiana", "name": "Louisiana", "path": "north-america/us/louisiana", "metros": "New Orleans", "bbbike": ["NewOrleans"]},
   {"id": "alabama", "name": "Alabama", "path": "north-america/us/alabama", "metros": "Birmingham"},
   {"id": "antigua-and-barbuda", "name": "Antigua and Barbuda", "path": "central-america/antigua-and-barbuda", "metros": "St. John's", "overpass_bbox": "16.90,-62.40,17.80,-61.60"},
-  {"id": "greater-london", "name": "London", "path": "europe/united-kingdom/england/greater-london", "metros": "London", "bbbike": ["London"], "step": 0.25}
+  {"id": "greater-london", "name": "London", "path": "europe/united-kingdom/england/greater-london", "metros": "London", "bbbike": ["London"], "step": 0.25},
+  {"id": "greater-manchester", "name": "Greater Manchester", "path": "europe/united-kingdom/england/greater-manchester", "metros": "Manchester", "bbbike": ["Manchester"], "step": 0.25},
+  {"id": "west-midlands", "name": "West Midlands", "path": "europe/united-kingdom/england/west-midlands", "metros": "Birmingham", "bbbike": ["Birmingham"], "step": 0.25},
+  {"id": "west-yorkshire", "name": "West Yorkshire", "path": "europe/united-kingdom/england/west-yorkshire", "metros": "Leeds, Bradford", "bbbike": ["Leeds"], "step": 0.25},
+  {"id": "merseyside", "name": "Merseyside", "path": "europe/united-kingdom/england/merseyside", "metros": "Liverpool", "bbbike": ["Liverpool"], "step": 0.25},
+  {"id": "bristol", "name": "Bristol", "path": "europe/united-kingdom/england/bristol", "metros": "Bristol", "bbbike": ["Bristol"], "step": 0.25},
+  {"id": "scotland", "name": "Scotland", "path": "europe/united-kingdom/scotland", "metros": "Glasgow, Edinburgh", "bbbike": ["Glasgow", "Edinburgh"]}
 ]
