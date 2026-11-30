@@ -68,7 +68,7 @@ button { cursor: pointer; }
 
 h1 { font: 700 26px/1.05 var(--f-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 h1 span { color: var(--accent); }
-.lede { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.lede { display: none; }
 .label { font: 600 11px/1 var(--f-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
@@ -260,9 +260,71 @@ td small { display: block; color: var(--muted); font-size: 11px; }
 .site-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; }
 .site-foot a { color: var(--muted); text-decoration: none; }
 .site-foot a:hover { color: var(--text); text-decoration: underline; }
-.site-foot .privacy-note { flex-basis: 100%; margin: 0 0 4px; color: var(--muted); line-height: 1.4; }
-.site-foot .privacy-note a { text-decoration: underline; }
-.site-foot .copy { flex-basis: 100%; color: var(--muted); opacity: .7; }
+.site-foot .copy { color: var(--muted); opacity: .7; }
+/* --- compact layout (phase 1) --- */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.menu-wrap { position: relative; }
+#menu-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--text); font-size: 20px; line-height: 1; }
+#menu-btn[aria-expanded="true"] { border-color: var(--accent); }
+#menu-btn.signed::after { content: ""; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: #b8f24a; }
+#menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1200; width: min(300px, 80vw); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+#menu .mi { text-align: left; background: none; border: 0; padding: 6px 2px; color: var(--text); font-size: 13.5px; }
+#menu .mi:hover { color: var(--accent); }
+#menu .anim-toggle { margin: 0; color: var(--text); }
+#menu .mlinks { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 10px; }
+#menu .mlinks a { color: var(--muted); text-decoration: none; }
+#menu .mlinks a:hover { color: var(--text); }
+#menu .privacy-note { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+#menu .privacy-note a { color: var(--muted); }
+#group-save { display: none; }
+#save-row:has(form[hidden]) { display: none; }
+.opt-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.opt { display: flex; align-items: center; gap: 7px; min-width: 0; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--text); font-size: 13px; font-weight: 600; text-align: left; }
+.opt span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opt::after { content: "▾"; margin-left: auto; color: var(--muted); font-size: 11px; }
+.opt[aria-expanded="true"] { border-color: var(--accent); }
+.opt .oi { font-size: 14px; }
+.pop { margin-top: 8px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.pop .seg, .pop .chips.want, .pop .when-row { margin-top: 0; }
+.pop .seg { background: var(--panel); }
+.pop .chips.want button { background: var(--panel); }
+.pop .hint { margin: 0; }
+#summary { display: flex; align-items: center; gap: 10px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+#summary .sm-txt { min-width: 0; flex: 1; }
+#summary .sm-txt b { display: block; font-weight: 600; }
+#summary .sm-txt small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#summary button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--text); font-weight: 600; font-size: 12.5px; }
+#setup { display: flex; flex-direction: column; gap: 16px; }
+#panel.compact #setup { display: none; }
+#panel:not(.compact) #summary { display: none !important; }
+#rtabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--raise); border-radius: 10px; padding: 3px; position: sticky; top: 0; z-index: 5; }
+#rtabs button { background: none; border: 0; border-radius: 8px; padding: 8px 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+#rtabs button[aria-selected="true"] { background: #24323c; color: var(--text); }
+#rtabs button[hidden] { display: none; }
+.tab-off { display: none !important; }
+#venues, #results, #nearby { border-top: 0 !important; padding-top: 0 !important; }
+.nb-filt { background: var(--raise); border-radius: 10px; padding: 8px 10px; }
+.nb-filt summary { cursor: pointer; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; list-style: none; }
+.nb-filt summary::-webkit-details-marker { display: none; }
+.nb-filt summary::after { content: "▾"; color: var(--muted); }
+.nb-filt[open] summary::after { content: "▴"; }
+.nb-filt #nb-filt-sum { color: var(--muted); font-weight: 500; margin-left: auto; }
+.nb-filt[open] { display: flex; flex-direction: column; gap: 8px; }
+.venue { cursor: pointer; }
+.venue .vtimes, .venue .vexp { display: none; }
+.venue.open .vtimes, .venue.open .vexp { display: flex; }
+.venue .vline { font-size: 12.5px; color: #c9d6dd; }
+.venue .vline b { font: 600 12.5px var(--f-mono); color: var(--text); }
+.vact a.vdir { padding: 6px 10px; }
+.vmore { background: none; border: 1px dashed var(--line); border-radius: 10px; padding: 8px; color: var(--muted); font-size: 12.5px; }
+.vmore:hover { color: var(--text); border-color: var(--muted); }
+.vinfo { cursor: help; color: var(--muted); border: 1px solid var(--line); border-radius: 50%; width: 16px; height: 16px; display: inline-grid; place-items: center; font-size: 10px; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+.person { padding: 6px 6px 6px 10px; gap: 8px; }
+.person .avatar { width: 24px; height: 24px; font-size: 11px; }
+.person .who { display: flex; align-items: baseline; gap: 8px; }
+.person input { width: auto; min-width: 3ch; max-width: 45%; flex: 0 1 auto; field-sizing: content; }
+.person .where { flex: 1; min-width: 0; }
+@media (hover: hover) { .person .star:not(.on), .person .x { opacity: 0; transition: opacity .15s; } .person:hover .star, .person:hover .x, .person:focus-within .star, .person:focus-within .x { opacity: 1; } }
 .chips.want { margin-top: 8px; }
 .chips.want button { background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; color: var(--muted); }
 .chips.want button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1400; font-weight: 700; }
@@ -395,95 +457,120 @@ body.reel .endcard:not([hidden]) { display: flex; position: absolute; z-index: 7
 <body>
 <div id="app">
   <aside id="panel">
-    <section id="account" hidden></section>
+    <header class="top">
+      <h1>Half<span>wise</span></h1>
+      <div class="menu-wrap">
+        <button id="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="Menu and settings">⋯</button>
+        <div id="menu" hidden>
+          <section id="account" hidden></section>
+          <label class="anim-toggle"><input type="checkbox" id="anim-on" checked> Play the flood animation</label>
+          <button class="mi" id="menu-save">Save this group</button>
+          <button class="mi" id="invite">Share a one-time link</button>
+          <nav class="mlinks"><a href="about.html">How it works</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
+          <p class="privacy-note">Your people and locations stay in this browser unless you start a group plan or sign in. <a href="privacy.html">Privacy policy</a></p>
+        </div>
+      </div>
+    </header>
     <section id="planbar" hidden aria-live="polite"></section>
     <section id="groups" hidden></section>
-    <header>
-      <h1>Half<span>wise</span></h1>
-      <p class="lede">Add up to 10 starting points. Each one floods outward along the real streets, and the fairest meeting spot is where the floods meet.</p>
-    </header>
+    <div id="summary" hidden></div>
 
-    <section>
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search an address or place" autocomplete="off" aria-label="Search an address or place">
-        <ul id="suggest" hidden></ul>
-      </div>
-      <div class="places" id="places" hidden></div>
-      <div class="add-tools">
-        <button class="ghost" id="locate">Use my location</button>
-        <button class="ghost" id="pick" aria-pressed="false">Drop a pin on the map</button>
-      </div>
-    </section>
+    <div id="setup">
+      <section>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Add someone: search an address" autocomplete="off" aria-label="Search an address or place">
+          <ul id="suggest" hidden></ul>
+        </div>
+        <div class="places" id="places" hidden></div>
+        <div class="add-tools">
+          <button class="ghost" id="locate">Use my location</button>
+          <button class="ghost" id="pick" aria-pressed="false">Drop a pin</button>
+        </div>
+      </section>
 
-    <section>
-      <div class="row">
-        <span class="label">People</span>
-        <span class="label" id="count">0 / 10</span>
-      </div>
-      <ul id="people"></ul>
-      <div class="save-row" id="save-row" hidden>
-        <button class="ghost" id="group-save">Save this group</button>
-        <form class="save-form" id="group-save-form" hidden><input id="group-name" maxlength="30" placeholder="Name it, e.g. Friday crew" aria-label="Group name"><button>Save</button></form>
-      </div>
+      <section>
+        <div class="row">
+          <span class="label">People</span>
+          <span class="label" id="count">0 / 10</span>
+        </div>
+        <ul id="people"></ul>
+        <div class="save-row" id="save-row" hidden>
+          <button class="ghost" id="group-save">Save this group</button>
+          <form class="save-form" id="group-save-form" hidden><input id="group-name" maxlength="30" placeholder="Name it, e.g. Friday crew" aria-label="Group name"><button>Save</button></form>
+        </div>
+        <div class="join-banner" id="join" hidden></div>
+        <div class="example-chip" id="example" hidden>Example group. Add someone to replace it, or <button id="clear">clear it</button>.</div>
+      </section>
+
+      <section class="opts">
+        <div class="opt-row" role="group" aria-label="Plan options">
+          <button class="opt" data-pop="want" aria-expanded="false"><span class="oi">🍽</span><span id="opt-want">Anything</span></button>
+          <button class="opt" data-pop="mode" aria-expanded="false"><span class="oi" id="opt-mode-i">🚗</span><span id="opt-mode">Car</span></button>
+          <button class="opt" data-pop="when" aria-expanded="false"><span class="oi">🕖</span><span id="opt-when">Time</span></button>
+          <button class="opt" data-pop="goal" aria-expanded="false"><span class="oi">⚖</span><span id="opt-goal">Fairest</span></button>
+        </div>
+        <div class="pop" id="pop-want" hidden>
+          <span class="label">What are you up for?</span>
+          <div class="chips want" id="want" role="group" aria-label="What are you looking for">
+            <button data-v="any">Anything</button><button data-v="food">Food</button><button data-v="drinks">Drinks</button>
+            <button data-v="coffee">Coffee &amp; dessert</button><button data-v="activity">Activities</button><button data-v="free">Free</button>
+          </div>
+        </div>
+        <div class="pop" id="pop-mode" hidden>
+          <span class="label">How is everyone travelling?</span>
+          <div class="seg four" id="mode">
+            <button data-v="drive" aria-pressed="true">Car</button>
+            <button data-v="transit" aria-pressed="false">Transit</button>
+            <button data-v="bike" aria-pressed="false">Bike</button>
+            <button data-v="walk" aria-pressed="false">Walk</button>
+          </div>
+          <p class="hint" id="mode-hint" hidden></p>
+        </div>
+        <div class="pop" id="pop-when" hidden>
+          <label class="label" for="when">When are you meeting?</label>
+          <div class="when-row">
+            <input type="datetime-local" id="when" step="300">
+            <button class="ghost" id="when-now">Now</button>
+          </div>
+        </div>
+        <div class="pop" id="pop-goal" hidden>
+          <span class="label">Pick the spot that</span>
+          <div class="seg three" id="goal">
+            <button data-v="fair" aria-pressed="true">Fairest</button>
+            <button data-v="balanced" aria-pressed="false">Balanced</button>
+            <button data-v="total" aria-pressed="false">Least total</button>
+          </div>
+          <p class="hint" id="goal-hint"></p>
+        </div>
+      </section>
+
+      <button id="go">Find the meeting spot</button>
       <div class="invite-row" id="invite-row">
-        <button id="plan-start">Start a group plan</button>
-        <button class="ghost" id="invite">Or share a one-time link</button>
+        <button id="plan-start">Plan with your group: share a link</button>
       </div>
-      <div class="join-banner" id="join" hidden></div>
-      <div class="example-chip" id="example" hidden>Example group across the GTA. Adding someone replaces it, or <button id="clear">clear it now</button>.</div>
-    </section>
+    </div>
 
-    <section>
-      <span class="label">What are you looking for?</span>
-      <div class="chips want" id="want" role="group" aria-label="What are you looking for">
-        <button data-v="any">Anything</button><button data-v="food">Food</button><button data-v="drinks">Drinks</button>
-        <button data-v="coffee">Coffee &amp; dessert</button><button data-v="activity">Activities</button><button data-v="free">Free</button>
-      </div>
-      <div style="height:12px"></div>
-      <span class="label">Travel by</span>
-      <div class="seg four" id="mode">
-        <button data-v="drive" aria-pressed="true">Car</button>
-        <button data-v="transit" aria-pressed="false">Transit</button>
-        <button data-v="bike" aria-pressed="false">Bike</button>
-        <button data-v="walk" aria-pressed="false">Walk</button>
-      </div>
-      <p class="hint" id="mode-hint" hidden></p>
-      <div style="height:12px"></div>
-      <label class="label" for="when">When are you meeting?</label>
-      <div class="when-row">
-        <input type="datetime-local" id="when" step="300">
-        <button class="ghost" id="when-now">Now</button>
-      </div>
-      <div style="height:12px"></div>
-      <span class="label">Pick the spot that</span>
-      <div class="seg three" id="goal">
-        <button data-v="fair" aria-pressed="true">Fairest</button>
-        <button data-v="balanced" aria-pressed="false">Balanced</button>
-        <button data-v="total" aria-pressed="false">Least total</button>
-      </div>
-      <p class="hint" id="goal-hint"></p>
-    </section>
-
-    <button id="go">Find the meeting spot</button>
-    <label class="anim-toggle"><input type="checkbox" id="anim-on" checked> Play the flood animation</label>
     <div id="status" hidden></div>
-    <section id="venues" hidden></section>
-    <section id="results" hidden></section>
-    <section id="nearby" hidden>
+    <nav id="rtabs" hidden role="tablist" aria-label="Results">
+      <button role="tab" data-tab="venues">Places</button>
+      <button role="tab" data-tab="results">Meeting spot</button>
+      <button role="tab" data-tab="nearby">Nearby</button>
+    </nav>
+    <section id="venues" hidden role="tabpanel"></section>
+    <section id="results" hidden role="tabpanel"></section>
+    <section id="nearby" hidden role="tabpanel">
       <div class="row"><span class="label">Things to do nearby</span><span class="label" id="nb-radius"></span></div>
-      <div class="chips" id="nb-filters" role="group" aria-label="Filter places"></div>
-      <div class="chips" id="nb-sub" role="group" aria-label="Cuisine and diet" hidden></div>
-      <label class="open-toggle"><input type="checkbox" id="nb-open"> <span id="nb-open-label">Open at meeting time</span></label>
+      <details class="nb-filt"><summary><span>Filters</span><span id="nb-filt-sum"></span></summary>
+        <div class="chips" id="nb-filters" role="group" aria-label="Filter places"></div>
+        <div class="chips" id="nb-sub" role="group" aria-label="Cuisine and diet" hidden></div>
+        <label class="open-toggle"><input type="checkbox" id="nb-open"> <span id="nb-open-label">Open at meeting time</span></label>
+      </details>
       <p class="note" id="nb-hint"></p>
       <div id="nb-status" class="note"></div>
       <ul id="nb-list"></ul>
     </section>
-    <footer class="site-foot">
-      <p class="privacy-note">🔒 Your people and locations stay in this browser. Halfwise has no accounts and no server that stores them. <a href="privacy.html">Privacy policy</a></p>
-      <a href="about.html">How it works</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a>
-      <span class="copy">© 2026 Halfwise. All rights reserved.</span>
-    </footer>
+    <footer class="site-foot"><span class="copy">© 2026 Halfwise</span><a href="about.html">How it works</a><a href="privacy.html">Privacy</a></footer>
   </aside>
 
   <main id="mapwrap">
@@ -681,11 +768,11 @@ function renderList() {
     ul.appendChild(li);
   }
   $("count").textContent = `${people.length} / ${MAX_PEOPLE}`;
-  $("save-row").hidden = people.length < 2 || isExample || !!plan;
+  if (people.length < 2 || isExample || plan) { $("save-row").hidden = true; $("group-save-form").hidden = true; }
   $("example").hidden = !isExample;
   $("go").disabled = people.length < 2 || busy;
   $("q").disabled = people.length >= MAX_PEOPLE;
-  $("q").placeholder = people.length >= MAX_PEOPLE ? "That's 10, the maximum" : "Search an address or place";
+  $("q").placeholder = people.length >= MAX_PEOPLE ? "That's 10, the maximum" : "Add someone: search an address";
   $("pick").disabled = people.length >= MAX_PEOPLE;
   $("locate").disabled = people.length >= MAX_PEOPLE || locating;
   if (!result && !anim.running) setHud(people.length >= 2 ? `Where should ${people.length} friends meet?` : "Add at least two people", "");
@@ -738,11 +825,12 @@ function selectGoal(g) {
   goalHint(); reapplyGoal();
 }
 function modeHint() {
+  updateOpts();
   const h = $("mode-hint");
   h.hidden = settings.mode !== "transit";
   h.textContent = "Estimated from subway, LRT, streetcar and rail lines with average waits. Buses aren't included yet.";
 }
-function goalHint() { $("goal-hint").textContent = (GOALS[settings.goal] || GOALS.fair).hint; }
+function goalHint() { $("goal-hint").textContent = (GOALS[settings.goal] || GOALS.fair).hint; updateOpts(); }
 
 /* ---------------- geocoding (Photon, Nominatim fallback) ---------------- */
 function photonLabel(pr) {
@@ -1693,7 +1781,7 @@ const WANTS = {
 };
 const venueLayer = L.layerGroup().addTo(map);
 let rankSeq = 0;
-function paintWant() { $("want").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === settings.want)); }
+function paintWant() { $("want").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === settings.want)); updateOpts(); }
 $("want").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b || settings.want === b.dataset.v) return;
   if (plan && !plan.hostKey) return toast("The host chooses this for the group.");
@@ -1759,27 +1847,29 @@ function renderVenues() {
   }
   const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
   box.hidden = false;
-  box.innerHTML = (plan ? planLockedHtml() : "") + `<div class="vh"><span class="label">Best places for your group</span><span class="label">${escapeHtml(want.label)}</span></div>` +
-    R.venues.map((v, i) => {
+  const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
+  box.innerHTML = (plan ? planLockedHtml() : "") + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
+    shown.map((v, i) => {
       const times = v.t.map((s, k) => `<span style="--c:${R.people[k].color}">${escapeHtml((people.find((q) => q.id === R.people[k].id) || R.people[k]).name)} ${Math.round(s / 60)}</span>`).join("");
       const st = v.open === true ? `<span class="st-open">Open at ${fmtClock(at)}</span>` : v.open === false ? `<span class="st-closed">Closed at ${fmtClock(at)}</span>` : "Hours not listed";
-      const picked = R.picked === i;
-      return `<article class="venue${i === 0 ? " best" : ""}${picked ? " picked" : ""}" id="venue-${i}">
+      const picked = R.picked === i, longest = Math.round(Math.max(...v.t) / 60);
+      return `<article class="venue${i === 0 ? " best" : ""}${picked ? " picked" : ""}${R.openVenue === i ? " open" : ""}" id="venue-${i}" data-card="${i}">
         <div class="vrank">${i + 1}</div>
         <div class="vbody">
           <b>${escapeHtml(v.name)}${i === 0 && R.picked == null ? '<span class="vbadge">Best pick</span>' : ""}</b>
-          <small>${escapeHtml(poiKind(v.tags))} · ${st}</small>
+          <small>${escapeHtml(poiKind(v.tags).split(" · ").slice(0, 2).join(" · "))}</small>
+          <span class="vline">Longest trip <b>${longest} min</b> · ${st}</span>
           ${v.been ? `<span class="vbeen">You picked this ${escapeHtml(v.been)}</span>` : ""}
           <div class="vtimes" aria-label="Travel time in minutes">${times}</div>
           <div class="vact">
             <button data-pick="${i}"${picked ? " disabled" : ""}>${picked ? "Picked ✓" : "Pick this"}</button>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat.toFixed(6)},${v.lon.toFixed(6)}&travelmode=${travel}" target="_blank" rel="noopener" onclick="track('venue-directions','Opened directions to a venue')">Directions</a>
+            <a class="vdir" href="https://www.google.com/maps/dir/?api=1&destination=${v.lat.toFixed(6)},${v.lon.toFixed(6)}&travelmode=${travel}" target="_blank" rel="noopener" onclick="track('venue-directions','Opened directions to a venue')" aria-label="Directions to ${escapeHtml(v.name)}">↗ Directions</a>
             ${plan ? planVenueButtons(v) : ""}
           </div>
           ${plan ? planVoteLine(v) : ""}
         </div>
       </article>`;
-    }).join("") + `<p class="note">Minutes are each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time. Ranked by your fairness choice, then whether it's open when you meet.</p>`;
+    }).join("") + (R.venues.length > shown.length ? `<button class="vmore" id="vmore">Show ${R.venues.length - shown.length} more</button>` : "");
   R.venues.forEach((v, i) => {
     L.marker([v.lat, v.lon], { zIndexOffset: 950, title: v.name, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="vpin${R.picked === i ? " picked" : ""}">${i + 1}</div>` }) })
       .bindTooltip(escapeHtml(v.name), { direction: "top", offset: [0, -12] })
@@ -1787,7 +1877,12 @@ function renderVenues() {
       .addTo(venueLayer);
   });
 }
-document.addEventListener("click", (e) => { const b = e.target.closest("#venues button[data-pick]"); if (b) pickVenue(+b.dataset.pick); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("#venues button[data-pick]"); if (b) return pickVenue(+b.dataset.pick);
+  if (e.target.closest("#vmore")) { result.showAllVenues = true; return renderVenues(); }
+  const c = e.target.closest("#venues .venue[data-card]");
+  if (c && !e.target.closest("a, button")) { const i = +c.dataset.card; result.openVenue = result.openVenue === i ? null : i; renderVenues(); }
+});
 async function pickVenue(i) {
   const R = result, v = R && R.venues && R.venues[i];
   if (!v || busy) return;
@@ -2111,6 +2206,7 @@ function fmtClock(d, ref) {
   return d.toLocaleDateString([], { weekday: "short" }) + " " + t;
 }
 function syncWhen() {
+  updateOpts();
   $("when").value = toLocalInput(meetDate());
   $("nb-open-label").textContent = `Open at ${fmtClock(meetDate())}`;
 }
@@ -2566,7 +2662,7 @@ async function planStart() {
     planApply(plan.data, true);
     planPoll();
   } catch (e) { toast(e.message); plan = null; }
-  btn.disabled = false; btn.textContent = "Start a group plan";
+  btn.disabled = false; btn.textContent = "Plan with your group: share a link";
 }
 async function planOpen(id) {
   let saved = {};
@@ -2818,6 +2914,76 @@ function planDownloadIcs() {
   track("plan-calendar", "Added a plan to a calendar");
 }
 
+/* ---------------- compact layout: menu, option buttons, summary, tabs ---------------- */
+const MODE_ICON = { drive: "🚗", transit: "🚇", bike: "🚲", walk: "🚶" };
+const WANT_ICON = { any: "✨", food: "🍽", drinks: "🍸", coffee: "☕", activity: "🎳", free: "🌳" };
+function updateOpts() {
+  const w = WANTS[settings.want] || WANTS.any;
+  $("opt-want").textContent = w.label; $("opt-want").previousElementSibling.textContent = WANT_ICON[settings.want] || "✨";
+  $("opt-mode").textContent = { drive: "Car", transit: "Transit", bike: "Bike", walk: "Walk" }[settings.mode] || "Car";
+  $("opt-mode-i").textContent = MODE_ICON[settings.mode] || "🚗";
+  $("opt-when").textContent = fmtClock(meetDate());
+  $("opt-goal").textContent = (GOALS[settings.goal] || GOALS.fair).label;
+  renderSummary();
+}
+function closePops(except) {
+  document.querySelectorAll(".pop").forEach((p) => { if (p.id !== except) p.hidden = true; });
+  document.querySelectorAll(".opt").forEach((o) => o.setAttribute("aria-expanded", "pop-" + o.dataset.pop === except && !$(except).hidden));
+}
+document.addEventListener("click", (e) => {
+  const o = e.target.closest(".opt");
+  if (o) { const id = "pop-" + o.dataset.pop, el = $(id); el.hidden = !el.hidden; closePops(id); return; }
+  // choosing an option closes its dropdown
+  if (e.target.closest("#pop-want button, #pop-mode button, #pop-goal button")) { setTimeout(() => closePops(), 180); return; }
+  if (!e.target.closest(".opts")) closePops();
+  // menu
+  if (e.target.closest("#menu-btn")) { const m = $("menu"); m.hidden = !m.hidden; $("menu-btn").setAttribute("aria-expanded", !m.hidden); return; }
+  if (!e.target.closest("#menu")) { $("menu").hidden = true; $("menu-btn").setAttribute("aria-expanded", "false"); }
+});
+$("when").addEventListener("change", () => setTimeout(() => closePops(), 100));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closePops(); $("menu").hidden = true; $("menu-btn").setAttribute("aria-expanded", "false"); } });
+$("menu-save").addEventListener("click", () => {
+  $("menu").hidden = true;
+  if (people.length < 2 || isExample) return toast("Add at least two people first, then save them as a group.");
+  if (plan) return toast("Leave the group plan to save a group.");
+  editingSetup = true; layoutMode();
+  $("save-row").hidden = false; $("group-save-form").hidden = false; $("group-name").focus();
+});
+$("invite").addEventListener("click", () => { $("menu").hidden = true; });
+
+// After a search, setup folds into a one-line summary; Edit opens it again.
+let editingSetup = false, chosenTab = null;
+function hasResults() { return !!(result && result.dist); }
+function renderSummary() {
+  const box = $("summary"); if (!box) return;
+  const w = WANTS[settings.want] || WANTS.any, n = people.length;
+  box.innerHTML = `<div class="sm-txt"><b>${n} ${n === 1 ? "person" : "people"}${plan ? " · group plan" : ""}</b><small>${MODE_ICON[settings.mode] || ""} ${escapeHtml(({ drive: "Car", transit: "Transit", bike: "Bike", walk: "Walk" })[settings.mode] || "Car")} · ${escapeHtml(fmtClock(meetDate()))} · ${escapeHtml(w.label)} · ${escapeHtml((GOALS[settings.goal] || GOALS.fair).label)}</small></div><button id="sm-edit">Edit</button>`;
+}
+const setHidden = (el, v) => { if (el.hidden !== v) el.hidden = v; }; // avoid re-triggering the observer
+function layoutMode() {
+  const compact = hasResults() && !editingSetup && !REEL;
+  if ($("panel").classList.contains("compact") !== compact) $("panel").classList.toggle("compact", compact);
+  setHidden($("summary"), !compact);
+  if (compact && !$("summary").firstChild) renderSummary();
+  applyTabs();
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#sm-edit")) { editingSetup = true; layoutMode(); $("panel").scrollTop = 0; }
+});
+$("go").addEventListener("click", () => { editingSetup = false; chosenTab = null; }, true);
+function applyTabs() {
+  const tabs = $("rtabs"), secs = { venues: $("venues"), results: $("results"), nearby: $("nearby") };
+  const avail = Object.keys(secs).filter((k) => !secs[k].hidden);
+  const on = hasResults() && avail.length > 1;
+  setHidden(tabs, !on);
+  if (!on) { Object.values(secs).forEach((el) => el.classList.remove("tab-off")); return; }
+  let active = chosenTab && avail.includes(chosenTab) ? chosenTab : avail.includes("venues") ? "venues" : "results";
+  tabs.querySelectorAll("button").forEach((b) => { setHidden(b, !avail.includes(b.dataset.tab)); const sel = String(b.dataset.tab === active); if (b.getAttribute("aria-selected") !== sel) b.setAttribute("aria-selected", sel); });
+  Object.entries(secs).forEach(([k, el]) => el.classList.toggle("tab-off", k !== active));
+}
+$("rtabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (!b) return; chosenTab = b.dataset.tab; applyTabs(); track("tab-" + chosenTab, "Opened the " + b.textContent + " tab"); });
+// re-layout whenever a results section appears or disappears
+new MutationObserver(() => layoutMode()).observe($("panel"), { subtree: true, attributes: true, attributeFilter: ["hidden"] });
 /* ---------------- reel mode ---------------- */
 // After the floods meet, reveal the best venue, then the end card.
 // &feature= picks what the reel shows after the floods meet:
