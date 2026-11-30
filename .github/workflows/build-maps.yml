@@ -11,7 +11,7 @@ on:
       only:
         description: "Region ids to build, comma-separated, or 'all' for every region (all = ~41 machines; only worth it once R2 is set up)"
         required: false
-        default: "ontario,antigua-and-barbuda,greater-london"
+        default: "ontario,antigua-and-barbuda,greater-london,greater-manchester,west-midlands,west-yorkshire,merseyside,bristol,scotland"
   schedule:
     - cron: "17 6 3 * *"  # monthly; run it by hand from the Actions tab when needed
 
@@ -32,7 +32,7 @@ jobs:
       - id: m
         env:
           # scheduled runs build only the regions the live site uses
-          ONLY: ${{ github.event.inputs.only || 'ontario,antigua-and-barbuda,greater-london' }}
+          ONLY: ${{ github.event.inputs.only || 'ontario,antigua-and-barbuda,greater-london,greater-manchester,west-midlands,west-yorkshire,merseyside,bristol,scotland' }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
