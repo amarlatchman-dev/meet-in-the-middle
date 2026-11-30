@@ -39,5 +39,6 @@
   {"id": "utah", "name": "Utah", "path": "north-america/us/utah", "metros": "Salt Lake City", "bbbike": ["SaltLakeCity"]},
   {"id": "louisiana", "name": "Louisiana", "path": "north-america/us/louisiana", "metros": "New Orleans", "bbbike": ["NewOrleans"]},
   {"id": "alabama", "name": "Alabama", "path": "north-america/us/alabama", "metros": "Birmingham"},
-  {"id": "antigua-and-barbuda", "name": "Antigua and Barbuda", "path": "central-america/antigua-and-barbuda", "metros": "St. John's", "overpass_bbox": "16.90,-62.40,17.80,-61.60"}
+  {"id": "antigua-and-barbuda", "name": "Antigua and Barbuda", "path": "central-america/antigua-and-barbuda", "metros": "St. John's", "overpass_bbox": "16.90,-62.40,17.80,-61.60"},
+  {"id": "greater-london", "name": "London", "path": "europe/united-kingdom/england/greater-london", "metros": "London", "bbbike": ["London"], "step": 0.25}
 ]

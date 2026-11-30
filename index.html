@@ -802,7 +802,7 @@ function renderList() {
   $("locate").disabled = people.length >= MAX_PEOPLE || locating;
   if (!result && !anim.running) setHud(people.length >= 2 ? `Where should ${people.length} friends meet?` : "Add at least two people", "");
 }
-function refresh() { renderList(); syncMarkers(); save(); }
+function refresh() { updateUnits(); renderList(); syncMarkers(); save(); }
 
 // Usage events for GoatCounter (no personal data: never names or locations)
 function track(name, title) {
@@ -1397,6 +1397,7 @@ function chooseMeetingRoads() {
 
 async function analyze() {
   if (busy || people.length < 2) return;
+  updateUnits();
   let cov = null;
   try { cov = await loadCoverage(); } catch (e) { /* no pre-built maps */ }
   if (cov && people.every((p) => cov.some((r) => inBox(r.bbox, p.lat, p.lon)))) {
@@ -1529,7 +1530,15 @@ async function finishResultAndNearby() {
 }
 
 /* ---------------- results panel ---------------- */
-function fmtKm(m) { return m < 950 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`; }
+// Distances show in miles for groups in the UK, kilometres elsewhere
+let useMiles = false;
+const UK_BOX = [49.8, -8.7, 60.95, 1.9];
+function inUK(lat, lon) { return lat >= UK_BOX[0] && lat <= UK_BOX[2] && lon >= UK_BOX[1] && lon <= UK_BOX[3]; }
+function updateUnits() { useMiles = people.length > 0 && people.every((p) => inUK(p.lat, p.lon)); }
+function fmtKm(m) {
+  if (useMiles) { const mi = m / 1609.34; return mi < 0.1 ? `${Math.round(m * 1.0936 / 10) * 10} yd` : `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi`; }
+  return m < 950 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
+}
 function fmtMin(s) { const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; }
 function fmtResultShort(id) {
   const i = result.people.findIndex((p) => p.id === id);

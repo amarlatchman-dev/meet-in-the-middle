@@ -11,7 +11,7 @@ on:
       only:
         description: "Region ids to build, comma-separated, or 'all' for every region (all = ~41 machines; only worth it once R2 is set up)"
         required: false
-        default: "ontario,antigua-and-barbuda"
+        default: "ontario,antigua-and-barbuda,greater-london"
   schedule:
     - cron: "17 6 3 * *"  # monthly; run it by hand from the Actions tab when needed
 
@@ -32,7 +32,7 @@ jobs:
       - id: m
         env:
           # scheduled runs build only the regions the live site uses
-          ONLY: ${{ github.event.inputs.only || 'ontario,antigua-and-barbuda' }}
+          ONLY: ${{ github.event.inputs.only || 'ontario,antigua-and-barbuda,greater-london' }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -140,10 +140,11 @@ jobs:
         env:
           ID: ${{ matrix.region.id }}
           NAME: ${{ matrix.region.name }}
+          STEP: ${{ matrix.region.step || 0.5 }}
         run: |
-          python tools/build_region.py roads.osm.pbf "out/$ID" --step 0.5 --name "$NAME"
-          python tools/build_pois.py pois.osm.pbf "out/$ID" --step 0.5
-          python tools/build_transit.py transit.osm.pbf "out/$ID" --step 0.5
+          python tools/build_region.py roads.osm.pbf "out/$ID" --step "$STEP" --name "$NAME"
+          python tools/build_pois.py pois.osm.pbf "out/$ID" --step "$STEP"
+          python tools/build_transit.py transit.osm.pbf "out/$ID" --step "$STEP"
           du -sh "out/$ID"
 
       - uses: actions/upload-artifact@v4
@@ -214,7 +215,7 @@ jobs:
       - name: Update the repo's copy of selected regions (only until R2 is set up)
         if: env.R2_READY != '1'
         env:
-          REPO_REGIONS: "ontario antigua-and-barbuda"
+          REPO_REGIONS: "ontario antigua-and-barbuda greater-london"
         run: |
           mkdir -p sel
           for id in $REPO_REGIONS; do [ -f "artifacts/region-$id/manifest.json" ] && cp -r "artifacts/region-$id" sel/; done
