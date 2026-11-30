@@ -16,7 +16,7 @@ When everyone is inside a pre-built region, the app downloads only the road tile
 
 - **Regions:** `tools/regions.json` lists 40 states and provinces covering the top North American metros (Toronto, Montreal, Vancouver, Calgary, New York, Los Angeles, Chicago, Dallas, Houston, and more).
 - **Build:** the `Build road maps` GitHub Action builds every region in parallel (`tools/build_region.py` for roads, `tools/build_pois.py` for places), then `tools/make_index.py` writes `index.json`. It runs monthly, or on demand from the Actions tab, optionally limited to a few region ids.
-- **Hosting:** tiles are hosted on Cloudflare R2; see [docs/R2_SETUP.md](docs/R2_SETUP.md). Until `TILE_BASE` is set in `index.html`, the app uses the Southern Ontario tiles committed in `data/`.
+- **Hosting:** tiles are hosted on Cloudflare R2; see [docs/R2_SETUP.md](docs/R2_SETUP.md). `TILE_BASE` in `index.html` points at `https://tiles.halfwise.app/`; if that can't be reached, the app falls back to the tiles committed in `data/`.
 
 Map data © OpenStreetMap contributors (ODbL).
 

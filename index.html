@@ -1065,8 +1065,8 @@ const tick = () => new Promise((r) => setTimeout(r, 16));
 // Built by tools/build_region.py via the "Build road maps" GitHub Action:
 // data/manifest.json lists road tiles; only the tiles around the group are downloaded.
 // Where pre-built map tiles live: the public Cloudflare R2 URL, ending in "/".
-// Leave empty to use the Southern Ontario tiles committed in this repo (data/).
-const TILE_BASE = "";
+// If it can't be reached, the app falls back to the tiles committed in this repo (data/).
+const TILE_BASE = "https://tiles.halfwise.app/";
 
 let coverageP = null;
 const manifestCache = {}, tileCache = {};
