@@ -3,7 +3,7 @@
 """Generate Halfwise's content pages (about, faq, privacy, contact) from one template."""
 import datetime
 
-UPDATED = "November 24, 2026"
+UPDATED = "November 30, 2026"
 NAV = [("about.html", "How it works"), ("faq.html", "FAQ"), ("privacy.html", "Privacy"), ("contact.html", "Contact")]
 
 
@@ -107,6 +107,8 @@ FAQ_ITEMS = [
      "Tap Save this group to keep a group's names and locations in your browser. Next time, tap Load or Plan again to start a new plan with the same people in one tap. Saved groups and recent picks stay on your device only."),
     ("How do group plans work?",
      "Tap Start a group plan and share the link in your group chat. Friends open it, type their name and add where they're coming from. No account needed. Everyone sees the same fair meeting spot and top places, votes on where to go, and the host locks one in. Then everyone can add it to their calendar."),
+    ("Do I need an account?",
+     "No. Everything works without one. Signing in with Google is optional: it keeps your saved places (like Home and Work), saved groups and recent picks on all your devices. You can download your data or delete your account at any time."),
     ("Do you store my location?", "Not for regular searches: those are calculated in your browser, and Halfwise has no accounts. If you join a group plan, your name and location (rounded to about 10 metres) are stored with that plan so the group can see them, and the plan is deleted automatically after 7 days. See the privacy policy."),
     ("Can I install it on my phone?", "Yes. Open halfwise.app in your phone's browser and choose Add to Home Screen (Safari) or Install app (Chrome)."),
 ]
@@ -136,6 +138,10 @@ PRIVACY = f"""<h1>Privacy policy</h1>
 <h2>Group plans</h2>
 <p>If you start or join a group plan, Halfwise stores that plan on Cloudflare (our hosting provider) so everyone in the group can see it: each person's name, their location rounded to about 10 metres, the plan's travel settings and meeting time, votes, and the chosen place. Anyone with the plan link can see this, so only share it with your group. Plans are deleted automatically 7 days after they're created. You can leave a plan at any time, which removes your name, location and vote from it.</p>
 <p>To stop abuse, the service counts requests per IP address for a few minutes. IP addresses aren't stored with plans.</p>
+
+<h2>Accounts (optional)</h2>
+<p>You can use Halfwise without an account. If you choose <strong>Sign in with Google</strong>, Google tells us your name, email address and a Google account ID. We use them only to identify your account. We don't get your Google password or access to anything else in your Google account.</p>
+<p>When you're signed in, these are stored with your account on Cloudflare so they're on all your devices: your saved places (for example "Home", with its location), saved groups (names and locations), recent picks, and access to group plans you've joined. You can download all of it, or delete your account and everything in it immediately, from the account box in the app. Signing out leaves a copy on that device until you clear your browser data. We don't sell or share this data, and we don't use it for advertising.</p>
 
 <h2>Invite links</h2>
 <p>An invite link contains the group's names, locations (rounded to about 10 metres), travel mode and meeting time, encoded in the link itself. Anyone who has the link can read them. Only share it with people you'd tell where you're coming from.</p>

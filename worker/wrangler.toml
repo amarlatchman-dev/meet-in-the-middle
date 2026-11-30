@@ -13,6 +13,18 @@ class_name = "Plan"
 name = "LIMITER"
 class_name = "Limiter"
 
+[[durable_objects.bindings]]
+name = "USER"
+class_name = "User"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Plan", "Limiter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["User"]
+
+[vars]
+# Public OAuth client ID from Google Cloud (not a secret). Sign-in is off while empty.
+GOOGLE_CLIENT_ID = ""

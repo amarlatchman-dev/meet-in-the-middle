@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://halfwise.goatcounter.com; connect-src 'self' https://photon.komoot.io https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://overpass.kumi.systems https://routing.openstreetmap.de https://router.project-osrm.org https://tiles.halfwise.app https://api.halfwise.app http://localhost:8787 https://halfwise.goatcounter.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://halfwise.goatcounter.com https://*.googleusercontent.com; connect-src 'self' https://photon.komoot.io https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://overpass.kumi.systems https://routing.openstreetmap.de https://router.project-osrm.org https://tiles.halfwise.app https://api.halfwise.app http://localhost:8787 https://halfwise.goatcounter.com https://cloudflareinsights.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Halfwise: find the fair place to meet</title>
 <meta name="description" content="Add up to 10 friends and Halfwise finds the fairest place to meet, using real drive, transit, bike and walking times. Then find food, activities and free spots nearby.">
@@ -143,6 +143,28 @@ h1 span { color: var(--accent); }
 .invite-row { margin-top: 8px; }
 .invite-row { display: flex; flex-direction: column; gap: 6px; }
 .invite-row .ghost { width: 100%; }
+#account { background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+#account .ac-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+#account .ac-who b { font-weight: 600; }
+#account .ac-who small { display: block; color: var(--muted); font-size: 12px; }
+#account .ac-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+#account button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--text); }
+#account button.danger { color: var(--danger); border-color: #5a2a32; }
+#account .ac-pitch { color: #c9d6dd; margin: 0; }
+#account .ac-note { color: var(--muted); margin: 0; font-size: 12px; }
+#gsi-btn { min-height: 40px; }
+.places { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.places .label { margin-right: 2px; }
+.places button { background: var(--raise); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: var(--text); }
+.places button:hover { border-color: var(--accent); }
+.places button .rm { color: var(--muted); margin-left: 6px; }
+.person .star { background: none; border: 0; color: var(--muted); width: 28px; height: 28px; border-radius: 6px; font-size: 15px; }
+.person .star:hover { color: var(--accent); background: #1e2a33; }
+.person .star.on { color: var(--accent); }
+.pl-form { grid-column: 1 / -1; display: flex; gap: 6px; }
+.pl-form input { flex: 1; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; font-size: 13px; }
+.pl-form button { background: var(--accent); border: 0; border-radius: 8px; padding: 0 12px; font-weight: 700; color: #1a1400; font-size: 12.5px; }
+.person { grid-template-columns: 28px 1fr auto auto; }
 .save-row { margin-top: 8px; }
 .save-row .ghost { width: 100%; }
 .save-form { display: flex; gap: 6px; }
@@ -373,6 +395,7 @@ body.reel .endcard:not([hidden]) { display: flex; position: absolute; z-index: 7
 <body>
 <div id="app">
   <aside id="panel">
+    <section id="account" hidden></section>
     <section id="planbar" hidden aria-live="polite"></section>
     <section id="groups" hidden></section>
     <header>
@@ -386,6 +409,7 @@ body.reel .endcard:not([hidden]) { display: flex; position: absolute; z-index: 7
         <input id="q" type="search" placeholder="Search an address or place" autocomplete="off" aria-label="Search an address or place">
         <ul id="suggest" hidden></ul>
       </div>
+      <div class="places" id="places" hidden></div>
       <div class="add-tools">
         <button class="ghost" id="locate">Use my location</button>
         <button class="ghost" id="pick" aria-pressed="false">Drop a pin on the map</button>
@@ -649,7 +673,11 @@ function renderList() {
     const x = document.createElement("button"); x.className = "x"; x.innerHTML = "&times;"; x.setAttribute("aria-label", "Remove " + p.name);
     x.addEventListener("click", () => { if (plan) return planRemove(p); people = people.filter((q) => q !== p); isExample = false; invalidate(); refresh(); });
     if (plan && !planCanEdit(p)) x.hidden = true;
-    li.append(av, who, x);
+    const star = document.createElement("button"); star.className = "star" + (placeFor(p) ? " on" : ""); star.textContent = placeFor(p) ? "★" : "☆";
+    star.title = placeFor(p) ? `Saved as “${placeFor(p).label}”` : "Save this address to Your places"; star.setAttribute("aria-label", star.title);
+    star.addEventListener("click", () => toggleSavePlace(p, li));
+    if (plan && !planCanEdit(p)) star.hidden = true;
+    li.append(av, who, star, x);
     ul.appendChild(li);
   }
   $("count").textContent = `${people.length} / ${MAX_PEOPLE}`;
@@ -2208,12 +2236,204 @@ function loadFromHash() {
   } catch (e) { console.warn("Couldn't read the shared link", e); return false; }
 }
 
+/* ---------------- your places and Google sign-in ---------------- */
+// Places, groups, recent picks and plan access live in this browser; signing in syncs them
+// across devices through api.halfwise.app. Deleted items are remembered (tombstones) so a
+// sync doesn't bring them back.
+const PLACES_KEY = "hw.places", TOMB_KEY = "hw.deleted", SESSION_KEY = "hw.session";
+let acct = null;           // { token, user: {name, email}, version }
+let googleClientId = null, syncTimer = 0, syncing = false;
+const placeId = (lat, lon) => `${(+lat).toFixed(4)},${(+lon).toFixed(4)}`;
+function placeFor(p) { return readList(PLACES_KEY).find((x) => x.id === placeId(p.lat, p.lon)); }
+function tombstone(kind, id) {
+  const t = readList(TOMB_KEY).filter((x) => !(x.k === kind && x.id === id));
+  t.push({ k: kind, id, at: Date.now() });
+  try { localStorage.setItem(TOMB_KEY, JSON.stringify(t.slice(-200))); } catch (e) {}
+}
+function renderPlaces() {
+  const box = $("places"), list = readList(PLACES_KEY);
+  if (REEL || !list.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<span class="label">Your places</span>` + list.map((pl) => `<button data-place="${escapeHtml(pl.id)}" title="Add ${escapeHtml(pl.addr || pl.label)}">${escapeHtml(pl.label)}<span class="rm" data-unplace="${escapeHtml(pl.id)}" role="button" aria-label="Remove ${escapeHtml(pl.label)}">×</span></button>`).join("");
+}
+document.addEventListener("click", (e) => {
+  const rm = e.target.closest("#places [data-unplace]");
+  if (rm) { e.stopPropagation(); tombstone("place", rm.dataset.unplace); writeList(PLACES_KEY, readList(PLACES_KEY).filter((x) => x.id !== rm.dataset.unplace)); renderPlaces(); renderList(); return; }
+  const b = e.target.closest("#places button[data-place]");
+  if (!b) return;
+  const pl = readList(PLACES_KEY).find((x) => x.id === b.dataset.place); if (!pl) return;
+  const mine = /^(home|work|my |me$)/i.test(pl.label);
+  const p = addPerson(pl.lat, pl.lon, pl.addr || pl.label);
+  if (p) { p.name = mine ? ((acct && acct.user.name || "").split(" ")[0] || "Me") : pl.label; refresh(); if (plan) planUpsert(p); }
+  track("place-use", "Added someone from Your places");
+});
+function toggleSavePlace(p, li) {
+  const existing = placeFor(p);
+  if (existing) { tombstone("place", existing.id); writeList(PLACES_KEY, readList(PLACES_KEY).filter((x) => x.id !== existing.id)); renderPlaces(); renderList(); return toast(`Removed “${existing.label}” from Your places.`); }
+  if (li.querySelector(".pl-form")) return;
+  const f = document.createElement("form"); f.className = "pl-form";
+  f.innerHTML = `<input maxlength="24" placeholder="Name it: Home, Work, Mom's…" aria-label="Place name"><button>Save</button>`;
+  li.appendChild(f); f.querySelector("input").focus();
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const label = f.querySelector("input").value.trim() || p.name;
+    const list = readList(PLACES_KEY).filter((x) => x.id !== placeId(p.lat, p.lon) && x.label.toLowerCase() !== label.toLowerCase());
+    list.push({ id: placeId(p.lat, p.lon), label, lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5), addr: p.label, at: Date.now() });
+    writeList(PLACES_KEY, list.slice(-20)); renderPlaces(); renderList();
+    toast(`Saved “${label}”.${acct ? "" : " Sign in to have it on all your devices."}`);
+    track("place-save", "Saved a place");
+  });
+}
+
+// ----- data that syncs -----
+function collectLocal() {
+  const plans = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("hw.plan.")) plans.push({ id: k.slice(8), ...JSON.parse(localStorage.getItem(k)) }); } } catch (e) {}
+  return { v: 1, places: readList(PLACES_KEY), groups: readList(GROUPS_KEY), recent: readList(RECENT_KEY), plans, deleted: readList(TOMB_KEY) };
+}
+function mergeData(a, b) {
+  a = a || {}; b = b || {};
+  const deleted = [...(a.deleted || []), ...(b.deleted || [])];
+  const dead = new Map(); deleted.forEach((t) => { const k = t.k + ":" + t.id; dead.set(k, Math.max(dead.get(k) || 0, t.at)); });
+  const alive = (kind, id, at) => !(dead.get(kind + ":" + id) >= (at || 0));
+  const byKey = (la, lb, key, stamp) => { const m = new Map(); [...(la || []), ...(lb || [])].forEach((x) => { const k = key(x), o = m.get(k); if (!o || (stamp(x) || 0) > (stamp(o) || 0)) m.set(k, x); }); return [...m.values()]; };
+  return {
+    v: 1,
+    places: byKey(a.places, b.places, (x) => x.id, (x) => x.at).filter((x) => alive("place", x.id, x.at)).slice(-20),
+    groups: byKey(a.groups, b.groups, (x) => x.id, (x) => Math.max(x.used || 0, x.saved || 0)).filter((x) => alive("group", x.id, x.saved)).sort((x, y) => (y.used || 0) - (x.used || 0)).slice(0, 12),
+    recent: byKey(a.recent, b.recent, (x) => x.key + "|" + Math.round(x.at / 864e5), (x) => x.at).sort((x, y) => y.at - x.at).slice(0, 20),
+    plans: byKey(a.plans, b.plans, (x) => x.id, (x) => x.at).filter((x) => alive("plan", x.id, x.at)).slice(-30),
+    deleted: [...dead.entries()].map(([k, at]) => ({ k: k.split(":")[0], id: k.slice(k.indexOf(":") + 1), at })).slice(-200),
+  };
+}
+function applyLocal(d) {
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  set(PLACES_KEY, d.places); set(GROUPS_KEY, d.groups); set(RECENT_KEY, d.recent); set(TOMB_KEY, d.deleted);
+  try {
+    const keep = new Set(d.plans.map((x) => x.id));
+    for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && k.startsWith("hw.plan.") && !keep.has(k.slice(8))) localStorage.removeItem(k); }
+    d.plans.forEach(({ id, ...rest }) => localStorage.setItem("hw.plan." + id, JSON.stringify(rest)));
+  } catch (e) {}
+  renderPlaces(); renderGroups(); renderList();
+}
+function syncSoon() { if (!acct) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); }
+async function syncNow(retry) {
+  if (!acct || syncing) return; syncing = true;
+  try {
+    const r = await acctApi("PUT", "/me/data", { data: collectLocal(), version: acct.version });
+    acct.version = r.version; renderAccount();
+  } catch (e) {
+    if (e.status === 409 && e.body && !retry) { // another device saved first: merge, then save again
+      acct.version = e.body.version; applyLocal(mergeData(e.body.data, collectLocal())); syncing = false; return syncNow(true);
+    }
+    if (e.status === 401) { signedOut("Your sign-in expired. Sign in again to keep syncing."); }
+  } finally { syncing = false; }
+}
+async function acctApi(method, path, body) {
+  let r;
+  try { r = await fetch(apiBase() + path, { method, headers: { "content-type": "application/json", ...(acct ? { authorization: "Bearer " + acct.token } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) }); }
+  catch (e) { throw Object.assign(new Error("Can't reach Halfwise right now."), { status: 0 }); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || `Error ${r.status}`), { status: r.status, body: d });
+  return d;
+}
+async function initAccount() {
+  if (REEL || $("account").dataset.ready) return;
+  $("account").dataset.ready = "1";
+  try { googleClientId = (await acctApi("GET", "/auth/config")).google; } catch (e) { return; }
+  if (!googleClientId) return;
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {}
+  if (saved && saved.token) {
+    acct = { token: saved.token, user: saved.user || {}, version: 0 };
+    renderAccount();
+    try { const me = await acctApi("GET", "/me"); acct.user = me.user; acct.version = me.version; applyLocal(mergeData(me.data, collectLocal())); syncNow(); }
+    catch (e) { if (e.status === 401) signedOut(); }
+  } else renderAccount();
+  window.addEventListener("focus", async () => { // pick up changes made on other devices
+    if (!acct || syncing) return;
+    try { const me = await acctApi("GET", "/me"); if (me.version !== acct.version) { acct.version = me.version; applyLocal(mergeData(me.data, collectLocal())); syncSoon(); } } catch (e) {}
+  });
+}
+function loadGsi() {
+  return new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.id) return res();
+    const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = () => res(); sc.onerror = () => rej(new Error("Google sign-in couldn't load."));
+    document.head.appendChild(sc);
+  });
+}
+async function onGoogleCredential(resp) {
+  try {
+    const d = await acctApi("POST", "/auth/google", { credential: resp.credential });
+    acct = { token: d.token, user: d.user, version: d.version };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ token: d.token, user: d.user })); } catch (e) {}
+    applyLocal(mergeData(d.data, collectLocal()));
+    await syncNow();
+    renderAccount();
+    toast(`Signed in as ${d.user.name || d.user.email}. Your places and groups now sync.`);
+    track("sign-in", "Signed in with Google");
+  } catch (e) { toast(e.message); }
+}
+function signedOut(msg) {
+  acct = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  renderAccount();
+  if (msg) toast(msg);
+}
+function renderAccount() {
+  const box = $("account");
+  if (REEL || !googleClientId) { box.hidden = true; return; }
+  box.hidden = false;
+  if (acct) {
+    box.innerHTML = `<div class="ac-row"><div class="ac-who"><b>${escapeHtml(acct.user.name || "Signed in")}</b><small>${escapeHtml(acct.user.email || "")} · places and groups sync</small></div>
+      <div class="ac-btns"><button id="ac-out">Sign out</button></div></div>
+      <div class="ac-row"><span class="ac-note">Your data</span><div class="ac-btns"><button id="ac-export">Download</button><button class="danger" id="ac-del">Delete account</button></div></div>`;
+  } else {
+    box.innerHTML = `<p class="ac-pitch">Sign in to keep your places, groups and trips on all your devices. Optional.</p><div id="gsi-btn"></div>`;
+    loadGsi().then(() => {
+      google.accounts.id.initialize({ client_id: googleClientId, callback: onGoogleCredential, ux_mode: "popup", auto_select: false, itp_support: true });
+      const el = $("gsi-btn"); if (el) google.accounts.id.renderButton(el, { theme: "filled_black", size: "large", shape: "pill", text: "signin_with", width: 260 });
+    }).catch((e) => { const el = $("gsi-btn"); if (el) el.textContent = e.message; });
+  }
+}
+document.addEventListener("click", async (e) => {
+  const t = e.target;
+  if (t.closest("#ac-out")) {
+    try { await acctApi("POST", "/auth/logout"); } catch (err) {}
+    if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
+    signedOut("Signed out. Your places and groups stay on this device.");
+    return;
+  }
+  if (t.closest("#ac-export")) {
+    try {
+      const d = await acctApi("GET", "/me/export");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
+      a.download = "halfwise-my-data.json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    } catch (err) { toast(err.message); }
+    return;
+  }
+  if (t.closest("#ac-del")) {
+    const box = $("account");
+    if (!box.querySelector(".ac-confirm")) {
+      const c = document.createElement("div"); c.className = "ac-row ac-confirm";
+      c.innerHTML = `<span class="ac-note">Delete your account and everything synced to it? This can't be undone.</span><div class="ac-btns"><button class="danger" id="ac-del-yes">Delete everything</button><button id="ac-del-no">Cancel</button></div>`;
+      box.appendChild(c);
+    }
+    return;
+  }
+  if (t.closest("#ac-del-no")) { const c = $("account").querySelector(".ac-confirm"); if (c) c.remove(); return; }
+  if (t.closest("#ac-del-yes")) {
+    try { await acctApi("DELETE", "/me"); signedOut("Account deleted. Anything saved on this device stays until you clear your browser data."); track("account-delete", "Deleted an account"); }
+    catch (err) { toast(err.message); }
+  }
+});
+
 /* ---------------- saved groups, recent picks, walkthrough ---------------- */
 // Stored only in this browser. No accounts.
 let plansAvailable = false;
 const GROUPS_KEY = "hw.groups", RECENT_KEY = "hw.recent";
 function readList(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-function writeList(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function writeList(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (typeof syncSoon === "function") syncSoon(); }
 function shortDate(ts) { return new Date(ts).toLocaleDateString([], { month: "short", day: "numeric" }); }
 
 $("group-save").addEventListener("click", () => { $("group-save").hidden = true; $("group-save-form").hidden = false; $("group-name").focus(); });
@@ -2257,7 +2477,7 @@ document.addEventListener("click", (e) => {
   const t = e.target, find = (id) => readList(GROUPS_KEY).find((g) => g.id === id);
   const ld = t.closest("#groups button[data-load]"); if (ld) { const g = find(ld.dataset.load); if (g) { loadGroup(g); track("group-load", "Loaded a saved group"); } return; }
   const ag = t.closest("#groups button[data-again]"); if (ag) { const g = find(ag.dataset.again); if (g) { loadGroup(g); track("plan-again", "Plan again with a saved group"); planStart(); } return; }
-  const dl = t.closest("#groups button[data-del]"); if (dl) { writeList(GROUPS_KEY, readList(GROUPS_KEY).filter((g) => g.id !== dl.dataset.del)); renderGroups(); }
+  const dl = t.closest("#groups button[data-del]"); if (dl) { tombstone("group", dl.dataset.del); writeList(GROUPS_KEY, readList(GROUPS_KEY).filter((g) => g.id !== dl.dataset.del)); renderGroups(); }
 });
 function currentGroupName() {
   const names = people.map((p) => p.name).sort().join("|");
@@ -2319,7 +2539,8 @@ async function api(method, path, body, token) {
 function planStoreKey(id) { return "hw.plan." + id; }
 function planPersist() {
   if (!plan) return;
-  try { localStorage.setItem(planStoreKey(plan.id), JSON.stringify({ hostKey: plan.hostKey, meId: plan.meId, meKey: plan.meKey, keys: plan.keys })); } catch (e) {}
+  try { localStorage.setItem(planStoreKey(plan.id), JSON.stringify({ hostKey: plan.hostKey, meId: plan.meId, meKey: plan.meKey, keys: plan.keys, at: Date.now() })); } catch (e) {}
+  syncSoon();
 }
 function planLink() { return location.origin + location.pathname + "#plan=" + plan.id; }
 function planMe() { return plan && plan.data && plan.data.members.find((m) => m.id === plan.meId); }
@@ -2461,6 +2682,7 @@ function planChooseMe(id) { plan.meId = id; plan.meKey = plan.keys[id] || null; 
 async function planLeave() {
   if (plan.meId && plan.meKey && !plan.hostKey) { try { await api("DELETE", `/plans/${plan.id}/members/${plan.meId}`, undefined, plan.meKey); } catch (e) {} }
   try { localStorage.removeItem(planStoreKey(plan.id)); } catch (e) {}
+  tombstone("plan", plan.id);
   planExit();
 }
 function planExit() {
@@ -2705,7 +2927,8 @@ if (!REEL && !planFromLink && !fromLink && !tourSeen && !navigator.webdriver) se
 // Only offer group plans when the plans service is reachable
 $("plan-start").hidden = true;
 if (!REEL) fetch(apiBase() + "/health", { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })
-  .then((r) => { if (r.ok) { $("plan-start").hidden = false; plansAvailable = true; renderGroups(); } }).catch(() => {});
+  .then((r) => { if (r.ok) { $("plan-start").hidden = false; plansAvailable = true; renderGroups(); initAccount(); } }).catch(() => {});
+renderPlaces();
 if (REEL) {
   map.invalidateSize();
   map.options.zoomSnap = 0.1; // fine zoom so the group fills the frame

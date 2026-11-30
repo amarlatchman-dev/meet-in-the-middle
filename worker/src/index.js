@@ -15,6 +15,17 @@
     POST   /plans/:id/vote                { venue: {key,name,lat,lon,kind} | null }  (member)
     POST   /plans/:id/lock                { venue, when } or { venue: null } to unlock (host)
   Auth: header "Authorization: Bearer <memberKey or hostKey>".
+
+  Accounts (optional "Sign in with Google"):
+    POST   /auth/google      { credential }  Google ID token -> { token, user }
+    POST   /auth/logout                      ends this session
+    GET    /auth/config                      -> { google: clientId | null }
+    GET    /me                               -> { user, data, version }
+    PUT    /me/data          { data, version } save synced data (409 + current copy if out of date)
+    GET    /me/export                        everything stored for the account
+    DELETE /me                               delete the account and all its data
+  Each account lives in its own Durable Object named by a hash of the Google user id.
+  Session tokens are "<account>.<secret>"; only a SHA-256 hash of the secret is stored.
 */
 
 const ALLOWED_ORIGINS = new Set([
@@ -77,6 +88,9 @@ export default {
       const len = +(req.headers.get("content-length") || 0);
       if (len > MAX_BODY) return json({ error: "request too large" }, 413, okOrigin);
     }
+    if (url.pathname.startsWith("/auth/") || url.pathname === "/me" || url.pathname.startsWith("/me/")) {
+      return withCors(await accounts(req, env, url), okOrigin);
+    }
     const m = url.pathname.match(/^\/plans(?:\/([A-Za-z0-9_-]{22}))?(\/.*)?$/);
     if (!m) return json({ error: "not found" }, 404, okOrigin);
     let id = m[1];
@@ -95,6 +109,116 @@ export default {
     return out;
   },
 };
+
+function withCors(res, origin) {
+  const out = new Response(res.body, res);
+  if (origin) { out.headers.set("access-control-allow-origin", origin); out.headers.set("vary", "Origin"); }
+  out.headers.set("cache-control", "no-store");
+  return out;
+}
+const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+const sha256 = async (text) => b64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+
+// Google's signing keys, cached in memory for an hour
+let jwksCache = { at: 0, keys: [] };
+async function googleKeys(env) {
+  // local testing only: wrangler dev --var ALLOW_TEST_KEYS:1 --var TEST_JWKS:'{...}'
+  if (env && env.ALLOW_TEST_KEYS === "1" && env.TEST_JWKS) return JSON.parse(env.TEST_JWKS).keys;
+  if (Date.now() - jwksCache.at < 3600e3 && jwksCache.keys.length) return jwksCache.keys;
+  const r = await fetch("https://www.googleapis.com/oauth2/v3/certs");
+  if (!r.ok) throw new Error("could not load Google keys");
+  jwksCache = { at: Date.now(), keys: (await r.json()).keys || [] };
+  return jwksCache.keys;
+}
+// Verify a Google ID token (RS256) and return its claims, or throw
+async function verifyGoogle(token, clientId, env) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 3) throw new Error("bad token");
+  const header = JSON.parse(new TextDecoder().decode(fromB64url(parts[0])));
+  const claims = JSON.parse(new TextDecoder().decode(fromB64url(parts[1])));
+  if (header.alg !== "RS256") throw new Error("bad algorithm");
+  const jwk = (await googleKeys(env)).find((k) => k.kid === header.kid);
+  if (!jwk) throw new Error("unknown key");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, fromB64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!ok) throw new Error("bad signature");
+  if (!["accounts.google.com", "https://accounts.google.com"].includes(claims.iss)) throw new Error("bad issuer");
+  if (claims.aud !== clientId) throw new Error("wrong app");
+  if (!claims.exp || claims.exp * 1000 < Date.now()) throw new Error("expired");
+  if (!claims.sub) throw new Error("no user");
+  return claims;
+}
+async function accounts(req, env, url) {
+  const j = (d, st) => Response.json(d, { status: st || 200 });
+  if (url.pathname === "/auth/config") return j({ google: env.GOOGLE_CLIENT_ID || null });
+  if (!env.GOOGLE_CLIENT_ID) return j({ error: "Sign-in isn't set up yet." }, 503);
+  if (url.pathname === "/auth/google" && req.method === "POST") {
+    const body = await req.json().catch(() => ({}));
+    let c;
+    try { c = await verifyGoogle(body.credential, env.GOOGLE_CLIENT_ID, env); }
+    catch (e) { return j({ error: "Google sign-in couldn't be verified. Try again." }, 401); }
+    const acct = await sha256("google:" + c.sub);
+    const stub = env.USER.get(env.USER.idFromName(acct));
+    return stub.fetch("https://user/login", { method: "POST", body: JSON.stringify({ acct, name: str(c.name || c.given_name, 60), email: str(c.email, 120) }) });
+  }
+  const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const dot = tok.indexOf(".");
+  if (dot < 20) return j({ error: "Please sign in again." }, 401);
+  const acct = tok.slice(0, dot);
+  if (!/^[A-Za-z0-9_-]{43}$/.test(acct)) return j({ error: "Please sign in again." }, 401);
+  const stub = env.USER.get(env.USER.idFromName(acct));
+  return stub.fetch(new Request("https://user" + url.pathname, { method: req.method, headers: { authorization: tok }, body: req.method === "GET" || req.method === "DELETE" ? undefined : (await req.text()).slice(0, 70 * 1024) }));
+}
+
+// One account: profile, synced data (opaque JSON up to 64 KB) and hashed session secrets
+const SESSION_DAYS = 180, MAX_DATA = 64 * 1024, MAX_SESSIONS = 20;
+export class User {
+  constructor(state) { this.state = state; }
+  async fetch(req) {
+    const url = new URL(req.url), j = (d, st) => Response.json(d, { status: st || 200 });
+    let u = await this.state.storage.get("user");
+    if (url.pathname === "/login" && req.method === "POST") {
+      const b = await req.json();
+      const now = Date.now();
+      if (!u) u = { acct: b.acct, created: now, data: null, version: 0, sessions: [] };
+      u.name = b.name; u.email = b.email; u.lastLogin = now;
+      const secret = b64url(crypto.getRandomValues(new Uint8Array(32)));
+      u.sessions = u.sessions.filter((x) => x.exp > now).slice(-(MAX_SESSIONS - 1));
+      u.sessions.push({ h: await sha256(secret), exp: now + SESSION_DAYS * 864e5, created: now });
+      await this.state.storage.put("user", u);
+      return j({ token: `${u.acct}.${secret}`, user: { name: u.name, email: u.email }, data: u.data ? JSON.parse(u.data) : null, version: u.version });
+    }
+    if (!u) return j({ error: "Please sign in again." }, 401);
+    const tok = req.headers.get("authorization") || "", secret = tok.slice(tok.indexOf(".") + 1);
+    const h = await sha256(secret), sess = u.sessions.find((x) => x.h === h && x.exp > Date.now());
+    if (!sess) return j({ error: "Please sign in again." }, 401);
+    if (url.pathname === "/auth/logout" && req.method === "POST") {
+      u.sessions = u.sessions.filter((x) => x !== sess); await this.state.storage.put("user", u); return j({ ok: true });
+    }
+    if (url.pathname === "/me" && req.method === "GET") {
+      return j({ user: { name: u.name, email: u.email }, data: u.data ? JSON.parse(u.data) : null, version: u.version });
+    }
+    if (url.pathname === "/me/data" && req.method === "PUT") {
+      const b = await req.json().catch(() => null);
+      if (!b || typeof b.data !== "object" || b.data === null) return j({ error: "invalid data" }, 400);
+      if (b.version !== u.version) return j({ error: "out of date", data: u.data ? JSON.parse(u.data) : null, version: u.version }, 409);
+      const text = JSON.stringify(b.data);
+      if (text.length > MAX_DATA) return j({ error: "Too much saved data. Remove some saved groups or places." }, 413);
+      u.data = text; u.version++; u.updated = Date.now();
+      await this.state.storage.put("user", u);
+      return j({ version: u.version });
+    }
+    if (url.pathname === "/me/export" && req.method === "GET") {
+      return j({ exported: new Date().toISOString(), profile: { name: u.name, email: u.email, created: new Date(u.created).toISOString() },
+        data: u.data ? JSON.parse(u.data) : null, activeSessions: u.sessions.filter((x) => x.exp > Date.now()).length });
+    }
+    if (url.pathname === "/me" && req.method === "DELETE") {
+      await this.state.storage.deleteAll(); return j({ deleted: true });
+    }
+    return j({ error: "not found" }, 404);
+  }
+}
 
 // Simple fixed-window counters per IP: 240 requests/min, 60 writes/min, 20 new plans/hour.
 export class Limiter {
