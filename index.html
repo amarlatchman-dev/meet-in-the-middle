@@ -2821,7 +2821,7 @@ function planDownloadIcs() {
 /* ---------------- reel mode ---------------- */
 // After the floods meet, reveal the best venue, then the end card.
 // &feature= picks what the reel shows after the floods meet:
-//   venue (default), top5, vote, leave, compare, open, parking, free, mode
+//   venue (default), top5, plan, vote, leave, compare, open, parking, free, mode
 async function reelFinale(R) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const end = (ms) => setTimeout(() => { $("reel-card").hidden = true; $("endcard").hidden = false; document.body.dataset.reelDone = "1"; }, ms || 3200);
@@ -2846,6 +2846,27 @@ async function reelFinale(R) {
   }
   if (!v) { setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, (GOALS[R.goal] || GOALS.fair).hud, "#ffffff"); return end(); }
 
+  if (feature === "plan") { // how to start a group plan, step by step, then the vote and the locked-in place
+    const steps = [
+      { a: "1. Tap Start a group plan", b: "halfwise.app", hud: "Step 1: start a group plan" },
+      { a: "2. Share the link", b: "group chat", hud: "Step 2: drop the link in the chat" },
+      { a: "3. Friends add their spot", b: "no sign-up", hud: "Step 3: everyone adds where they are" },
+      { a: "4. Vote and lock it in", b: "1 tap", hud: "Step 4: vote on the best places" },
+    ];
+    for (let k = 0; k < steps.length; k++) {
+      setHud("How to plan with your group", steps[k].hud, "#ffffff");
+      card("Start a group plan", steps.map((x, i) => ({ a: x.a, b: x.b, hi: i === k })), k === 2 ? "Their floods appear as they join." : "");
+      await wait(k === 0 ? 2400 : 2000);
+    }
+    const top = R.venues.slice(0, 3), v0 = Math.ceil(N * 0.6), v1 = N - v0 > 0 ? Math.ceil((N - v0) / 2) : 0, votes = [v0, v1, N - v0 - v1];
+    setHud("The group votes", `${N} friends · same link`, "#ffffff");
+    card("Where should we go?", top.map((x, i) => ({ a: x.name, b: `${"●".repeat(votes[i] || 0)} ${votes[i] || 0} vote${votes[i] === 1 ? "" : "s"}`, hi: i === 0 })), "Ranked by everyone's real travel time.");
+    await wait(3200);
+    await pickVenue(0);
+    setHud(`Locked in: ${v.name}`, fmtClock(at), "#ffffff");
+    card("Locked in ✓", [{ a: v.name, b: fmtClock(at), hi: true }, { a: "Calendar invite", b: "sent" }, { a: "Leave-at times", b: "for everyone" }], "Free at halfwise.app");
+    return end(4200);
+  }
   if (feature === "vote") { // illustrative group vote for the demo friends, then the locked-in plan
     const top = R.venues.slice(0, 3), v0 = Math.ceil(N * 0.6), v1 = N - v0 > 0 ? Math.ceil((N - v0) / 2) : 0, votes = [v0, v1, N - v0 - v1];
     setHud("The group voted", `${N} friends · top places by travel time`, "#ffffff");
