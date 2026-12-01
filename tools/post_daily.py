@@ -134,6 +134,33 @@ def record(e, out):
     subprocess.run(cmd, check=True)
 
 
+AUDIO = ROOT / "social" / "audio"
+
+
+def add_music(video, n):
+    """Mix a background track from social/audio/ under the reel (tracks take turns).
+    Returns the track name, or None when there are no tracks or ffmpeg fails."""
+    tracks = sorted(p for p in AUDIO.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".aac"))
+    if not tracks:
+        return None
+    track = tracks[n % len(tracks)]
+    try:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                   check=True, capture_output=True, text=True).stdout.strip())
+        out = video.with_name(video.stem + "-music.mp4")
+        fade = max(0.0, dur - 1.5)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-stream_loop", "-1", "-i", str(track),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-af", f"volume=0.85,afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=1.5",
+                        "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
+        out.replace(video)
+        print(f"Music: {track.name}")
+        return track.name
+    except (subprocess.CalledProcessError, ValueError) as ex:
+        print(f"::warning::Couldn't add music ({ex}); posting without it")
+        return None
+
+
 def g(method, path, **params):
     r = requests.request(method, f"{API}/{path}", params=params, timeout=120)
     if not r.ok:
@@ -216,6 +243,7 @@ def main():
             video = None
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
+    music = add_music(video, len(log.get("posted", [])))
     caption = caption_for(sched, e)
     if os.environ.get("DRY_RUN") == "1":
         print("Dry run: recorded, not posting.\n" + caption)
@@ -239,7 +267,7 @@ def main():
         except Exception as ex:
             failures.append(f"Facebook: {ex}")
     if done:  # log it even if one platform failed, so it isn't posted again tomorrow
-        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done})
+        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, **({"music": music} if music else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
     for f in failures:
