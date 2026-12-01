@@ -46,5 +46,6 @@
   {"id": "west-yorkshire", "name": "West Yorkshire", "path": "europe/united-kingdom/england/west-yorkshire", "metros": "Leeds, Bradford", "bbbike": ["Leeds"], "step": 0.25, "month": 10},
   {"id": "merseyside", "name": "Merseyside", "path": "europe/united-kingdom/england/merseyside", "metros": "Liverpool", "bbbike": ["Liverpool"], "step": 0.25, "month": 10},
   {"id": "bristol", "name": "Bristol", "path": "europe/united-kingdom/england/bristol", "metros": "Bristol", "bbbike": ["Bristol"], "step": 0.25, "month": 11},
-  {"id": "scotland", "name": "Scotland", "path": "europe/united-kingdom/scotland", "metros": "Glasgow, Edinburgh", "bbbike": ["Glasgow", "Edinburgh"], "month": 10}
+  {"id": "scotland", "name": "Scotland", "path": "europe/united-kingdom/scotland", "metros": "Glasgow, Edinburgh", "bbbike": ["Glasgow", "Edinburgh"], "month": 10},
+  {"id": "mumbai", "name": "Mumbai", "path": "asia/india/maharashtra", "metros": "Mumbai, Thane, Navi Mumbai", "clip": "18.85,72.75,19.45,73.25", "overpass_bbox": "18.85,72.75,19.45,73.25", "bbbike": ["Mumbai"], "step": 0.25, "speed_factor": 0.5, "month": 1}
 ]

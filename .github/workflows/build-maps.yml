@@ -78,6 +78,7 @@ jobs:
           P: ${{ matrix.region.path }}
           BBBIKE: ${{ join(matrix.region.bbbike, ' ') }}
           OVERPASS_BBOX: ${{ matrix.region.overpass_bbox }}
+          CLIP: ${{ matrix.region.clip }}
         run: |
           # Geofabrik blocks GitHub's servers at times, so try the OpenStreetMap France mirror too.
           # Mirror folder names use underscores where Geofabrik uses hyphens.
@@ -126,6 +127,11 @@ jobs:
             osmium merge ov/*.pbf -o region.osm.pbf && ok=1
           fi
           [ "$ok" = 1 ] || { echo "::error::No download source worked for $P"; exit 1; }
+          if [ -n "$CLIP" ]; then
+            # keep just the metro area (S,W,N,E) from a bigger download
+            IFS=, read -r S W N E <<< "$CLIP"
+            osmium extract -b "$W,$S,$E,$N" region.osm.pbf -o clipped.osm.pbf && mv clipped.osm.pbf region.osm.pbf
+          fi
           ls -la region.osm.pbf
 
       - name: Filter roads and places
@@ -149,8 +155,9 @@ jobs:
           ID: ${{ matrix.region.id }}
           NAME: ${{ matrix.region.name }}
           STEP: ${{ matrix.region.step || 0.5 }}
+          SPEED: ${{ matrix.region.speed_factor || 1 }}
         run: |
-          python tools/build_region.py roads.osm.pbf "out/$ID" --step "$STEP" --name "$NAME"
+          python tools/build_region.py roads.osm.pbf "out/$ID" --step "$STEP" --name "$NAME" --speed-factor "$SPEED"
           python tools/build_pois.py pois.osm.pbf "out/$ID" --step "$STEP"
           python tools/build_transit.py transit.osm.pbf "out/$ID" --step "$STEP"
           du -sh "out/$ID"

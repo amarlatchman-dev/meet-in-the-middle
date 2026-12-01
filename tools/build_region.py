@@ -151,6 +151,8 @@ def main():
     ap.add_argument("--bbox", help="S,W,N,E (default: whole file)")
     ap.add_argument("--step", type=float, default=0.5, help="tile size in degrees")
     ap.add_argument("--name", default="Southern Ontario")
+    ap.add_argument("--speed-factor", type=float, default=1.0,
+                    help="scale driving speeds for local traffic (e.g. 0.5 where real speeds are far below the limits)")
     a = ap.parse_args()
     bbox = [float(x) for x in a.bbox.split(",")] if a.bbox else None
 
@@ -213,7 +215,7 @@ def main():
 
     os.makedirs(os.path.join(a.out_dir, "tiles"), exist_ok=True)
     manifest = {
-        "version": 1, "name": a.name, "step": step, "bbox": [round(v, 5) for v in bbox],
+        "version": 1, "name": a.name, "step": step, "speedFactor": a.speed_factor, "bbox": [round(v, 5) for v in bbox],
         "built": datetime.date.today().isoformat(), "tiles": [],
     }
     total_bytes = 0

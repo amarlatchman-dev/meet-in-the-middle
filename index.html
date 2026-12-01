@@ -1161,7 +1161,7 @@ function buildLocalGraph(tiles, bbox, mode, transitTiles) {
       if (!inB(a) && !inB(b)) continue;
       const onFoot = mode === "walk" || mode === "transit";
       if (mode === "drive" ? c === 13 : (c === 0 || c === 8)) continue;
-      const speed = onFoot ? WALK_MS : mode === "bike" ? (c === 13 ? WALK_MS : BIKE_MS) : ((D.spd[k] || CLASS_KMH[c] || 35) / 3.6) * 0.8;
+      const speed = onFoot ? WALK_MS : mode === "bike" ? (c === 13 ? WALK_MS : BIKE_MS) : ((D.spd[k] || CLASS_KMH[c] || 35) / 3.6) * 0.8 * (D.sf || 1);
       const ow = onFoot ? 0 : D.ow[k];
       const la = L(a), lb = L(b), d = D.len[k], cost = d / speed;
       if (tiles.length > 1) {
@@ -1311,14 +1311,15 @@ async function analyzeLocal(regions) {
   const use = regions.filter((r) => boxesOverlap(r.bbox, box));
   const manifests = await Promise.all(use.map((r) => loadManifest(r.roads)));
   const need = [];
-  manifests.forEach((m, i) => m.tiles.forEach((t) => { if (boxesOverlap(t.bbox, box)) need.push({ url: use[i].base + t.file, bytes: t.bytes }); }));
+  manifests.forEach((m, i) => m.tiles.forEach((t) => { if (boxesOverlap(t.bbox, box)) need.push({ url: use[i].base + t.file, bytes: t.bytes, sf: m.speedFactor || use[i].speedFactor || 1 }); }));
   if (!need.length) throw new Error("no map tiles here");
   const M = { name: use.map((r) => r.name).join(" + "), built: use.map((r) => r.built).sort()[0] };
   const mb = need.reduce((t, x) => t + x.bytes, 0) / 1e6;
   if (mb > 120) throw new Error("area too large for pre-built tiles");
   setStatus(`Loading the ${M.name} road map…`, "busy");
-  const D = await loadTiles(need, (got, total) =>
+  const Dl = await loadTiles(need, (got, total) =>
     setStatus(`Loading ${need.length} road map tile${need.length > 1 ? "s" : ""} (${(got / 1e6).toFixed(1)} of ${(total / 1e6).toFixed(1)} MB)…`, "busy"));
+  const D = Dl.map((d, i) => ({ ...d, sf: need[i].sf })); // per-region driving speed factor
   let TT = null;
   if (mode === "transit") {
     const tregs = use.filter((r) => r.transit);
