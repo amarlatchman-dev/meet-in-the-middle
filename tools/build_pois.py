@@ -31,7 +31,7 @@ WANT = {
 # entertainment found by sport tag (pool halls, laser tag, go-karts...)
 SPORTS = {"billiards", "snooker", "laser_tag", "paintball", "karting", "axe_throwing", "10pin", "bowling", "escape_game"}
 KEEP = ["amenity", "shop", "leisure", "tourism", "sport", "brand", "cuisine", "opening_hours", "fee",
-        "parking", "capacity", "access", "maxstay", "parking:fee",
+        "parking", "capacity", "access", "maxstay", "parking:fee", "wikidata", "wikipedia",
         "diet:vegetarian", "diet:vegan", "diet:halal", "website"]
 
 

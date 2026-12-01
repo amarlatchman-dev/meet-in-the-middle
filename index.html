@@ -1540,6 +1540,7 @@ async function finishResultAndNearby() {
 // Distances show in miles for groups in the UK, kilometres elsewhere
 let useMiles = false;
 const UK_BOX = [49.8, -8.7, 60.95, 1.9];
+function inIndia(lat, lon) { return lat >= 6 && lat <= 37.5 && lon >= 68 && lon <= 97.5; }
 function inUK(lat, lon) { return lat >= UK_BOX[0] && lat <= UK_BOX[2] && lon >= UK_BOX[1] && lon <= UK_BOX[3]; }
 const MILES_COUNTRIES = new Set(["US", "GB", "LR", "MM"]);
 let unitsCountry = "";
@@ -1870,7 +1871,9 @@ async function rankVenues(R) {
   const at = meetDate();
   const scored = cand.filter((v) => v.t && v.t.every((x) => x < Infinity)).map((v) => {
     const open = openAt(v.tags.opening_hours, at);
-    const detail = (v.tags.cuisine ? 0.5 : 0) + (v.tags.website ? 0.5 : 0) + (v.tags.opening_hours ? 0.5 : 0);
+    const detail = (v.tags.cuisine ? 0.5 : 0) + (v.tags.website ? 0.5 : 0) + (v.tags.opening_hours ? 0.5 : 0)
+      // in India, favour well-known places: ones with a Wikipedia/Wikidata entry or a known brand
+      + (inIndia(v.lat, v.lon) ? (v.tags.wikidata || v.tags.wikipedia ? 4 : 0) + (v.tags.brand ? 1.5 : 0) : 0);
     v.open = open;
     v.been = recentFor(v);
     const fast = (settings.want === "any" || settings.want === "food") && /^(fast_food|food_court)$/.test(v.tags.amenity || "") ? 3 : 0; // groups usually want somewhere to sit

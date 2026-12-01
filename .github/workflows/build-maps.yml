@@ -79,6 +79,7 @@ jobs:
           BBBIKE: ${{ join(matrix.region.bbbike, ' ') }}
           OVERPASS_BBOX: ${{ matrix.region.overpass_bbox }}
           CLIP: ${{ matrix.region.clip }}
+          EXTRA: ${{ join(matrix.region.extra_paths, ' ') }}
         run: |
           # Geofabrik blocks GitHub's servers at times, so try the OpenStreetMap France mirror too.
           # Mirror folder names use underscores where Geofabrik uses hyphens.
@@ -127,6 +128,29 @@ jobs:
             osmium merge ov/*.pbf -o region.osm.pbf && ok=1
           fi
           [ "$ok" = 1 ] || { echo "::error::No download source worked for $P"; exit 1; }
+          if [ -n "$EXTRA" ]; then
+            # metro areas that span several states: download the others and merge
+            n=1; cp region.osm.pbf part0.osm.pbf
+            for ep in $EXTRA; do
+              eu="${ep//-/_}"; got=0
+              for url in "https://download.openstreetmap.fr/extracts/$ep-latest.osm.pbf" "https://download.openstreetmap.fr/extracts/$eu-latest.osm.pbf" "https://download.geofabrik.de/$ep-latest.osm.pbf"; do
+                for i in 1 2; do
+                  echo "Trying $url (attempt $i)"
+                  if curl -fL --connect-timeout 30 --max-time 3600 -o "part$n.osm.pbf" "$url"; then got=1; break 2; fi
+                  sleep 15
+                done
+              done
+              [ "$got" = 1 ] && n=$((n+1)) || echo "::warning::Couldn't download $ep; building without it"
+            done
+            if [ -n "$CLIP" ]; then  # clip each part first so the merge stays small
+              IFS=, read -r S W N E <<< "$CLIP"
+              for f in part*.osm.pbf; do osmium extract -b "$W,$S,$E,$N" "$f" -o "c-$f"; done
+              osmium merge c-part*.osm.pbf -o region.osm.pbf
+            else
+              osmium merge part*.osm.pbf -o region.osm.pbf
+            fi
+            rm -f part*.osm.pbf c-part*.osm.pbf
+          fi
           if [ -n "$CLIP" ]; then
             # keep just the metro area (S,W,N,E) from a bigger download
             IFS=, read -r S W N E <<< "$CLIP"
