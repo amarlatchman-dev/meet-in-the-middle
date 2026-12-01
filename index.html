@@ -886,14 +886,14 @@ async function reverseLabel(lat, lon, rich) {
     const j = await r.json();
     const pr = j.features[0] && j.features[0].properties;
     if (!pr) throw 0;
-    if (rich) return { main: pr.name || pr.street || pr.district || pr.city, area: [pr.district || pr.locality, pr.city].filter(Boolean).join(", ") };
+    if (rich) return { main: pr.name || pr.street || pr.district || pr.city, area: [pr.district || pr.locality, pr.city].filter(Boolean).join(", "), cc: (pr.countrycode || "").toUpperCase() };
     return pr.name || [pr.housenumber, pr.street].filter(Boolean).join(" ") || pr.district || pr.city || "Dropped pin";
   } catch (e) {
     try {
       const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat=${lat}&lon=${lon}`);
       const j = await r.json(); const a = j.address || {};
       const main = j.name || a.road || a.neighbourhood || a.suburb;
-      if (rich) return { main, area: [a.suburb || a.neighbourhood, a.city || a.town].filter(Boolean).join(", ") };
+      if (rich) return { main, area: [a.suburb || a.neighbourhood, a.city || a.town].filter(Boolean).join(", "), cc: (a.country_code || "").toUpperCase() };
       return main || "Dropped pin";
     } catch (e2) { return rich ? null : null; }
   }
@@ -1518,6 +1518,12 @@ async function finishResult() {
   const place = await reverseLabel(lat, lon, true);
   if (result !== R) return;
   R.place = REEL && QS.get("place") ? { main: QS.get("place"), area: "" } : place && place.main ? place : { main: `${lat.toFixed(4)}, ${lon.toFixed(4)}`, area: "" };
+  // miles where people use them (US, UK), based on the meeting spot's country
+  if (place && place.cc) {
+    const miles = MILES_COUNTRIES.has(place.cc);
+    if (miles !== useMiles) { useMiles = miles; unitsCountry = place.cc; syncMarkers(); if (R.venues) renderVenues(); if (typeof renderNearby === "function") renderNearby(); }
+    unitsCountry = place.cc;
+  }
   renderResults();
   if (anim.phase === "done") showMeetMarker();
 }
@@ -1534,7 +1540,10 @@ async function finishResultAndNearby() {
 let useMiles = false;
 const UK_BOX = [49.8, -8.7, 60.95, 1.9];
 function inUK(lat, lon) { return lat >= UK_BOX[0] && lat <= UK_BOX[2] && lon >= UK_BOX[1] && lon <= UK_BOX[3]; }
-function updateUnits() { useMiles = people.length > 0 && people.every((p) => inUK(p.lat, p.lon)); }
+const MILES_COUNTRIES = new Set(["US", "GB", "LR", "MM"]);
+let unitsCountry = "";
+// first guess before the country is known: the UK box, or the last country used
+function updateUnits() { useMiles = people.length > 0 && (people.every((p) => inUK(p.lat, p.lon)) || MILES_COUNTRIES.has(unitsCountry)); }
 function fmtKm(m) {
   if (useMiles) { const mi = m / 1609.34; return mi < 0.1 ? `${Math.round(m * 1.0936 / 10) * 10} yd` : `${mi < 10 ? mi.toFixed(1) : Math.round(mi)} mi`; }
   return m < 950 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
