@@ -38,6 +38,15 @@
         "instagram",
         "facebook"
       ]
+    },
+    {
+      "id": "india-andheri-thane-bandra-where-do-we-meet",
+      "category": "india",
+      "date": "2026-12-01",
+      "at": "2026-12-01T11:11:11Z",
+      "platforms": [
+        "facebook"
+      ]
     }
   ]
 }
