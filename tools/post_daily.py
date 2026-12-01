@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Amar Latchman. All rights reserved. Proprietary; see LICENSE.
 """
-Post today's Halfwise reel to Instagram and the Facebook Page.
+Post the next Halfwise reel to Instagram and the Facebook Page.
 
-Picks the next not-yet-posted entry from social/schedule.json (see social/posted.json),
+Rotates through the categories in social/schedule.json and picks that
+category's next not-yet-posted entry (see social/posted.json),
 records it with tools/record_reel.js, then uploads it as a Reel to both
 accounts through the Meta Graph API.
 
@@ -11,6 +12,8 @@ Environment:
   META_TOKEN   system-user access token (required; GitHub secret)
   PAGE_ID      Facebook Page ID (optional; found from the token if blank)
   POST_INDEX   force a schedule entry by number (optional; still logged)
+  IGNORE_LIMIT "1" posts even if posts_per_day is already used up (manual runs)
+  CHECK_ONLY   "1" only prints due=1/0 (whether a scheduled run should post)
   PLATFORMS    "instagram,facebook" (default both)
   DRY_RUN      "1" records the reel but posts nothing
 """
@@ -47,18 +50,70 @@ def read_log():
         return {"posted": []}
 
 
-def candidates(sched, log):
+def post_category(sched, rec_or_entry):
+    """Category of a post (or of a log record, via its post id)."""
+    if rec_or_entry.get("category"):
+        return rec_or_entry["category"]
+    by_id = {p["id"]: p.get("category", "ontario") for p in sched["posts"]}
+    return by_id.get(rec_or_entry.get("id"), "ontario")
+
+
+def daytime(sched, cat):
+    """Whether it's 9 am to 10 pm in the category's timezone (posts land when people are awake)."""
+    c = next((c for c in sched.get("categories", []) if c["id"] == cat), {})
+    try:
+        from zoneinfo import ZoneInfo
+        return 9 <= dt.datetime.now(ZoneInfo(c["timezone"])).hour <= 22
+    except Exception:
+        return True
+
+
+def next_category(sched, log):
+    """Rotate through categories: of those where it's daytime, the one posted least recently goes next."""
+    cats = [c["id"] for c in sched.get("categories", [])] or ["ontario"]
+    have = {post_category(sched, p) for p in sched["posts"]}
+    cats = [c for c in cats if c in have] or cats
+    awake = [c for c in cats if daytime(sched, c)]
+    cats = awake or cats
+    last = {}
+    for rec in log.get("posted", []):
+        c = post_category(sched, rec)
+        last[c] = max(last.get(c, ""), rec.get("at") or rec.get("date", ""))
+    return sorted(cats, key=lambda c: (c in last, last.get(c, ""), cats.index(c)))[0]
+
+
+def candidates(sched, log, category=None):
     """Schedule entries in posting order: never-posted first (in list order),
-    then the least recently posted. A forced POST_INDEX goes first."""
+    then the least recently posted. A forced POST_INDEX goes first.
+    With a category, only that category's entries (falls back to all)."""
     posts = sched["posts"]
     last = {}
     for rec in log.get("posted", []):
         last[rec["id"]] = max(last.get(rec["id"], ""), rec["date"])
-    order = sorted(range(len(posts)), key=lambda i: (posts[i]["id"] in last, last.get(posts[i]["id"], ""), i))
+    pool = [i for i in range(len(posts)) if category is None or post_category(sched, posts[i]) == category] or list(range(len(posts)))
+    order = sorted(pool, key=lambda i: (posts[i]["id"] in last, last.get(posts[i]["id"], ""), i))
     if os.environ.get("POST_INDEX", "").strip():
         forced = int(os.environ["POST_INDEX"]) % len(posts)
         order = [forced] + [i for i in order if i != forced]
     return order
+
+
+def category_tags(sched, e):
+    c = next((c for c in sched.get("categories", []) if c["id"] == post_category(sched, e)), None)
+    return (c or {}).get("hashtags") or sched.get("hashtags_default", "")
+
+
+def due(sched, log):
+    """Whether this run should post: at most posts_per_day in 24 hours, spaced out."""
+    per_day = max(1, int(sched.get("posts_per_day", 1)))
+    gap = max(2.5, 24 / per_day * 0.5)
+    now = dt.datetime.now(dt.timezone.utc)
+    times = [dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) for r in log.get("posted", []) if r.get("at")]
+    if any(now - t < dt.timedelta(hours=gap) for t in times):
+        return False, f"last post was less than {gap:g} hours ago"
+    if sum(1 for t in times if now - t < dt.timedelta(hours=24)) >= per_day:
+        return False, f"already posted {per_day} in the last 24 hours"
+    return True, ""
 
 
 def caption_for(sched, e):
@@ -66,7 +121,7 @@ def caption_for(sched, e):
     return (
         f"{e['hook']} 📍 {body}\n\n"
         f"Try it with your group: halfwise.app (link in bio)\n\n"
-        f"{e.get('tags', '')} {sched.get('hashtags_default', '')}".strip()
+        f"{e.get('tags', '')} {category_tags(sched, e)}".strip()
     )
 
 
@@ -136,13 +191,18 @@ def main():
     sched = json.loads((ROOT / "social" / "schedule.json").read_text())
     log = read_log()
     today = today_toronto()
-    forced = bool(os.environ.get("POST_INDEX", "").strip())
-    now = dt.datetime.now(dt.timezone.utc)
-    recent = [r for r in log.get("posted", []) if r.get("at") and now - dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) < dt.timedelta(hours=18)]
-    if not forced and recent:
-        print(f"A reel was posted less than 18 hours ago ({recent[-1]['at']}); nothing to do.")
+    picked = bool(os.environ.get("POST_INDEX", "").strip())
+    forced = picked or os.environ.get("IGNORE_LIMIT") == "1"  # manual runs post now
+    ok, why = due(sched, log)
+    if os.environ.get("CHECK_ONLY") == "1":  # cheap pre-check before installing the recorder
+        print(f"due={'1' if (ok or forced) else '0'}")
         return
-    order = candidates(sched, log)
+    if not forced and not ok:
+        print(f"Not posting now: {why}.")
+        return
+    category = None if picked else next_category(sched, log)
+    print(f"Category: {category or 'forced entry'}")
+    order = candidates(sched, log, category)
     video = e = None
     for i in order[:4]:  # if a reel fails to record, try the next unposted one
         e = sched["posts"][i]
@@ -179,7 +239,7 @@ def main():
         except Exception as ex:
             failures.append(f"Facebook: {ex}")
     if done:  # log it even if one platform failed, so it isn't posted again tomorrow
-        log.setdefault("posted", []).append({"id": e["id"], "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done})
+        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
     for f in failures:

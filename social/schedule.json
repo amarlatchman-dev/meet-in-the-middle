@@ -1,6 +1,39 @@
 {
-  "_about": "Daily reels for Instagram + Facebook, GTA and Southern Ontario only for now (the pre-built maps cover Ontario). The workflow posts one entry per day: the first entry (in list order) that hasn't been posted yet, using social/posted.json as the log, so editing or reordering this list never causes repeats. Give new entries a unique 'id'. Keys: city, hook, people ('Name@lat,lon|...'), optional mode (drive|transit|bike|walk), goal (fair|balanced|total), want (any|food|drinks|coffee|activity|free), feature (venue|top5|leave|compare|open|parking|free|mode), when ('HH:MM'), place, caption.",
+  "_about": "Reels for Instagram + Facebook. posts_per_day sets how many go out per day (the workflow runs 5 times a day and skips runs once enough have posted). Each post goes to the category posted least recently among those where it's daytime (9 am to 10 pm in its timezone), then picks that category's first not-yet-posted entry, using social/posted.json as the log, so editing or reordering never causes repeats. Give new entries a unique 'id' and a 'category'. Keys: city, hook, people ('Name@lat,lon|...'), optional mode (drive|transit|bike|walk), goal (fair|balanced|total), want (any|food|drinks|coffee|activity|free), feature (venue|top5|plan|vote|leave|compare|open|parking|free|mode), when ('HH:MM'), place, caption, tags (extra hashtags).",
   "start_date": "2026-11-20",
+  "posts_per_day": 3,
+  "categories": [
+    {
+      "id": "ontario",
+      "name": "Southern Ontario",
+      "hashtags": "#toronto #gta #ontario #friends #hangout #thingstodotoronto #halfwise",
+      "timezone": "America/Toronto"
+    },
+    {
+      "id": "newyork",
+      "name": "New York",
+      "hashtags": "#nyc #newyork #newyorkcity #brooklyn #friends #thingstodonyc #halfwise",
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "hashtags": "#india #friends #weekendplans #foodie #halfwise",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "id": "uk",
+      "name": "UK",
+      "hashtags": "#uk #friends #thingstodo #pubs #halfwise",
+      "timezone": "Europe/London"
+    },
+    {
+      "id": "northamerica",
+      "name": "Rest of North America",
+      "hashtags": "#usa #canada #friends #hangout #halfwise",
+      "timezone": "America/Chicago"
+    }
+  ],
   "hashtags_default": "#toronto #gta #ontario #friends #hangout #thingstodotoronto #halfwise",
   "posts": [
     {
@@ -11,7 +44,8 @@
       "want": "food",
       "feature": "plan",
       "when": "19:00",
-      "caption": "1) Tap Start a group plan 2) Share the link in your group chat 3) Friends add where they're coming from, no sign-up 4) Vote and lock it in. Everyone gets a calendar invite and their leave-at time."
+      "caption": "1) Tap Start a group plan 2) Share the link in your group chat 3) Friends add where they're coming from, no sign-up 4) Vote and lock it in. Everyone gets a calendar invite and their leave-at time.",
+      "category": "ontario"
     },
     {
       "id": "plan-your-next-hangout-in-30-seconds",
@@ -21,7 +55,8 @@
       "want": "drinks",
       "feature": "plan",
       "when": "20:00",
-      "caption": "Start a group plan, drop the link in the chat, and let everyone add their spot and vote. Halfwise finds the place that's fair for all of you."
+      "caption": "Start a group plan, drop the link in the chat, and let everyone add their spot and vote. Halfwise finds the place that's fair for all of you.",
+      "category": "ontario"
     },
     {
       "id": "no-more-where-should-we-go",
@@ -31,7 +66,8 @@
       "want": "any",
       "feature": "plan",
       "when": "18:30",
-      "caption": "One link for the whole group: everyone adds where they're coming from, votes on the top places, and the host locks it in. Free, no sign-up."
+      "caption": "One link for the whole group: everyone adds where they're coming from, votes on the top places, and the host locks it in. Free, no sign-up.",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -41,7 +77,8 @@
       "feature": "venue",
       "when": "19:00",
       "caption": "Halfwise finds a restaurant that's fair for everyone, not just the person who picks.",
-      "id": "4-friends-1-restaurant-0-arguments"
+      "id": "4-friends-1-restaurant-0-arguments",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -51,7 +88,8 @@
       "feature": "top5",
       "when": "19:30",
       "caption": "The top 5 places ranked by everyone's real travel time. Vote, pick, done.",
-      "id": "stop-arguing-in-the-group-chat"
+      "id": "stop-arguing-in-the-group-chat",
+      "category": "ontario"
     },
     {
       "city": "Toronto",
@@ -61,7 +99,8 @@
       "feature": "leave",
       "when": "19:00",
       "caption": "Everyone gets their own leave-at time so the whole group arrives together.",
-      "id": "when-should-everyone-leave"
+      "id": "when-should-everyone-leave",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -69,7 +108,8 @@
       "people": "Nia@43.6453,-79.3806|Theo@43.6383,-79.4201|Zara@43.6623,-79.3307|Sam@43.8971,-78.8658",
       "feature": "compare",
       "caption": "Fairest, Balanced or Least total? One far-away friend changes everything.",
-      "id": "why-the-middle-isn-t-always-fair"
+      "id": "why-the-middle-isn-t-always-fair",
+      "category": "ontario"
     },
     {
       "city": "Toronto",
@@ -80,7 +120,8 @@
       "feature": "mode",
       "when": "14:00",
       "caption": "Transit mode uses subway, streetcar and GO lines to find a spot fair for everyone without a car.",
-      "id": "driving-vs-the-ttc-where-do-you-meet"
+      "id": "driving-vs-the-ttc-where-do-you-meet",
+      "category": "ontario"
     },
     {
       "city": "We voted on where to eat",
@@ -90,7 +131,8 @@
       "feature": "vote",
       "when": "19:00",
       "caption": "Start a group plan, share the link, everyone votes, lock it in. Calendar invite and leave-at times included.",
-      "id": "we-voted-on-where-to-eat"
+      "id": "we-voted-on-where-to-eat",
+      "category": "ontario"
     },
     {
       "city": "Our friend group's fair spot",
@@ -100,7 +142,8 @@
       "feature": "leave",
       "when": "19:00",
       "caption": "Save your group once, then plan again in one tap. Everyone gets their own leave-at time.",
-      "id": "our-friend-group-s-fair-spot"
+      "id": "our-friend-group-s-fair-spot",
+      "category": "ontario"
     },
     {
       "city": "Durham Region",
@@ -109,7 +152,8 @@
       "want": "food",
       "feature": "venue",
       "when": "18:30",
-      "id": "ajax-whitby-oshawa-pickering-who-drives-least"
+      "id": "ajax-whitby-oshawa-pickering-who-drives-least",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -119,7 +163,8 @@
       "feature": "open",
       "when": "23:00",
       "caption": "Filter to places open when you meet, not just open now.",
-      "id": "late-night-what-s-actually-still-open"
+      "id": "late-night-what-s-actually-still-open",
+      "category": "ontario"
     },
     {
       "city": "Hamilton & Burlington",
@@ -128,7 +173,8 @@
       "want": "drinks",
       "feature": "venue",
       "when": "20:00",
-      "id": "hamilton-to-burlington-meet-in-the-middle"
+      "id": "hamilton-to-burlington-meet-in-the-middle",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -138,7 +184,8 @@
       "feature": "free",
       "when": "13:00",
       "caption": "Parks, libraries, malls and more: fair for everyone and free.",
-      "id": "hangout-spots-that-cost-0"
+      "id": "hangout-spots-that-cost-0",
+      "category": "ontario"
     },
     {
       "city": "Waterloo Region",
@@ -147,7 +194,8 @@
       "want": "coffee",
       "feature": "top5",
       "when": "15:00",
-      "id": "kitchener-waterloo-cambridge-guelph-the-fair-spo"
+      "id": "kitchener-waterloo-cambridge-guelph-the-fair-spo",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -157,7 +205,8 @@
       "feature": "parking",
       "when": "19:00",
       "caption": "See free and paid parking right next to the spot.",
-      "id": "where-to-park-when-you-meet-up"
+      "id": "where-to-park-when-you-meet-up",
+      "category": "ontario"
     },
     {
       "city": "Toronto",
@@ -167,7 +216,8 @@
       "want": "coffee",
       "feature": "mode",
       "when": "11:00",
-      "id": "biking-across-toronto-where-do-you-meet"
+      "id": "biking-across-toronto-where-do-you-meet",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -177,7 +227,8 @@
       "feature": "venue",
       "when": "19:30",
       "caption": "Escape rooms, bowling, arcades, karaoke, pool halls: find the fair one.",
-      "id": "escape-room-night-fair-for-everyone"
+      "id": "escape-room-night-fair-for-everyone",
+      "category": "ontario"
     },
     {
       "city": "York Region",
@@ -186,7 +237,8 @@
       "want": "food",
       "feature": "leave",
       "when": "18:30",
-      "id": "newmarket-richmond-hill-stouffville-vaughan"
+      "id": "newmarket-richmond-hill-stouffville-vaughan",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -195,7 +247,8 @@
       "want": "food",
       "feature": "top5",
       "when": "19:00",
-      "id": "10-friends-one-fair-spot"
+      "id": "10-friends-one-fair-spot",
+      "category": "ontario"
     },
     {
       "city": "Niagara",
@@ -203,7 +256,8 @@
       "people": "Cam@43.1594,-79.2469|Lou@43.0896,-79.0849|Rhea@43.2557,-79.8711|Sid@43.3255,-79.7990",
       "want": "drinks",
       "feature": "compare",
-      "id": "st-catharines-to-niagara-falls-meet-halfway"
+      "id": "st-catharines-to-niagara-falls-meet-halfway",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -213,7 +267,8 @@
       "feature": "leave",
       "when": "10:30",
       "caption": "Two people, one fair coffee spot, and when to leave.",
-      "id": "coffee-date-halfway"
+      "id": "coffee-date-halfway",
+      "category": "ontario"
     },
     {
       "city": "Toronto",
@@ -223,7 +278,8 @@
       "want": "food",
       "feature": "leave",
       "when": "18:00",
-      "id": "subway-vs-streetcar-vs-go-fair-for-transit-rider"
+      "id": "subway-vs-streetcar-vs-go-fair-for-transit-rider",
+      "category": "ontario"
     },
     {
       "city": "Barrie to Toronto",
@@ -231,7 +287,8 @@
       "people": "Ty@44.3894,-79.6903|Ally@44.0592,-79.4613|Ken@43.6453,-79.3806|Jo@43.5183,-79.8774",
       "want": "food",
       "feature": "compare",
-      "id": "barrie-newmarket-toronto-who-drives-farthest"
+      "id": "barrie-newmarket-toronto-who-drives-farthest",
+      "category": "ontario"
     },
     {
       "city": "Greater Toronto Area",
@@ -240,7 +297,406 @@
       "want": "drinks",
       "feature": "parking",
       "when": "21:00",
-      "id": "brampton-markham-mississauga-who-drives-least"
+      "id": "brampton-markham-mississauga-who-drives-least",
+      "category": "ontario"
+    },
+    {
+      "id": "newyork-4-boroughs-1-fair-spot",
+      "category": "newyork",
+      "city": "New York City",
+      "hook": "4 boroughs. 1 fair spot.",
+      "people": "Maya@40.7081,-73.9571|Luis@40.7644,-73.9235|Aisha@40.8116,-73.9465|Jake@40.6710,-73.9814",
+      "caption": "Williamsburg, Astoria, Harlem and Park Slope. Halfwise finds the bar that's fair for all four.",
+      "mode": "transit",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:30"
+    },
+    {
+      "id": "newyork-brooklyn-vs-queens-where-do-we-eat",
+      "category": "newyork",
+      "city": "New York City",
+      "hook": "Brooklyn vs Queens: where do we eat?",
+      "people": "Dev@40.6710,-73.9814|Grace@40.7675,-73.8331|Tom@40.7447,-73.9485",
+      "caption": "Park Slope, Flushing and LIC. The top 5 restaurants ranked by everyone's real subway time.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00"
+    },
+    {
+      "id": "newyork-jersey-friends-nyc-friends",
+      "category": "newyork",
+      "city": "New York + New Jersey",
+      "hook": "Jersey friends + NYC friends = ?",
+      "people": "Nina@40.7440,-74.0324|Chris@40.7178,-74.0431|Omar@40.7580,-73.9855|Kim@40.8615,-73.8905",
+      "caption": "Hoboken, Jersey City, Midtown and the Bronx. Halfwise finds the middle that's actually fair.",
+      "mode": "transit",
+      "want": "any",
+      "feature": "compare",
+      "when": "19:00"
+    },
+    {
+      "id": "newyork-when-should-everyone-leave",
+      "category": "newyork",
+      "city": "New York City",
+      "hook": "When should everyone leave?",
+      "people": "Sam@40.6437,-74.0736|Rosa@40.8116,-73.9465|Eli@40.7675,-73.8331",
+      "caption": "Staten Island, Harlem and Flushing. Everyone gets their own leave-at time so you all arrive together.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:30"
+    },
+    {
+      "id": "newyork-coffee-halfway-between-brooklyn-and-the-bronx",
+      "category": "newyork",
+      "city": "New York City",
+      "hook": "Coffee halfway between Brooklyn and the Bronx",
+      "people": "Jade@40.7081,-73.9571|Marco@40.8615,-73.8905",
+      "caption": "Two friends, two boroughs, one fair coffee spot.",
+      "mode": "transit",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "11:00"
+    },
+    {
+      "id": "newyork-free-things-to-do-fair-for-the-whole-group",
+      "category": "newyork",
+      "city": "New York Metro",
+      "hook": "Free things to do, fair for the whole group",
+      "people": "Ava@40.9312,-73.8988|Ben@40.7357,-74.1724|Lena@40.6710,-73.9814|Ravi@40.7644,-73.9235",
+      "caption": "Yonkers, Newark, Park Slope and Astoria. Parks and free spots that are fair for everyone.",
+      "want": "free",
+      "feature": "free",
+      "when": "14:00"
+    },
+    {
+      "id": "newyork-start-a-group-plan-for-your-nyc-crew",
+      "category": "newyork",
+      "city": "New York City",
+      "hook": "Start a group plan for your NYC crew",
+      "people": "Zoe@40.7081,-73.9571|Ken@40.7447,-73.9485|Mia@40.8116,-73.9465|Ty@40.6710,-73.9814",
+      "caption": "Share one link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "plan",
+      "when": "19:00"
+    },
+    {
+      "id": "india-andheri-thane-bandra-where-do-we-meet",
+      "category": "india",
+      "city": "Mumbai",
+      "hook": "Andheri, Thane, Bandra: where do we meet?",
+      "people": "Riya@19.1197,72.8468|Arjun@19.2183,72.9781|Sneha@19.0596,72.8295|Kabir@19.0771,72.9986",
+      "caption": "Halfwise finds the café that's fair for everyone, even with Mumbai traffic.",
+      "want": "food",
+      "feature": "venue",
+      "when": "19:30",
+      "tags": "#mumbai #mumbaifoodie"
+    },
+    {
+      "id": "india-gurgaon-noida-delhi",
+      "category": "india",
+      "city": "Delhi NCR",
+      "hook": "Gurgaon + Noida + Delhi = ?",
+      "people": "Aman@28.4950,77.0895|Priya@28.5707,77.3260|Rohan@28.5921,77.0460|Isha@28.7495,77.0565",
+      "caption": "Cyber City, Noida, Dwarka and Rohini. The top 5 places ranked by everyone's real travel time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:30",
+      "tags": "#delhi #gurgaon #noida #delhincr"
+    },
+    {
+      "id": "india-whitefield-to-koramangala-without-the-fight",
+      "category": "india",
+      "city": "Bengaluru",
+      "hook": "Whitefield to Koramangala, without the fight",
+      "people": "Karthik@12.9698,77.7500|Ananya@12.9352,77.6245|Vikram@13.0358,77.5970|Meera@12.9250,77.5938",
+      "caption": "Halfwise picks a spot that's fair for all four, using real Bangalore road times.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "20:00",
+      "tags": "#bangalore #bengaluru"
+    },
+    {
+      "id": "india-hitech-city-vs-secunderabad-who-travels-more",
+      "category": "india",
+      "city": "Hyderabad",
+      "hook": "Hitech City vs Secunderabad: who travels more?",
+      "people": "Sai@17.4435,78.3772|Divya@17.4399,78.4983|Rahul@17.4948,78.3996|Fatima@17.4156,78.4347",
+      "caption": "See everyone's travel time side by side, then pick the fairest spot.",
+      "want": "food",
+      "feature": "compare",
+      "when": "19:30",
+      "tags": "#hyderabad"
+    },
+    {
+      "id": "india-when-should-everyone-leave",
+      "category": "india",
+      "city": "Chennai",
+      "hook": "When should everyone leave?",
+      "people": "Arun@13.0418,80.2341|Lakshmi@13.0012,80.2565|Vijay@13.0850,80.2101|Nila@12.9815,80.2180",
+      "caption": "T Nagar, Adyar, Anna Nagar and Velachery. Everyone gets their own leave-at time.",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#chennai"
+    },
+    {
+      "id": "india-hinjewadi-to-koregaon-park-the-fair-middle",
+      "category": "india",
+      "city": "Pune",
+      "hook": "Hinjewadi to Koregaon Park: the fair middle",
+      "people": "Aditya@18.5913,73.7389|Pooja@18.5362,73.8930|Nikhil@18.5074,73.8077|Tanvi@18.5679,73.9143",
+      "caption": "Halfwise finds the coffee spot that's fair for everyone.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "17:00",
+      "tags": "#pune"
+    },
+    {
+      "id": "india-howrah-salt-lake-gariahat-where-s-fair",
+      "category": "india",
+      "city": "Kolkata",
+      "hook": "Howrah, Salt Lake, Gariahat: where's fair?",
+      "people": "Sourav@22.5958,88.2636|Rimi@22.5867,88.4170|Arnab@22.5186,88.3660|Tania@22.5535,88.3510",
+      "caption": "The top 5 places ranked by everyone's real travel time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#kolkata"
+    },
+    {
+      "id": "india-start-a-group-plan-for-your-mumbai-gang",
+      "category": "india",
+      "city": "Mumbai",
+      "hook": "Start a group plan for your Mumbai gang",
+      "people": "Neha@19.1176,72.9060|Kunal@19.0178,72.8478|Zoya@19.0596,72.8295|Yash@19.2183,72.9781",
+      "caption": "Share one link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "want": "food",
+      "feature": "plan",
+      "when": "19:30",
+      "tags": "#mumbai"
+    },
+    {
+      "id": "uk-shoreditch-clapham-ealing-where-s-fair",
+      "category": "uk",
+      "city": "London",
+      "hook": "Shoreditch, Clapham, Ealing: where's fair?",
+      "people": "Ollie@51.5265,-0.0786|Priya@51.4627,-0.1384|Tom@51.5130,-0.3089|Chloe@51.5416,-0.0034",
+      "caption": "Halfwise finds the pub that's fair for everyone, by real Tube and bus times.",
+      "mode": "transit",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:00",
+      "tags": "#london #londonpubs"
+    },
+    {
+      "id": "uk-north-vs-south-london-who-travels-more",
+      "category": "uk",
+      "city": "London",
+      "hook": "North vs South London: who travels more?",
+      "people": "Harry@51.5390,-0.1426|Amara@51.4214,-0.2064|Josh@51.5054,-0.0235|Ella@51.5362,-0.1033",
+      "caption": "Camden, Wimbledon, Canary Wharf and Islington, side by side.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "compare",
+      "when": "19:30",
+      "tags": "#london"
+    },
+    {
+      "id": "uk-4-mates-1-pub-0-arguments",
+      "category": "uk",
+      "city": "Greater Manchester",
+      "hook": "4 mates. 1 pub. 0 arguments.",
+      "people": "Jack@53.4710,-2.2960|Sophie@53.4106,-2.1575|Liam@53.4166,-2.2310|Zara@53.5409,-2.1114",
+      "caption": "Salford Quays, Stockport, Didsbury and Oldham. Fair for everyone.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:30",
+      "tags": "#manchester"
+    },
+    {
+      "id": "uk-birmingham-wolves-or-solihull",
+      "category": "uk",
+      "city": "West Midlands",
+      "hook": "Birmingham, Wolves or Solihull?",
+      "people": "Ravi@52.5862,-2.1288|Hannah@52.4118,-1.7776|Dan@52.5627,-1.8228|Aisha@52.4637,-1.9256",
+      "caption": "The top 5 places ranked by everyone's real travel time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#birmingham #westmidlands"
+    },
+    {
+      "id": "uk-glasgow-meets-edinburgh-halfway",
+      "category": "uk",
+      "city": "Scotland",
+      "hook": "Glasgow meets Edinburgh halfway",
+      "people": "Callum@55.8743,-4.2926|Isla@55.9755,-3.1734|Euan@55.8456,-4.4239|Skye@55.9486,-3.1999",
+      "caption": "Halfwise finds the spot in between that's fair for both cities.",
+      "want": "food",
+      "feature": "venue",
+      "when": "13:00",
+      "tags": "#glasgow #edinburgh #scotland"
+    },
+    {
+      "id": "uk-when-should-everyone-leave",
+      "category": "uk",
+      "city": "Leeds & Bradford",
+      "hook": "When should everyone leave?",
+      "people": "Amir@53.7960,-1.7594|Beth@53.7997,-1.5492|Kieran@53.8100,-1.6500",
+      "caption": "Everyone gets their own leave-at time so the whole group arrives together.",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#leeds #bradford #yorkshire"
+    },
+    {
+      "id": "uk-liverpool-vs-the-wirral-where-do-we-meet",
+      "category": "uk",
+      "city": "Liverpool",
+      "hook": "Liverpool vs the Wirral: where do we meet?",
+      "people": "Megan@53.4084,-2.9916|Ryan@53.3934,-3.0148|Leah@53.4500,-2.9000",
+      "caption": "Halfwise picks a café that's fair for everyone, either side of the Mersey.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "11:00",
+      "tags": "#liverpool #wirral"
+    },
+    {
+      "id": "uk-start-a-group-plan-for-your-london-lot",
+      "category": "uk",
+      "city": "London",
+      "hook": "Start a group plan for your London lot",
+      "people": "Femi@51.5416,-0.0034|Georgia@51.4627,-0.1384|Max@51.5390,-0.1426|Ruby@51.5130,-0.3089",
+      "caption": "Share one link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "mode": "transit",
+      "want": "drinks",
+      "feature": "plan",
+      "when": "19:00",
+      "tags": "#london"
+    },
+    {
+      "id": "northamerica-loop-evanston-oak-park-where-s-fair",
+      "category": "northamerica",
+      "city": "Chicago",
+      "hook": "Loop, Evanston, Oak Park: where's fair?",
+      "people": "Tyler@41.8781,-87.6298|Maria@42.0451,-87.6877|Andre@41.8850,-87.7845|Jess@41.9088,-87.6796",
+      "caption": "Halfwise finds the bar that's fair for everyone.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:30",
+      "tags": "#chicago"
+    },
+    {
+      "id": "northamerica-la-traffic-solved-for-the-group",
+      "category": "northamerica",
+      "city": "Los Angeles",
+      "hook": "LA traffic, solved for the group",
+      "people": "Kayla@34.0195,-118.4912|Diego@34.1478,-118.1445|Brandon@33.7701,-118.1937|Lily@34.0928,-118.3287",
+      "caption": "Santa Monica, Pasadena, Long Beach and Hollywood. The top 5 places by real drive time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#losangeles #la"
+    },
+    {
+      "id": "northamerica-plateau-laval-longueuil-o-se-rejoindre",
+      "category": "northamerica",
+      "city": "Montréal",
+      "hook": "Plateau, Laval, Longueuil: où se rejoindre?",
+      "people": "Émilie@45.5225,-73.5800|Marc@45.6066,-73.7124|Sofia@45.5312,-73.5181|Yanis@45.5075,-73.5540",
+      "caption": "Halfwise trouve l'endroit juste pour tout le monde. Fair for everyone.",
+      "want": "food",
+      "feature": "venue",
+      "when": "19:00",
+      "tags": "#montreal #mtl"
+    },
+    {
+      "id": "northamerica-surrey-richmond-downtown-who-drives",
+      "category": "northamerica",
+      "city": "Metro Vancouver",
+      "hook": "Surrey, Richmond, Downtown: who drives?",
+      "people": "Jas@49.1897,-122.8490|Wei@49.1666,-123.1336|Hannah@49.2827,-123.1207|Arjun@49.2276,-123.0076",
+      "caption": "See everyone's travel time side by side, then pick the fairest spot.",
+      "want": "food",
+      "feature": "compare",
+      "when": "19:00",
+      "tags": "#vancouver #yvr"
+    },
+    {
+      "id": "northamerica-brickell-doral-miami-beach-where-s-fair",
+      "category": "northamerica",
+      "city": "Miami",
+      "hook": "Brickell, Doral, Miami Beach: where's fair?",
+      "people": "Carlos@25.8195,-80.3553|Ashley@25.7907,-80.1300|Nico@25.7215,-80.2684|Dani@25.7617,-80.1918",
+      "caption": "Halfwise finds the spot that's fair for everyone.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "20:00",
+      "tags": "#miami"
+    },
+    {
+      "id": "northamerica-katy-to-the-woodlands-without-the-fight",
+      "category": "northamerica",
+      "city": "Houston",
+      "hook": "Katy to The Woodlands, without the fight",
+      "people": "Marcus@29.7858,-95.8245|Kelsey@30.1658,-95.4613|Raj@29.6197,-95.6349|Tia@29.7604,-95.3698",
+      "caption": "Everyone gets their own leave-at time so the whole group arrives together.",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#houston"
+    },
+    {
+      "id": "northamerica-capitol-hill-vs-bellevue-coffee-halfway",
+      "category": "northamerica",
+      "city": "Seattle",
+      "hook": "Capitol Hill vs Bellevue: coffee halfway",
+      "people": "Noah@47.6253,-122.3222|Emma@47.6101,-122.2015|Kai@47.6687,-122.3846",
+      "caption": "Halfwise finds the coffee shop that's fair for all three.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "10:00",
+      "tags": "#seattle"
+    },
+    {
+      "id": "northamerica-cambridge-quincy-back-bay-where-do-we-eat",
+      "category": "northamerica",
+      "city": "Boston",
+      "hook": "Cambridge, Quincy, Back Bay: where do we eat?",
+      "people": "Sean@42.3736,-71.1097|Molly@42.2529,-71.0023|Jay@42.3503,-71.0810|Priya@42.3876,-71.0995",
+      "caption": "The top 5 restaurants ranked by everyone's real travel time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#boston"
+    },
+    {
+      "id": "northamerica-dc-maryland-virginia-the-fair-middle",
+      "category": "northamerica",
+      "city": "Washington, DC",
+      "hook": "DC, Maryland, Virginia: the fair middle",
+      "people": "Jordan@38.9097,-77.0654|Imani@38.9907,-77.0261|Ryan@38.8816,-77.0910|Claire@38.8899,-77.0091",
+      "caption": "Georgetown, Silver Spring, Arlington and Capitol Hill. Fair for all four.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:00",
+      "tags": "#washingtondc #dmv"
+    },
+    {
+      "id": "northamerica-calgary-crew-one-fair-spot",
+      "category": "northamerica",
+      "city": "Calgary",
+      "hook": "Calgary crew, one fair spot",
+      "people": "Avery@51.0447,-114.0719|Hamza@51.0530,-114.0880|Brooke@50.9980,-114.0730",
+      "caption": "Halfwise finds the place that's fair for everyone.",
+      "want": "food",
+      "feature": "venue",
+      "when": "18:30",
+      "tags": "#calgary #yyc"
     }
   ]
 }
