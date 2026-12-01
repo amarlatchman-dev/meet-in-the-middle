@@ -32,6 +32,12 @@
       "name": "Rest of North America",
       "hashtags": "#usa #canada #friends #hangout #halfwise",
       "timezone": "America/Chicago"
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "hashtags": "#australia #aussie #friends #weekendvibes #halfwise",
+      "timezone": "Australia/Sydney"
     }
   ],
   "hashtags_default": "#toronto #gta #ontario #friends #hangout #thingstodotoronto #halfwise",
@@ -697,6 +703,103 @@
       "feature": "venue",
       "when": "18:30",
       "tags": "#calgary #yyc"
+    },
+    {
+      "id": "australia-bondi-parramatta-chatswood-where-s-fair",
+      "category": "australia",
+      "city": "Sydney",
+      "hook": "Bondi, Parramatta, Chatswood: where's fair?",
+      "people": "Mia@-33.8915,151.2767|Josh@-33.8150,151.0011|Chloe@-33.7969,151.1803|Liam@-33.8970,151.1790",
+      "caption": "Halfwise finds the pub that's fair for everyone, not just whoever lives closest to the city.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "18:30",
+      "tags": "#sydney #sydneyeats"
+    },
+    {
+      "id": "australia-4-mates-1-brunch-spot-0-arguments",
+      "category": "australia",
+      "city": "Melbourne",
+      "hook": "4 mates. 1 brunch spot. 0 arguments.",
+      "people": "Jack@-37.8676,144.9809|Priya@-37.8190,145.1220|Ella@-37.8000,144.9000|Tom@-37.7670,144.9600",
+      "caption": "St Kilda, Box Hill, Footscray and Brunswick. The fairest café for all four.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "10:30",
+      "tags": "#melbourne #melbournecafe #brunch"
+    },
+    {
+      "id": "australia-brisbane-vs-the-gold-coast-where-do-we-meet",
+      "category": "australia",
+      "city": "Brisbane & Gold Coast",
+      "hook": "Brisbane vs the Gold Coast: where do we meet?",
+      "people": "Zoe@-27.4570,153.0340|Ben@-28.0023,153.4145|Aisha@-27.6390,153.1090|Kai@-27.3850,153.0310",
+      "caption": "The top 5 places ranked by everyone's real drive time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "18:30",
+      "tags": "#brisbane #goldcoast"
+    },
+    {
+      "id": "australia-freo-joondalup-midland-who-drives",
+      "category": "australia",
+      "city": "Perth",
+      "hook": "Freo, Joondalup, Midland: who drives?",
+      "people": "Sam@-32.0569,115.7439|Grace@-31.7448,115.7661|Noah@-31.8880,116.0100|Ruby@-31.8940,115.7570",
+      "caption": "See everyone's travel time side by side, then pick the fairest spot.",
+      "want": "food",
+      "feature": "compare",
+      "when": "18:30",
+      "tags": "#perth #perthlife"
+    },
+    {
+      "id": "australia-when-should-everyone-leave",
+      "category": "australia",
+      "city": "Adelaide",
+      "hook": "When should everyone leave?",
+      "people": "Lachlan@-34.9800,138.5150|Hannah@-34.9210,138.6320|Ravi@-34.8460,138.5050",
+      "caption": "Glenelg, Norwood and Port Adelaide. Everyone gets their own leave-at time so you all arrive together.",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#adelaide"
+    },
+    {
+      "id": "australia-belconnen-tuggeranong-gungahlin-the-fair-middle",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Belconnen, Tuggeranong, Gungahlin: the fair middle",
+      "people": "Oscar@-35.2380,149.0660|Isla@-35.4150,149.0650|Hamza@-35.1860,149.1330",
+      "caption": "Halfwise finds the place that's fair for all three.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "18:00",
+      "tags": "#canberra"
+    },
+    {
+      "id": "australia-melbourne-trams-made-fair",
+      "category": "australia",
+      "city": "Melbourne",
+      "hook": "Melbourne trams, made fair",
+      "people": "Lily@-37.8676,144.9809|Marco@-37.7980,144.9780|Sophie@-37.8190,145.1220|Dan@-37.9870,145.2150",
+      "caption": "The top 5 spots by everyone's real tram and train time.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "top5",
+      "when": "18:30",
+      "tags": "#melbourne"
+    },
+    {
+      "id": "australia-start-a-group-plan-for-your-sydney-crew",
+      "category": "australia",
+      "city": "Sydney",
+      "hook": "Start a group plan for your Sydney crew",
+      "people": "Jas@-33.9200,150.9230|Emma@-33.7969,151.2840|Will@-34.0587,151.1520|Nina@-33.8688,151.2093",
+      "caption": "Share one link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "want": "food",
+      "feature": "plan",
+      "when": "19:00",
+      "tags": "#sydney"
     }
   ]
 }
