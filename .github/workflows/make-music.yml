@@ -1,0 +1,77 @@
+name: Make reel music
+
+# Generates original instrumental tracks with ElevenLabs Music and saves them
+# to social/audio/, where tools/post_daily.py mixes one under each reel.
+# Needs the repository secret ELEVENLABS_API_KEY (a key with Music Generation).
+# Run it by hand from the Actions tab; existing tracks are kept.
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many tracks to make (1-8)"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-music
+  cancel-in-progress: false
+
+jobs:
+  music:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate tracks
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          COUNT: ${{ github.event.inputs.count || '8' }}
+        run: |
+          [ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::Add the ELEVENLABS_API_KEY repository secret first"; exit 1; }
+          mkdir -p social/audio
+          python3 - <<'EOF'
+          import json, os, pathlib, urllib.request, urllib.error
+          base = "Instrumental only, no vocals. Made for a 30-second social media reel: strong beat from the very first second, catchy and friendly, clean mix, ends on a resolved note. "
+          styles = [
+              ("sunny-pop", "Upbeat feel-good pop, bright plucky synths, claps, punchy kick, warm bass, whistle-style hook, 118 BPM."),
+              ("city-groove", "Funky city groove, slap bass, crisp drums, wah guitar licks, playful brass stabs, 112 BPM."),
+              ("night-out", "Modern dance pop, four-on-the-floor kick, shimmering synth chords, energetic build, 124 BPM."),
+              ("lofi-hangout", "Warm lo-fi hip hop with a bouncy swing, mellow keys, vinyl texture, head-nodding drums, 92 BPM."),
+              ("tropical", "Tropical house, marimba and steel-drum melody, light percussion, sunny and relaxed, 110 BPM."),
+              ("indie-bounce", "Indie pop, jangly guitars, handclaps, upbeat tambourine, cheerful bass line, 120 BPM."),
+              ("afro-pop", "Afrobeats-inspired pop, bouncy log drums, shakers, catchy synth lead, 108 BPM."),
+              ("bhangra-pop", "Bhangra-inspired pop, dhol rhythm, tumbi riff, modern synth bass, festive and fun, 116 BPM."),
+          ]
+          n = max(1, min(8, int(os.environ.get("COUNT") or 8)))
+          out = pathlib.Path("social/audio")
+          made = 0
+          for name, style in styles:
+              if made >= n:
+                  break
+              path = out / f"{name}.mp3"
+              if path.exists():
+                  print(f"{path.name} already exists; skipping")
+                  continue
+              body = json.dumps({"prompt": base + style, "music_length_ms": 30000, "force_instrumental": True}).encode()
+              req = urllib.request.Request("https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128", data=body,
+                                           headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      path.write_bytes(r.read())
+              except urllib.error.HTTPError as e:
+                  raise SystemExit(f"ElevenLabs refused {name}: {e.code} {e.read()[:300]!r}")
+              print(f"Made {path.name} ({path.stat().st_size // 1024} KB)")
+              made += 1
+          EOF
+      - name: Save the tracks
+        run: |
+          git add social/audio
+          git diff --cached --quiet && { echo "No new tracks"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Add reel music [skip ci]"
+          for attempt in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
