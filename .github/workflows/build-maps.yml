@@ -125,7 +125,8 @@ jobs:
             echo "Downloading $P from Overpass"
             python tools/fetch_overpass.py ov --bbox "$OVERPASS_BBOX" --step 0.3 --all
             for f in ov/*.osm; do osmium sort "$f" -o "${f%.osm}.pbf"; done
-            osmium merge ov/*.pbf -o region.osm.pbf && ok=1
+            osmium merge ov/*.pbf -o region.osm.pbf --overwrite && ok=1
+            EXTRA=""  # the Overpass download already covers the whole area
           fi
           [ "$ok" = 1 ] || { echo "::error::No download source worked for $P"; exit 1; }
           if [ -n "$EXTRA" ]; then
@@ -145,16 +146,16 @@ jobs:
             if [ -n "$CLIP" ]; then  # clip each part first so the merge stays small
               IFS=, read -r S W N E <<< "$CLIP"
               for f in part*.osm.pbf; do osmium extract -b "$W,$S,$E,$N" "$f" -o "c-$f"; done
-              osmium merge c-part*.osm.pbf -o region.osm.pbf
+              osmium merge c-part*.osm.pbf -o region.osm.pbf --overwrite
             else
-              osmium merge part*.osm.pbf -o region.osm.pbf
+              osmium merge part*.osm.pbf -o region.osm.pbf --overwrite
             fi
             rm -f part*.osm.pbf c-part*.osm.pbf
           fi
           if [ -n "$CLIP" ]; then
             # keep just the metro area (S,W,N,E) from a bigger download
             IFS=, read -r S W N E <<< "$CLIP"
-            osmium extract -b "$W,$S,$E,$N" region.osm.pbf -o clipped.osm.pbf && mv clipped.osm.pbf region.osm.pbf
+            osmium extract -b "$W,$S,$E,$N" region.osm.pbf -o clipped.osm.pbf --overwrite && mv clipped.osm.pbf region.osm.pbf
           fi
           ls -la region.osm.pbf
 
