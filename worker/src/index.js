@@ -62,7 +62,27 @@ const SETTINGS = {
   when: (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v) ? v : undefined),
 };
 
+// Hourly backup for the social posting workflow: GitHub's own schedule often
+// starts runs hours late or skips them. Off unless the GH_DISPATCH_TOKEN secret
+// (a GitHub token allowed to run this repo's Actions) is set.
+async function dispatchSocial(env) {
+  if (!env.GH_DISPATCH_TOKEN) return;
+  const r = await fetch("https://api.github.com/repos/amarlatchman-dev/meet-in-the-middle/actions/workflows/daily-social.yml/dispatches", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, accept: "application/vnd.github+json",
+      "content-type": "application/json", "user-agent": "halfwise-api-cron",
+    },
+    body: JSON.stringify({ ref: "main", inputs: { scheduled: "true" } }),
+  });
+  if (!r.ok) console.log(`social dispatch failed: ${r.status} ${(await r.text()).slice(0, 200)}`);
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(dispatchSocial(env));
+  },
+
   async fetch(req, env) {
     const origin = req.headers.get("origin");
     const okOrigin = origin && ALLOWED_ORIGINS.has(origin) ? origin : null;

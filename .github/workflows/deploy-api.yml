@@ -50,6 +50,16 @@ jobs:
         run: |
           npm ci
           npx wrangler deploy
+      - name: Pass the social posting token to the Worker
+        if: steps.check.outputs.ready == '1'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_DISPATCH_TOKEN" ]; then echo "GH_DISPATCH_TOKEN not set; the hourly social backup stays off"; exit 0; fi
+          printf '%s' "$GH_DISPATCH_TOKEN" | npx wrangler secret put GH_DISPATCH_TOKEN
 
       - name: Check it's up
         if: steps.check.outputs.ready == '1'
