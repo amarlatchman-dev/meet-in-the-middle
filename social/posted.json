@@ -47,6 +47,16 @@
       "platforms": [
         "facebook"
       ]
+    },
+    {
+      "id": "newyork-4-boroughs-1-fair-spot",
+      "category": "newyork",
+      "date": "2026-12-01",
+      "at": "2026-12-02T01:56:10Z",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ]
     }
   ]
 }
