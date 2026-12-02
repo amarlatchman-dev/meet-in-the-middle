@@ -57,6 +57,18 @@
         "instagram",
         "facebook"
       ]
+    },
+    {
+      "id": "uk-shoreditch-clapham-ealing-where-s-fair",
+      "category": "uk",
+      "date": "2026-12-02",
+      "at": "2026-12-02T10:02:05Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ]
     }
   ]
 }
