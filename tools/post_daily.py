@@ -188,10 +188,15 @@ def upload_binary(url, token, video):
         raise RuntimeError(f"upload: {r.status_code} {r.text}")
 
 
-def post_instagram(ig, token, video, caption):
-    c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
-          upload_type="resumable", caption=caption, share_to_feed="true")
-    upload_binary(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", token, video)
+def post_instagram(ig, token, video, caption, video_url=None):
+    """Upload the file directly, or (video_url) let Instagram fetch it from a public URL."""
+    if video_url:
+        c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
+              video_url=video_url, caption=caption, share_to_feed="true")
+    else:
+        c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
+              upload_type="resumable", caption=caption, share_to_feed="true")
+        upload_binary(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", token, video)
     for _ in range(60):
         s = g("GET", c["id"], access_token=token, fields="status_code,status")
         if s.get("status_code") == "FINISHED":
@@ -212,6 +217,20 @@ def post_facebook(page, video, caption):
     g("POST", f"{page['id']}/video_reels", access_token=pt, upload_phase="finish",
       video_id=s["video_id"], video_state="PUBLISHED", description=caption)
     print(f"Facebook reel published: {s['video_id']}")
+    return s["video_id"]
+
+
+def facebook_video_url(page, video_id):
+    """Public URL of a Facebook video once it's processed (Instagram can fetch from it)."""
+    for _ in range(30):
+        try:
+            src = g("GET", video_id, access_token=page["access_token"], fields="source").get("source")
+            if src:
+                return src
+        except RuntimeError:
+            pass
+        time.sleep(10)
+    return None
 
 
 def main():
@@ -251,21 +270,41 @@ def main():
     token = os.environ["META_TOKEN"]
     page, ig = find_accounts(token)
     want = os.environ.get("PLATFORMS", "instagram,facebook")
-    failures, done = [], []
+    failures, done, ig_error, fb_video = [], [], None, None
     if "instagram" in want:
-        try:
-            if not ig:
-                raise RuntimeError("Instagram account isn't linked to the Page")
-            post_instagram(ig, token, video, caption)
-            done.append("instagram")
-        except Exception as ex:
-            failures.append(f"Instagram: {ex}")
+        for attempt in (1, 2):  # Instagram's upload sometimes fails once and works on a fresh try
+            try:
+                if not ig:
+                    raise RuntimeError("Instagram account isn't linked to the Page")
+                post_instagram(ig, token, video, caption)
+                done.append("instagram")
+                ig_error = None
+                break
+            except Exception as ex:
+                ig_error = ex
+                print(f"::warning::Instagram attempt {attempt} failed: {ex}")
+                if not ig:
+                    break
+                time.sleep(20)
     if "facebook" in want:
         try:
-            post_facebook(page, video, caption)
+            fb_video = post_facebook(page, video, caption)
             done.append("facebook")
         except Exception as ex:
             failures.append(f"Facebook: {ex}")
+    if ig_error and ig and fb_video:
+        # last resort: let Instagram fetch the video Facebook already hosts
+        try:
+            url = facebook_video_url(page, fb_video)
+            if not url:
+                raise RuntimeError("Facebook video URL not ready")
+            post_instagram(ig, token, video, caption, video_url=url)
+            done.append("instagram")
+            ig_error = None
+        except Exception as ex:
+            print(f"::warning::Instagram from the Facebook copy failed: {ex}")
+    if ig_error:
+        failures.append(f"Instagram: {ig_error}")
     if done:  # log it even if one platform failed, so it isn't posted again tomorrow
         log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, **({"music": music} if music else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")

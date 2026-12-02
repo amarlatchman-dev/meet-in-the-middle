@@ -6,15 +6,11 @@ name: Daily social reel
 # Optional repository variable PAGE_ID pins the Facebook Page.
 on:
   schedule:
-    # Five chances a day: 13:37, 16:37, 19:37, 22:37 and 01:37 UTC
-    # (Toronto EST 8:37 am, 11:37 am, 2:37 pm, 5:37 pm, 8:37 pm; India 7:07 pm, 10:07 pm).
-    # "posts_per_day" in social/schedule.json decides how many of them post;
-    # the rest stop after a few seconds. Each post goes to a category where it's daytime.
-    - cron: "37 13 * * *"
-    - cron: "37 16 * * *"
-    - cron: "37 19 * * *"
-    - cron: "37 22 * * *"
-    - cron: "37 1 * * *"
+    # Checks every hour (GitHub often starts scheduled runs hours late or skips
+    # them, so many chances keep posts flowing). "posts_per_day" in
+    # social/schedule.json decides how many post, at least 24/(2*posts_per_day)
+    # hours apart, each in a category where it's daytime; other runs stop in seconds.
+    - cron: "37 * * * *"
   workflow_dispatch:
     inputs:
       index:
