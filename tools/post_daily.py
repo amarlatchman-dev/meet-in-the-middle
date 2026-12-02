@@ -16,6 +16,7 @@ Environment:
   CHECK_ONLY   "1" only prints due=1/0 (whether a scheduled run should post)
   PLATFORMS    "instagram,facebook" (default both)
   DRY_RUN      "1" records the reel but posts nothing
+  STORIES      "0" skips sharing the video to Instagram and Facebook stories
 """
 import datetime as dt
 import json
@@ -197,15 +198,7 @@ def post_instagram(ig, token, video, caption, video_url=None):
         c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
               upload_type="resumable", caption=caption, share_to_feed="true")
         upload_binary(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", token, video)
-    for _ in range(60):
-        s = g("GET", c["id"], access_token=token, fields="status_code,status")
-        if s.get("status_code") == "FINISHED":
-            break
-        if s.get("status_code") == "ERROR":
-            raise RuntimeError(f"Instagram processing failed: {s}")
-        time.sleep(10)
-    else:
-        raise RuntimeError("Instagram processing timed out")
+    wait_ig(token, c["id"])
     m = g("POST", f"{ig}/media_publish", access_token=token, creation_id=c["id"])
     print(f"Instagram reel published: {m['id']}")
 
@@ -218,6 +211,37 @@ def post_facebook(page, video, caption):
       video_id=s["video_id"], video_state="PUBLISHED", description=caption)
     print(f"Facebook reel published: {s['video_id']}")
     return s["video_id"]
+
+
+def wait_ig(token, cid):
+    for _ in range(60):
+        st = g("GET", cid, access_token=token, fields="status_code,status")
+        if st.get("status_code") == "FINISHED":
+            return
+        if st.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram processing failed: {st}")
+        time.sleep(10)
+    raise RuntimeError("Instagram processing timed out")
+
+
+def post_instagram_story(ig, token, video, video_url=None):
+    """Share the reel's video as an Instagram story (stories take no caption)."""
+    if video_url:
+        c = g("POST", f"{ig}/media", access_token=token, media_type="STORIES", video_url=video_url)
+    else:
+        c = g("POST", f"{ig}/media", access_token=token, media_type="STORIES", upload_type="resumable")
+        upload_binary(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", token, video)
+    wait_ig(token, c["id"])
+    m = g("POST", f"{ig}/media_publish", access_token=token, creation_id=c["id"])
+    print(f"Instagram story published: {m['id']}")
+
+
+def post_facebook_story(page, video):
+    pt = page["access_token"]
+    s = g("POST", f"{page['id']}/video_stories", access_token=pt, upload_phase="start")
+    upload_binary(s.get("upload_url") or f"https://rupload.facebook.com/video-upload/v21.0/{s['video_id']}", pt, video)
+    r = g("POST", f"{page['id']}/video_stories", access_token=pt, upload_phase="finish", video_id=s["video_id"])
+    print(f"Facebook story published: {r.get('post_id') or s['video_id']}")
 
 
 def facebook_video_url(page, video_id):
@@ -305,7 +329,27 @@ def main():
             print(f"::warning::Instagram from the Facebook copy failed: {ex}")
     if ig_error:
         failures.append(f"Instagram: {ig_error}")
-    if done:  # log it even if one platform failed, so it isn't posted again tomorrow
+    if os.environ.get("STORIES", "1") != "0":  # stories are extra: a failure here never fails the run
+        if "instagram" in want and ig:
+            try:
+                try:
+                    post_instagram_story(ig, token, video)
+                except Exception as ex:
+                    url = facebook_video_url(page, fb_video) if fb_video else None
+                    if not url:
+                        raise
+                    print(f"::warning::Instagram story upload failed ({ex}); trying the Facebook copy")
+                    post_instagram_story(ig, token, video, video_url=url)
+                done.append("instagram_story")
+            except Exception as ex:
+                print(f"::warning::Instagram story: {ex}")
+        if "facebook" in want:
+            try:
+                post_facebook_story(page, video)
+                done.append("facebook_story")
+            except Exception as ex:
+                print(f"::warning::Facebook story: {ex}")
+    if any(p in done for p in ("instagram", "facebook")):  # log it even if one platform failed, so it isn't posted again tomorrow
         log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, **({"music": music} if music else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
