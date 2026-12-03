@@ -25,6 +25,10 @@ new_sqlite_classes = ["Plan", "Limiter"]
 tag = "v2"
 new_sqlite_classes = ["User"]
 
+# Hourly: starts the social posting workflow (see dispatchSocial in src/index.js)
+[triggers]
+crons = ["7 * * * *"]
+
 [vars]
 # Public OAuth client ID from Google Cloud (not a secret). Sign-in is off while empty.
 GOOGLE_CLIENT_ID = ""

@@ -25,6 +25,10 @@ on:
         description: "Record only, don't post"
         type: boolean
         default: false
+      scheduled:
+        description: "Follow the posting schedule (used by the hourly Cloudflare trigger)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write  # to save social/posted.json (the log that prevents repeats)
@@ -42,7 +46,7 @@ jobs:
       - name: Is a post due?
         id: due
         env:
-          IGNORE_LIMIT: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          IGNORE_LIMIT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.scheduled != 'true' && '1' || '0' }}
           CHECK_ONLY: "1"
         run: |
           pip install -q requests
@@ -61,7 +65,7 @@ jobs:
       - name: Record and post
         if: steps.due.outputs.due == '1'
         env:
-          IGNORE_LIMIT: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          IGNORE_LIMIT: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.scheduled != 'true' && '1' || '0' }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
           PAGE_ID: ${{ vars.PAGE_ID }}
           POST_INDEX: ${{ github.event.inputs.index }}
