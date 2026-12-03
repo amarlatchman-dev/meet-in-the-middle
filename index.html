@@ -217,6 +217,17 @@ body.reel .tour { display: none !important; }
 .locked b { font: 700 17px var(--f-display); }
 .locked .lk-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .locked .lk-btns a, .locked .lk-btns button { font-size: 12.5px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: var(--text); text-decoration: none; }
+.locked .lk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.locked .lk-when { font-weight: 600; }
+.locked .lk-leave { color: #c9f7a8; font-size: 13px; }
+.locked .lk-who { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.locked .lk-who span { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; }
+.locked .lk-who span.in { border-color: #6fbf4a; color: #c9f7a8; }
+.locked .lk-who span.out { color: var(--muted); text-decoration: line-through; }
+.locked .lk-who span.wait { color: var(--muted); border-style: dashed; }
+.locked .lk-me { display: flex; flex-wrap: wrap; gap: 6px; }
+.locked .lk-me button { font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: var(--text); }
+.locked .lk-me button.on { background: #b8f24a; border-color: #b8f24a; color: #10200a; font-weight: 700; }
 .join-banner { margin-top: 8px; font-size: 12.5px; line-height: 1.45; padding: 10px 12px; border-radius: 10px; background: #1b2a1f; border: 1px solid #2f5a3b; color: var(--text); }
 .toast { position: fixed; z-index: 2000; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
 .leave { color: var(--accent); }
@@ -1897,7 +1908,7 @@ function renderVenues() {
   const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
   box.hidden = false;
   const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
-  box.innerHTML = (plan ? planLockedHtml() : "") + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
+  box.innerHTML = `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
     shown.map((v, i) => {
       const times = v.t.map((s, k) => `<span style="--c:${R.people[k].color}">${escapeHtml((people.find((q) => q.id === R.people[k].id) || R.people[k]).name)} ${Math.round(s / 60)}</span>`).join("");
       const st = v.open === true ? `<span class="st-open">Open at ${fmtClock(at)}</span>` : v.open === false ? `<span class="st-closed">Closed at ${fmtClock(at)}</span>` : "Hours not listed";
@@ -2688,6 +2699,8 @@ function planPersist() {
   syncSoon();
 }
 function planLink() { return location.origin + location.pathname + "#plan=" + plan.id; }
+// The link people share: chat apps show the plan's place, time and who's going in the preview
+function planShareLink() { return location.hostname === "localhost" ? planLink() : apiBase() + "/p/" + plan.id; }
 function planMe() { return plan && plan.data && plan.data.members.find((m) => m.id === plan.meId); }
 function planTokenFor(srvId) { return plan.hostKey || (srvId === plan.meId ? plan.meKey : plan.keys[srvId]); }
 function planCanEdit(p) { return !plan || !p.srvId || !!plan.hostKey || p.srvId === plan.meId || !!plan.keys[p.srvId]; }
@@ -2838,7 +2851,8 @@ function planExit() {
   renderPlanBar(); refresh(); if (result && result.venues) renderVenues();
 }
 async function planShare() {
-  const url = planLink(), text = "Join our group plan on Halfwise: add where you're coming from and vote on where we go.";
+  const lk = plan.data && plan.data.locked;
+  const url = planShareLink(), text = lk ? `We're meeting at ${lk.venue.name}, ${planLockDate().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}. Tap to say you're in and get directions:` : "Join our group plan on Halfwise: add where you're coming from and vote on where we go.";
   track("plan-share", "Shared a group plan");
   if (navigator.share) { try { await navigator.share({ title: "Halfwise group plan", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(url); toast("Plan link copied. Paste it in your group chat."); }
@@ -2853,7 +2867,7 @@ function renderPlanBar(msg) {
   bar.hidden = false;
   if (msg || !plan.data) { bar.innerHTML = `<p class="pb-hint">${escapeHtml(msg || "Loading…")}</p>`; return; }
   const d = plan.data, me = planMe();
-  const chips = d.members.map((m) => `<span class="${m.lat == null ? "wait" : ""}${m.id === plan.meId ? " me" : ""}">${escapeHtml(m.name)}${m.id === plan.meId ? " (you)" : ""}${m.lat == null ? " · adding location" : ""}</span>`).join("");
+  const chips = d.locked ? "" : d.members.map((m) => `<span class="${m.lat == null ? "wait" : ""}${m.id === plan.meId ? " me" : ""}">${escapeHtml(m.name)}${m.id === plan.meId ? " (you)" : ""}${m.lat == null ? " · adding location" : ""}</span>`).join("");
   let action = "";
   if (!plan.meId && plan.hostKey && d.members.length && !plan.choseNone) {
     action = `<p class="pb-hint">Which one is you?</p><div class="pb-btns">${d.members.map((m) => `<button data-me="${m.id}">${escapeHtml(m.name)}</button>`).join("")}<button data-me="">Not listed</button></div>`;
@@ -2864,13 +2878,13 @@ function renderPlanBar(msg) {
     action = `<p class="pb-hint">Now add where you're coming from:</p>
       <div class="pb-btns"><button class="primary" id="pb-locate">📍 Use my location</button><button id="pb-search">Search my address</button></div>`;
   } else if (d.locked) {
-    action = `<p class="pb-hint">Plan locked in. See the details under the map results.</p>`;
+    action = planLockedHtml();
   } else {
     action = `<p class="pb-hint">${d.members.length < 2 ? "Share the link so friends can join." : "Vote on the places below." + (plan.hostKey ? " When everyone's voted, lock one in." : "")}</p>`;
   }
   bar.innerHTML = `<div class="pb-top"><span class="pb-title">Group plan${plan.hostKey ? " · you're the host" : ""}</span>
     <div class="pb-btns"><button class="primary" id="pb-share">Share link</button><button id="pb-leave">Leave</button></div></div>
-    <div class="pb-members">${chips || '<span class="wait">No one yet</span>'}</div>${action}`;
+    ${d.locked ? "" : `<div class="pb-members">${chips || '<span class="wait">No one yet</span>'}</div>`}${action}`;
 }
 document.addEventListener("click", (e) => {
   const t = e.target;
@@ -2887,6 +2901,8 @@ document.addEventListener("click", (e) => {
   if (t.closest("#lk-unlock")) return planUnlock();
   if (t.closest("#lk-ics")) return planDownloadIcs();
   if (t.closest("#lk-copy")) return planCopyMessage();
+  const st = t.closest("#planbar button[data-status]");
+  if (st) return planSetStatus(st.dataset.status);
 });
 document.addEventListener("submit", (e) => {
   if (e.target.id !== "pb-join") return;
@@ -2929,6 +2945,22 @@ function planApplyLock() {
   if (!lk || !result || !result.venues) return;
   const i = result.venues.findIndex((v) => venueKey(v) === lk.venue.key);
   if (i >= 0 && result.picked !== i) pickVenue(i);
+  renderPlanBar(); // the pinned card shows your leave-at time once routes are ready
+}
+const STATUS_INFO = { in: ["✓", "I'm in"], out: ["✗", "Can't make it"], omw: ["🚗", "On my way"], here: ["📍", "I'm here"] };
+async function planSetStatus(st) {
+  if (!plan || !plan.meId || !plan.meKey) return toast("Join the plan first.");
+  const me = planMe(), next = me && me.status === st ? null : st;
+  try { planApply(await api("PUT", `/plans/${plan.id}/members/${plan.meId}`, { status: next }, plan.meKey)); track("plan-status-" + (next || "clear"), "Plan status"); }
+  catch (e) { toast(e.message); }
+}
+// Your own leave-at time for the locked place, once routes are computed
+function planMyLeave() {
+  if (!result || !result.people || !result.dist || result.picked == null) return null;
+  const i = result.people.findIndex((rp) => (people.find((q) => q.id === rp.id) || {}).srvId === plan.meId);
+  if (i < 0 || !result.dist[i]) return null;
+  const when = planLockDate();
+  return { at: new Date(when.getTime() - Math.ceil(result.dist[i].secs / 60) * 60000), mins: Math.ceil(result.dist[i].secs / 60), when };
 }
 function planLockDate() { const lk = plan.data.locked; const d = new Date(lk.when || toLocalInput(meetDate())); return isNaN(d) ? meetDate() : d; }
 function planLockedHtml() {
@@ -2936,9 +2968,21 @@ function planLockedHtml() {
   const when = planLockDate(), v = lk.venue;
   const icsDate = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const end = new Date(when.getTime() + 2 * 3600000);
-  const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Meet at " + v.name)}&dates=${icsDate(when)}/${icsDate(end)}&details=${encodeURIComponent("Planned with Halfwise: " + planLink())}&location=${encodeURIComponent(`${v.name} (${v.lat},${v.lon})`)}`;
-  return `<div class="locked"><span class="label">Locked in</span><b>${escapeHtml(v.name)}</b>
-    <span>${escapeHtml(when.toLocaleString([], { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</span>
+  const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Meet at " + v.name)}&dates=${icsDate(when)}/${icsDate(end)}&details=${encodeURIComponent("Planned with Halfwise: " + planShareLink())}&location=${encodeURIComponent(`${v.name} (${v.lat},${v.lon})`)}`;
+  const d = plan.data, me = planMe(), mySt = me && me.status;
+  const going = d.members.filter((m) => m.status && m.status !== "out").length;
+  const who = d.members.map((m) => {
+    const si = STATUS_INFO[m.status];
+    return `<span class="${!m.status ? "wait" : m.status === "out" ? "out" : "in"}">${si ? si[0] + " " : ""}${escapeHtml(m.name)}${m.id === plan.meId ? " (you)" : ""}${m.status === "omw" ? " · on the way" : m.status === "here" ? " · here" : ""}</span>`;
+  }).join("");
+  const soon = Math.abs(when - Date.now()) < 4 * 3600000; // on the day: on my way / I'm here
+  const mine = !me ? "" : `<div class="lk-me">${(soon ? ["in", "omw", "here", "out"] : ["in", "out"]).map((k) =>
+    `<button data-status="${k}" class="${mySt === k ? "on" : ""}" aria-pressed="${mySt === k}">${STATUS_INFO[k][0]} ${STATUS_INFO[k][1]}</button>`).join("")}</div>`;
+  const lv = me && mySt !== "out" ? planMyLeave() : null;
+  const leave = lv ? `<span class="lk-leave">Leave by ${escapeHtml(fmtClock(lv.at, lv.when))} · about ${lv.mins} min for you</span>` : "";
+  return `<div class="locked"><div class="lk-head"><span class="label">📍 Confirmed spot${going ? ` · ${going} going` : ""}</span></div><b>${escapeHtml(v.name)}</b>
+    <span class="lk-when">${escapeHtml(when.toLocaleString([], { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</span>
+    ${leave}<div class="lk-who">${who}</div>${mine}
     <div class="lk-btns"><button id="lk-ics">Add to calendar</button><a href="${gcal}" target="_blank" rel="noopener">Google Calendar</a><button id="lk-copy">Copy message</button>
     <a href="https://www.google.com/maps/dir/?api=1&destination=${v.lat},${v.lon}" target="_blank" rel="noopener">Directions</a>${plan.hostKey ? '<button id="lk-unlock">Change</button>' : ""}</div></div>`;
 }
@@ -2946,7 +2990,7 @@ function planMessage() {
   const v = plan.data.locked.venue, when = planLockDate();
   const i = result && result.people ? result.people.findIndex((rp) => (people.find((q) => q.id === rp.id) || {}).srvId === plan.meId) : -1;
   const leave = i >= 0 && result.dist && result.picked != null ? ` I'm leaving at ${fmtClock(new Date(when.getTime() - Math.ceil(result.dist[i].secs / 60) * 60000), when)}.` : "";
-  return `We're going to ${v.name}, ${when.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}.${leave} Plan: ${planLink()}`;
+  return `We're going to ${v.name}, ${when.toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}.${leave} Say you're in: ${planShareLink()}`;
 }
 async function planCopyMessage() {
   const msg = planMessage();
@@ -2959,7 +3003,7 @@ function planDownloadIcs() {
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Halfwise//Group plan//EN", "BEGIN:VEVENT",
     `UID:${plan.id}@halfwise.app`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(when)}`, `DTEND:${f(end)}`,
     `SUMMARY:${esc("Meet at " + v.name)}`, `LOCATION:${esc(v.name)}`, `GEO:${v.lat};${v.lon}`,
-    `DESCRIPTION:${esc("Planned with Halfwise: " + planLink())}`, `URL:${planLink()}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    `DESCRIPTION:${esc("Planned with Halfwise: " + planShareLink())}`, `URL:${planShareLink()}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
   a.download = "halfwise-plan.ics"; document.body.appendChild(a); a.click();

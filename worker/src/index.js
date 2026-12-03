@@ -14,6 +14,10 @@
     PUT    /plans/:id/settings            mode, goal, want, when (host)
     POST   /plans/:id/vote                { venue: {key,name,lat,lon,kind} | null }  (member)
     POST   /plans/:id/lock                { venue, when } or { venue: null } to unlock (host)
+    PUT    /plans/:id/members/:mid        also { status: "in"|"out"|"omw"|"here"|null } (I'm in, can't, on my way, here)
+  Locked plans stay until the day after the meetup (up to 90 days), not just 7 days.
+  Link previews (HTML for chat apps, then on to the app):
+    GET    /p/:id                         "📍 Venue · Fri 7:00 PM · 3 going", redirects to halfwise.app/#plan=:id
   Auth: header "Authorization: Bearer <memberKey or hostKey>".
 
   Accounts (optional "Sign in with Google"):
@@ -35,6 +39,46 @@ const ALLOWED_ORIGINS = new Set([
 const MAX_MEMBERS = 10;
 const TTL_MS = 7 * 24 * 3600 * 1000;
 const MAX_BODY = 8 * 1024;
+const MAX_TTL_MS = 90 * 24 * 3600 * 1000;
+const STATUSES = ["in", "out", "omw", "here"];
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// "2026-12-05T19:00" (the group's local time) -> "Sat, Dec 5 · 7:00 PM"
+function fmtWhen(w) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(w || "");
+  if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()];
+  const mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+m[2] - 1];
+  const h = +m[4], ap = h < 12 ? "AM" : "PM";
+  return `${day}, ${mon} ${+m[3]} · ${h % 12 || 12}:${m[5]} ${ap}`;
+}
+// Link preview for chat apps: the plan's place and time, then on to the app
+function previewPage(id, p) {
+  const app = `https://halfwise.app/#plan=${id}`;
+  let title = "Join our group plan on Halfwise", desc = "Add where you're coming from and vote on where we go. Free, no sign-up.";
+  if (p && p.locked) {
+    const going = p.members.filter((m) => m.status && m.status !== "out").length;
+    title = `📍 ${p.locked.venue.name}${p.locked.when ? " · " + fmtWhen(p.locked.when) : ""}`;
+    desc = `${going ? going + " going" : "Confirmed spot"}${p.members.length ? ": " + p.members.map((m) => m.name + (m.status && m.status !== "out" ? " ✓" : "")).join(", ") : ""}. Tap for directions, your leave-at time and to say you're in.`;
+  } else if (p && p.members.length) {
+    desc = `${p.members.map((m) => m.name).join(", ")} ${p.members.length > 1 ? "have" : "has"} joined. Add where you're coming from and vote on where we go.`;
+  } else if (!p) {
+    title = "Halfwise: find the fair place to meet"; desc = "This group plan has ended. Start a new one at halfwise.app.";
+  }
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:site_name" content="Halfwise"><meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="https://api.halfwise.app/p/${id}">
+<meta property="og:image" content="https://halfwise.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}">
+<meta http-equiv="refresh" content="0;url=${app}"><link rel="canonical" href="${app}">
+</head><body style="font-family:system-ui,sans-serif;background:#0f1412;color:#eee;padding:24px">
+<p>${esc(title)}</p><p><a style="color:#b8f24a" href="${app}">Open the plan in Halfwise</a></p>
+<script>location.replace(${JSON.stringify(app)})</script></body></html>`;
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" } });
+}
 
 const json = (data, status, origin) => new Response(JSON.stringify(data), {
   status: status || 200,
@@ -75,6 +119,11 @@ export default {
     if (origin && !okOrigin) return json({ error: "origin not allowed" }, 403);
     const url = new URL(req.url);
     if (url.pathname === "/" || url.pathname === "/health") return json({ ok: true, service: "halfwise-api" }, 200, okOrigin);
+    const pv = req.method === "GET" && url.pathname.match(/^\/p\/([A-Za-z0-9_-]{22})$/);
+    if (pv) {
+      const r = await env.PLAN.get(env.PLAN.idFromName(pv[1])).fetch(new Request(`https://plan/${pv[1]}`));
+      return previewPage(pv[1], r.ok ? await r.json() : null);
+    }
 
     // rate limits per client IP (kept only in memory-backed counters, never stored with plans)
     const ip = req.headers.get("cf-connecting-ip") || "local";
@@ -241,7 +290,7 @@ export class Plan {
   // public view: never includes keys
   view() {
     const p = this.plan;
-    return { id: p.id, version: p.version, created: p.created, expires: p.created + TTL_MS, settings: p.settings,
+    return { id: p.id, version: p.version, created: p.created, expires: p.expires || p.created + TTL_MS, settings: p.settings,
       members: p.members.map(({ key, ...m }) => m), votes: p.votes, venues: p.venues, locked: p.locked };
   }
   who(req) {
@@ -291,6 +340,10 @@ export class Plan {
         if ("name" in body) m.name = str(body.name, 40) || m.name;
         if ("label" in body) m.label = str(body.label, 80);
         if ("lat" in body || "lon" in body) { const la = coord(body.lat, 85), lo = coord(body.lon, 180); if (la != null && lo != null) { m.lat = la; m.lon = lo; } }
+        if ("status" in body) {
+          if (body.status === null) { delete m.status; delete m.statusAt; }
+          else if (STATUSES.includes(body.status)) { m.status = body.status; m.statusAt = Date.now(); }
+        }
       } else return Response.json({ error: "not found" }, { status: 404 });
       await this.save(); return Response.json(this.view());
     }
@@ -313,7 +366,18 @@ export class Plan {
       if (!who.host) return Response.json({ error: "Only the host can lock the plan." }, { status: 403 });
       const v = body.venue === null ? null : cleanVenue(body.venue);
       if (body.venue !== null && !v) return Response.json({ error: "invalid venue" }, { status: 400 });
+      const before = p.locked;
       p.locked = v ? { venue: v, when: SETTINGS.when(body.when) || p.settings.when || null, at: Date.now() } : null;
+      // a new place or time needs everyone to confirm again
+      if (!p.locked || !before || before.venue.key !== p.locked.venue.key || before.when !== p.locked.when) {
+        for (const m of p.members) { delete m.status; delete m.statusAt; }
+      }
+      // keep a locked plan until the day after the meetup ("when" is local time, so allow for any timezone)
+      if (p.locked && p.locked.when) {
+        const end = Date.parse(p.locked.when + ":00Z") + 38 * 3600 * 1000;
+        const exp = Math.min(p.created + MAX_TTL_MS, Math.max(p.created + TTL_MS, end));
+        if (exp > (p.expires || p.created + TTL_MS)) { p.expires = exp; await this.state.storage.setAlarm(exp); }
+      }
       await this.save(); return Response.json(this.view());
     }
     return Response.json({ error: "not found" }, { status: 404 });
