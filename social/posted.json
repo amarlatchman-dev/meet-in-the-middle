@@ -69,6 +69,18 @@
         "instagram_story",
         "facebook_story"
       ]
+    },
+    {
+      "id": "northamerica-loop-evanston-oak-park-where-s-fair",
+      "category": "northamerica",
+      "date": "2026-12-02",
+      "at": "2026-12-03T01:00:28Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ]
     }
   ]
 }
