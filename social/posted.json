@@ -93,6 +93,18 @@
         "instagram_story",
         "facebook_story"
       ]
+    },
+    {
+      "id": "india-gurgaon-noida-delhi",
+      "category": "india",
+      "date": "2026-12-04",
+      "at": "2026-12-04T13:46:35Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ]
     }
   ]
 }
