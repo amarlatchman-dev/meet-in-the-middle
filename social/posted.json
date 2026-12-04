@@ -105,6 +105,18 @@
         "instagram_story",
         "facebook_story"
       ]
+    },
+    {
+      "id": "how-to-start-a-group-plan",
+      "category": "ontario",
+      "date": "2026-12-04",
+      "at": "2026-12-04T22:11:16Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ]
     }
   ]
 }
