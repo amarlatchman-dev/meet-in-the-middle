@@ -103,8 +103,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
-            git fetch -q origin reel-samples 2>/dev/null && git checkout -q -B reel-samples origin/reel-samples || git checkout -q --orphan reel-samples
-            git rm -rq --cached . >/dev/null 2>&1 || true
+            if git fetch -q origin reel-samples 2>/dev/null; then git checkout -q -f -B reel-samples origin/reel-samples
+            else git checkout -q --orphan reel-samples && git rm -rq --cached . >/dev/null 2>&1; fi
             for f in "$RUNNER_TEMP"/s/*.mp4; do cp "$f" "$name-$(basename "$f")"; git add -f "$name-$(basename "$f")"; done
             git commit -q -m "Reel sample $name [skip ci]"
             git push -q origin reel-samples && exit 0

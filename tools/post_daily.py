@@ -120,7 +120,7 @@ def due(sched, log):
 FORMATS = ["fair", "guess", "unfair"]  # plain fair spot, guess-the-spot, usual spot vs fair spot
 HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
     "The friend who lives furthest always picks 😤",
-    "Stop making one friend drive 45 minutes",
+    "Stop making the same friend travel the furthest",
     "When nobody wants to travel the furthest 😅",
     "Settling the \"where do we meet\" debate",
     "POV: you're always the one who drives",

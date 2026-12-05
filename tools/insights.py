@@ -28,13 +28,16 @@ METRIC_SETS = [
 ]
 
 
+ERRORS = []
+
+
 def insights(media_id, token):
     for metrics in METRIC_SETS:
         try:
             d = g("GET", f"{media_id}/insights", access_token=token, metric=metrics)["data"]
             return {x["name"]: (x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value", 0)) or 0 for x in d}
-        except RuntimeError:
-            continue
+        except RuntimeError as ex:
+            ERRORS.append(str(ex)[:400])
     return {}
 
 
@@ -84,6 +87,9 @@ def main():
           f"{len(rows)} reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.", "",
           "## By format", table("format"), "", "## By city group", table("category"), "",
           "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top]]
+    if ERRORS and not any(x.get(key) for x in rows):
+        md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
+        print("::warning::Instagram insights failed: " + ERRORS[-1])
     text = "\n".join(md) + "\n"
     (ROOT / "social" / "insights.md").write_text(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
