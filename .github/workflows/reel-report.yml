@@ -1,0 +1,33 @@
+name: Weekly reel report
+
+# Views, watch time, shares, saves and comments for the Instagram reels, by format
+# and by city group. Writes social/insights.md and the run's summary page.
+on:
+  schedule:
+    - cron: "23 14 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Build the report
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          PAGE_ID: ${{ vars.PAGE_ID }}
+        run: python3 tools/insights.py
+      - name: Save it
+        run: |
+          git add social/insights.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Weekly reel report [skip ci]"
+          for attempt in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

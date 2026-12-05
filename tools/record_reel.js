@@ -20,6 +20,10 @@
     --want    any | food | drinks | coffee | activity | free   (what the group is looking for)
     --feature venue | top5 | plan | vote | leave | compare | open | parking | free | mode   (what the ending shows)
     --when    meeting time, "HH:MM" (next occurrence) or "YYYY-MM-DDTHH:MM"
+    --format  fair | guess | unfair              (v2 reels: plain, guess-the-spot, or usual spot vs fair spot)
+    --hook    big opening line (v2 reels), e.g. "The friend who lives furthest always picks 😤"
+    --hook2   line shown at the reveal (optional)
+    --style   v2 (default) | classic             (classic = the original longer reel)
     --url     site to record                     (default https://halfwise.app/)
     --out     output file                        (default reel.mp4)
 */
@@ -52,6 +56,7 @@ const qs = new URLSearchParams({ reel: "1" });
 if (args.city) qs.set("city", args.city);
 if (args.place) qs.set("place", args.place);
 if (args.feature) qs.set("feature", args.feature);
+for (const k of ["format", "hook", "hook2", "style"]) if (args[k]) qs.set(k, args[k]);
 const url = `${base}?${qs}#g=${b64(JSON.stringify(group))}`;
 const out = path.resolve(args.out || "reel.mp4");
 
@@ -65,16 +70,21 @@ const out = path.resolve(args.out || "reel.mp4");
     await ctx.route(/leaflet\.js$/, (r) => r.fulfill({ body: js, contentType: "application/javascript" }));
   }
   const page = await ctx.newPage();
-  const started = Date.now();
+  const started = Date.now(); // recording starts with the page
   await page.goto(url);
   await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
-  await page.waitForTimeout(2500);
+  // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
+  const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0 }));
+  await page.waitForTimeout(args.style === "classic" ? 2500 : 600);
   const total = (Date.now() - started) / 1000;
   const video = page.video();
   await ctx.close(); await browser.close();
   const webm = await video.path();
-  // skip the first moment of page loading, then encode H.264 at 30 fps for the social apps
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", "0.8", "-i", webm, "-t", String(Math.max(5, total - 0.8)),
+  const startAt = marks.go ? Math.max(0.8, (marks.go - started) / 1000 - 0.1) : 0.8;
+  // when the reveal happens in the finished video, for lining up a sound effect
+  if (marks.reveal) fs.writeFileSync(out + ".json", JSON.stringify({ reveal: Math.max(0, (marks.reveal - started) / 1000 - startAt) }));
+  // skip the loading part, then encode H.264 at 30 fps for the social apps
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(startAt), "-i", webm, "-t", String(Math.max(5, total - startAt)),
     "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium", "-movflags", "+faststart", out]);
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`Saved ${out} (${total.toFixed(1)} s)`);

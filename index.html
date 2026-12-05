@@ -452,6 +452,28 @@ body.reel .endcard:not([hidden]) { display: flex; position: absolute; z-index: 7
 .endcard .ec-line { font: 600 40px var(--f-body); color: var(--muted); }
 .endcard .ec-url { margin-top: 24px; font: 700 48px var(--f-display); color: var(--ink); background: var(--accent); padding: 14px 34px; border-radius: 18px; }
 @keyframes ecIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+/* Reel style v2 (default): hook first, one flood, big reveal, kept clear of Instagram's own buttons */
+body.reel.v2 #hud { top: 12.5%; left: 60px; right: 60px; }
+body.reel.v2 #hud .h { font-size: 76px; line-height: 1.04; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,.95), 0 0 2px #000; }
+body.reel.v2 #hud .h .n { display: none; }
+body.reel.v2 #hud .s { font-size: 36px; margin-top: 16px; color: #ffe27a; font-weight: 700; }
+body.reel.v2 .reel-brand { display: none; }
+body.reel.v2 .reel-card:not([hidden]) { left: 50px; right: 130px; bottom: 24%; padding: 34px 36px 30px; gap: 16px; animation: popIn .45s cubic-bezier(.2,1.4,.4,1) both; }
+body.reel.v2 .reel-card .rc-kicker { font: 700 32px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+body.reel.v2 .reel-card .rc-kicker.bad { color: #ff7a6b; }
+body.reel.v2 .reel-card .rc-kicker.good { color: #b8f24a; }
+body.reel.v2 .reel-card .rc-venue { font: 700 68px/1.05 var(--f-display); color: #fff; }
+body.reel.v2 .reel-card .rc-bar { display: grid; grid-template-columns: 190px 1fr 150px; align-items: center; gap: 16px; font: 700 38px var(--f-body); }
+body.reel.v2 .reel-card .rc-bar b { color: var(--c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.reel.v2 .reel-card .rc-bar i { display: block; height: 26px; border-radius: 13px; background: var(--c); width: var(--w); transform-origin: left; animation: grow .7s ease-out both; }
+body.reel.v2 .reel-card .rc-bar span { text-align: right; font-family: var(--f-mono); color: #fff; }
+body.reel.v2 .reel-card .rc-bar.worst span { color: #ff7a6b; }
+body.reel.v2 .reel-card .rc-big { font: 700 44px/1.2 var(--f-display); color: #b8f24a; margin-top: 4px; }
+body.reel.v2 .reel-card .rc-big.bad { color: #ff7a6b; }
+body.reel.v2 .endcard .ec-line { color: #fff; font-size: 48px; text-align: center; padding: 0 70px; }
+body.reel.v2 .endcard .ec-free { font: 600 34px var(--f-body); color: var(--muted); }
+@keyframes popIn { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 #grab { display: none; }
 /* Phones: full-screen map with a draggable bottom sheet (peek / half / full) */
@@ -620,6 +642,7 @@ body.reel .endcard:not([hidden]) { display: flex; position: absolute; z-index: 7
       <div class="ec-name">Half<b>wise</b></div>
       <div class="ec-line">Find the fair place to meet</div>
       <div class="ec-url">halfwise.app</div>
+      <div class="ec-free" hidden>Free · no sign-up</div>
     </div>
   </main>
 </div>
@@ -811,7 +834,7 @@ function renderList() {
   $("q").placeholder = people.length >= MAX_PEOPLE ? "That's 10, the maximum" : "Add someone: search an address";
   $("pick").disabled = people.length >= MAX_PEOPLE;
   $("locate").disabled = people.length >= MAX_PEOPLE || locating;
-  if (!result && !anim.running) setHud(people.length >= 2 ? `Where should ${people.length} friends meet?` : "Add at least two people", "");
+  if (!result && !anim.running && !REEL_V2) setHud(people.length >= 2 ? `Where should ${people.length} friends meet?` : "Add at least two people", "");
 }
 function refresh() { updateUnits(); renderList(); syncMarkers(); save(); if ($("panel").classList.contains("compact")) renderSummary(); }
 
@@ -1482,7 +1505,7 @@ async function analyzeGrid() {
   } catch (e) {
     result = null;
     setStatus(e.message || String(e), "err");
-    setHud(`Where should ${people.length} friends meet?`, "");
+    if (!REEL_V2) setHud(`Where should ${people.length} friends meet?`, "");
   } finally {
     busy = false; renderList();
   }
@@ -1739,11 +1762,12 @@ function play(skipSolo, instant) {
   // flood until a little past the meeting point so the overlap is visible
   const limitAll = Math.min(R.all.keys[R.all.keys.length - 1] || 0, Math.max(...R.dist.map((d) => d.secs)) * 1.35);
   const phases = [];
+  if (REEL_V2) { skipSolo = true; document.body.dataset.reelGo = String(Date.now()); }
   if (!skipSolo && !reduceMotion && !instant) {
     const per = Math.max(1.1, Math.min(2.4, 9 / N));
     for (let i = 0; i < N; i++) phases.push({ type: "solo", person: i, dur: per });
   }
-  if (!reduceMotion && !instant) phases.push({ type: "all", dur: 3.6 }, { type: "routes", dur: 1.6 });
+  if (!reduceMotion && !instant) phases.push({ type: "all", dur: REEL_V2 ? 3.4 : 3.6 }, { type: "routes", dur: REEL_V2 ? 1.3 : 1.6 });
   phases.push({ type: "done", dur: 0 });
   let pi = -1, t0 = 0;
   anim.running = true;
@@ -1762,7 +1786,7 @@ function play(skipSolo, instant) {
       anim.running = false; $("replay").hidden = false; $("skip").hidden = true;
       if (sheetState !== "full") setSheet("half");
       const nm = R.place ? R.place.main : "the middle";
-      setHud(`Meet near ${nm}`, hudLine, "#ffffff");
+      if (!REEL_V2) setHud(`Meet near ${nm}`, hudLine, "#ffffff");
       if (REEL) reelFinale(R);
     }
   };
@@ -1781,10 +1805,10 @@ function play(skipSolo, instant) {
     } else if (ph.type === "all") {
       const target = upperBound(R.all.keys, limitAll * easeOut(u));
       drawRange(anim.drawn, target); anim.drawn = target;
-      setHud("All at once", "Floods cross", "#ffffff", target);
+      if (REEL_V2) reelV2Tick(u); else setHud("All at once", "Floods cross", "#ffffff", target);
     } else if (ph.type === "routes") {
       setRouteProgress(easeOut(u));
-      setHud("Everyone heads to the middle", "", "#ffffff");
+      if (!REEL_V2) setHud("Everyone heads to the middle", "", "#ffffff");
     }
     anim.raf = requestAnimationFrame(frame);
   };
@@ -3148,7 +3172,64 @@ document.addEventListener("click", (e) => { if (e.target.closest("#sm-edit, #men
 // After the floods meet, reveal the best venue, then the end card.
 // &feature= picks what the reel shows after the floods meet:
 //   venue (default), top5, plan, vote, leave, compare, open, parking, free, mode
+// v2: while the floods spread, the hook stays up; "guess" counts down to the answer
+function reelV2Tick(u) {
+  if (REEL_FORMAT === "guess") { const n = Math.max(1, 3 - Math.floor(u * 3)); $("hud-s").textContent = `Answer in ${n}…`; }
+}
+async function reelV2(R) {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const N = R.people.length, mins = (s) => Math.max(1, Math.round(s / 60));
+  const nameOf = (k) => (people.find((q) => q.id === R.people[k].id) || R.people[k]).name;
+  const finish = async () => {
+    await wait(3300);
+    $("reel-card").hidden = true;
+    $("endcard").querySelector(".ec-line").textContent = "Find your group's fair spot";
+    $("endcard").querySelector(".ec-free").hidden = false;
+    $("endcard").hidden = false;
+    await wait(2000);
+    document.body.dataset.reelDone = "1";
+  };
+  // card: kicker, venue, one bar per person (longest trip in red), and a takeaway line
+  const card = (kicker, kcls, venue, secs, big, bigCls) => {
+    const max = Math.max(...secs), worst = secs.indexOf(max);
+    $("reel-card").innerHTML = `<div class="rc-kicker ${kcls}">${escapeHtml(kicker)}</div><div class="rc-venue">${escapeHtml(venue)}</div>` +
+      secs.map((t, k) => `<div class="rc-bar${k === worst && kcls === "bad" ? " worst" : ""}" style="--c:${R.people[k].color};--w:${Math.max(8, Math.round(t / max * 100))}%"><b>${escapeHtml(nameOf(k))}</b><i></i><span>${mins(t)} min</span></div>`).join("") +
+      `<div class="rc-big ${bigCls || ""}">${escapeHtml(big)}</div>`;
+    $("reel-card").hidden = false;
+    document.body.dataset.reelReveal = document.body.dataset.reelReveal || String(Date.now());
+  };
+  for (let i = 0; i < 50 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
+  if (result !== R) return finish();
+  const v = R.venues && R.venues[0];
+  // "unfair": first the usual spot (the friend's place that makes the longest trip worst), then the fair one
+  if (REEL_FORMAT === "unfair" && R.kind === "roads" && R.src && R.src.length === N) {
+    let best = null;
+    for (let j = 0; j < N; j++) {
+      const t = R.flood.map((f) => f.dist[R.src[j]]);
+      if (t.every(Number.isFinite) && (!best || Math.max(...t) > Math.max(...best.t))) best = { j, t };
+    }
+    if (best && v) {
+      const worst = best.t.indexOf(Math.max(...best.t));
+      setHud(`The usual spot: ${nameOf(best.j)}'s place`, "", "#ffffff");
+      card("😩 The usual spot", "bad", `${nameOf(best.j)}'s place`, best.t, `${nameOf(worst)} travels ${mins(best.t[worst])} min`, "bad");
+      await wait(3000);
+      $("reel-card").hidden = true;
+      await pickVenue(0);
+      setHud("The fair spot 👇", "", "#ffffff");
+      await wait(250);
+      card("✅ The fair spot", "good", v.name, v.t, `Longest trip: ${mins(Math.max(...best.t))} → ${mins(Math.max(...v.t))} min`);
+      return finish();
+    }
+  }
+  if (!v) { setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, "", "#ffffff"); card("📍 The fair spot", "good", R.place ? R.place.main : "The middle", R.dist.map((d) => d.secs), `No one travels more than ${mins(Math.max(...R.dist.map((d) => d.secs)))} min`); return finish(); }
+  await pickVenue(0);
+  if (REEL_FORMAT === "guess") { setHud("It's… 👇", "", "#ffffff"); await wait(250); }
+  else setHud(QS.get("hook2") || `${N} friends. 1 fair spot.`, "", "#ffffff");
+  card(REEL_FORMAT === "guess" ? "🎯 The answer" : "📍 The fair spot", "good", v.name, v.t, `No one travels more than ${mins(Math.max(...v.t))} min`);
+  return finish();
+}
 async function reelFinale(R) {
+  if (REEL_V2) return reelV2(R);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const end = (ms) => setTimeout(() => { $("reel-card").hidden = true; $("endcard").hidden = false; document.body.dataset.reelDone = "1"; }, ms || 3200);
   const card = (title, rows, note) => {
@@ -3252,6 +3333,10 @@ async function reelFinale(R) {
 const QS = new URLSearchParams(location.search);
 const REEL = QS.has("reel");
 if (REEL) document.body.classList.add("reel");
+// &style=classic keeps the original reel; v2 (default) suits the plan how-tos less, so they stay classic
+const REEL_V2 = REEL && QS.get("style") !== "classic" && !["plan", "vote"].includes(QS.get("feature"));
+const REEL_FORMAT = QS.get("format") || "fair"; // fair | guess | unfair
+if (REEL_V2) document.body.classList.add("v2");
 
 /* ---------------- boot ---------------- */
 const planFromLink = (location.hash.match(/^#plan=([A-Za-z0-9_-]{22})$/) || [])[1];
@@ -3282,8 +3367,14 @@ if (REEL) {
   map.options.zoomSnap = 0.1; // fine zoom so the group fills the frame
   map.removeLayer(poiLayer); // keep the reel uncluttered: only the venue pins show
   if (people.length > 1) map.fitBounds(L.latLngBounds(people.map((p) => [p.lat, p.lon])), { paddingTopLeft: [70, 420], paddingBottomRight: [70, 360], animate: false });
-  setHud(`Where should ${people.length} friends meet?`, QS.get("city") || "");
-  setTimeout(() => analyze(), 2200);
+  if (REEL_V2) {
+    const hook = QS.get("hook") || (REEL_FORMAT === "guess" ? `Guess where these ${people.length} friends should meet 🤔` : REEL_FORMAT === "unfair" ? "Our usual spot vs the fair spot 👀" : `Where should ${people.length} friends meet?`);
+    setHud(hook, REEL_FORMAT === "guess" ? "Answer in 3…" : QS.get("city") || "");
+    setTimeout(() => analyze(), 300); // the recorder cuts the video to start when the floods do
+  } else {
+    setHud(`Where should ${people.length} friends meet?`, QS.get("city") || "");
+    setTimeout(() => analyze(), 2200);
+  }
 }
 </script>
 <script>/* GoatCounter: cookie-free visit counts. Skipped for reel recordings and automated browsers. */

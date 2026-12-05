@@ -117,21 +117,78 @@ def due(sched, log):
     return True, ""
 
 
-def caption_for(sched, e):
-    body = e.get("caption") or "Everyone floods out along the real streets, and the fair spot is where they meet."
-    return (
-        f"{e['hook']} 📍 {body}\n\n"
-        f"Try it with your group: halfwise.app (link in bio)\n\n"
-        f"{e.get('tags', '')} {category_tags(sched, e)}".strip()
-    )
+FORMATS = ["fair", "guess", "unfair"]  # plain fair spot, guess-the-spot, usual spot vs fair spot
+HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
+    "The friend who lives furthest always picks 😤",
+    "Stop making one friend drive 45 minutes",
+    "When nobody wants to travel the furthest 😅",
+    "Settling the \"where do we meet\" debate",
+    "POV: you're always the one who drives",
+    "Your group chat needs this",
+    "\"You pick.\" \"No, YOU pick.\" 🙄",
+]
 
 
-def record(e, out):
+NEW_FORMAT = True  # set from schedule.json "new_format" in main(); false keeps the original reels and captions
+
+
+def classic(e):
+    return not NEW_FORMAT or e.get("feature") in ("plan", "vote")  # the how-to reels keep the original style
+
+
+def pick_format(e, log):
+    if os.environ.get("FORMAT") in FORMATS:  # manual runs can pick one
+        return os.environ["FORMAT"]
+    if e.get("format") in FORMATS:
+        return e["format"]
+    return FORMATS[len(log.get("posted", [])) % len(FORMATS)]
+
+
+def overlay_for(e, fmt):
+    if e.get("overlay"):
+        return e["overlay"]
+    if fmt != "fair":
+        return None  # the page's own line for guess / unfair
+    return HOOKS[sum(map(ord, e["id"])) % len(HOOKS)]
+
+
+def hashtags(sched, e, limit=5):
+    seen, out = set(), []
+    for t in f"{e.get('tags', '')} {category_tags(sched, e)}".split():
+        if t.startswith("#") and t.lower() not in seen and t.lower() != "#halfwise":
+            seen.add(t.lower()); out.append(t)
+    return " ".join(out[:limit - 1] + ["#halfwise"])
+
+
+def caption_for(sched, e, fmt="fair"):
+    n, city, tags = len(e["people"].split("|")), e["city"], hashtags(sched, e)
+    if classic(e):
+        body = e.get("caption") or "Everyone floods out along the real streets, and the fair spot is where they meet."
+        return f"{e['hook']} 📍 {body}\n\nTry it with your group: halfwise.app (link in bio)\n\n{tags}"
+    if fmt == "guess":
+        return (f"Guess before the reveal 👀 Where should these {n} friends in {city} meet?\n\n"
+                f"Comment your guess 👇\n\nFind your own group's fair spot, free: halfwise.app (link in bio)\n\n{tags}")
+    if fmt == "unfair":
+        return (f"Tag the friend who always makes everyone travel 😅\n\n"
+                f"The usual spot vs the fair spot for {n} friends in {city}.\n\n"
+                f"Find your group's fair spot, free: halfwise.app (link in bio)\n\n{tags}")
+    return (f"{e['hook']} 📍\n\nWhere would YOUR group meet? Drop your neighbourhoods in the comments 👇 "
+            f"and we'll find your fair spot.\n\nFree at halfwise.app (link in bio)\n\n{tags}")
+
+
+def record(e, out, fmt="fair"):
     cmd = ["node", str(ROOT / "tools" / "record_reel.js"), "--people", e["people"],
            "--city", e["city"], "--out", str(out)]
     for k in ("mode", "goal", "place", "want", "feature", "when"):
         if e.get(k):
             cmd += [f"--{k}", e[k]]
+    if classic(e):
+        cmd += ["--style", "classic"]
+    else:
+        cmd += ["--format", fmt]
+        hook = overlay_for(e, fmt)
+        if hook:
+            cmd += ["--hook", hook]
     subprocess.run(cmd, check=True)
 
 
@@ -150,9 +207,22 @@ def add_music(video, n):
                                    check=True, capture_output=True, text=True).stdout.strip())
         out = video.with_name(video.stem + "-music.mp4")
         fade = max(0.0, dur - 1.5)
+        reveal = None
+        try:
+            reveal = json.loads(Path(str(video) + ".json").read_text()).get("reveal")
+        except (OSError, ValueError):
+            pass
+        music = f"[1:a]volume=0.85,afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
+        if reveal is not None and 0 < reveal < dur:
+            # a short whoosh (filtered noise, rising then falling) that lands on the reveal
+            ms = int(max(0, reveal - 0.35) * 1000)
+            fx = (f"anoisesrc=d=0.6:c=pink:a=0.6,highpass=f=400,lowpass=f=5000,"
+                  f"afade=t=in:d=0.35,afade=t=out:st=0.35:d=0.25,volume=0.9,adelay={ms}|{ms},apad[w];"
+                  f"{music};[m][w]amix=inputs=2:duration=first:normalize=0[a]")
+        else:
+            fx = music.replace("[m]", "[a]")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-stream_loop", "-1", "-i", str(track),
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                        "-af", f"volume=0.85,afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=1.5",
+                        "-filter_complex", fx, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
                         "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
         out.replace(video)
         print(f"Music: {track.name}")
@@ -201,6 +271,7 @@ def post_instagram(ig, token, video, caption, video_url=None):
     wait_ig(token, c["id"])
     m = g("POST", f"{ig}/media_publish", access_token=token, creation_id=c["id"])
     print(f"Instagram reel published: {m['id']}")
+    return m["id"]
 
 
 def post_facebook(page, video, caption):
@@ -258,7 +329,9 @@ def facebook_video_url(page, video_id):
 
 
 def main():
+    global NEW_FORMAT
     sched = json.loads((ROOT / "social" / "schedule.json").read_text())
+    NEW_FORMAT = bool(sched.get("new_format")) or os.environ.get("FORMAT") in FORMATS
     log = read_log()
     today = today_toronto()
     picked = bool(os.environ.get("POST_INDEX", "").strip())
@@ -274,12 +347,14 @@ def main():
     print(f"Category: {category or 'forced entry'}")
     order = candidates(sched, log, category)
     video = e = None
+    fmt = "fair"
     for i in order[:4]:  # if a reel fails to record, try the next unposted one
         e = sched["posts"][i]
-        print(f"Entry #{i} [{e['id']}]: {e['city']} ({len(e['people'].split('|'))} people, {e.get('mode', 'drive')})")
+        fmt = "classic" if classic(e) else pick_format(e, log)
+        print(f"Entry #{i} [{e['id']}]: {e['city']} ({len(e['people'].split('|'))} people, {e.get('mode', 'drive')}, format {fmt})")
         video = ROOT / f"reel-{i}.mp4"
         try:
-            record(e, video)
+            record(e, video, fmt)
             break
         except subprocess.CalledProcessError:
             print(f"::warning::Recording {e['id']} failed; trying the next one")
@@ -287,20 +362,20 @@ def main():
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
     music = add_music(video, len(log.get("posted", [])))
-    caption = caption_for(sched, e)
+    caption = caption_for(sched, e, fmt)
     if os.environ.get("DRY_RUN") == "1":
         print("Dry run: recorded, not posting.\n" + caption)
         return
     token = os.environ["META_TOKEN"]
     page, ig = find_accounts(token)
     want = os.environ.get("PLATFORMS", "instagram,facebook")
-    failures, done, ig_error, fb_video = [], [], None, None
+    failures, done, ig_error, fb_video, ig_id = [], [], None, None, None
     if "instagram" in want:
         for attempt in (1, 2):  # Instagram's upload sometimes fails once and works on a fresh try
             try:
                 if not ig:
                     raise RuntimeError("Instagram account isn't linked to the Page")
-                post_instagram(ig, token, video, caption)
+                ig_id = post_instagram(ig, token, video, caption)
                 done.append("instagram")
                 ig_error = None
                 break
@@ -322,7 +397,7 @@ def main():
             url = facebook_video_url(page, fb_video)
             if not url:
                 raise RuntimeError("Facebook video URL not ready")
-            post_instagram(ig, token, video, caption, video_url=url)
+            ig_id = post_instagram(ig, token, video, caption, video_url=url)
             done.append("instagram")
             ig_error = None
         except Exception as ex:
@@ -350,7 +425,7 @@ def main():
             except Exception as ex:
                 print(f"::warning::Facebook story: {ex}")
     if any(p in done for p in ("instagram", "facebook")):  # log it even if one platform failed, so it isn't posted again tomorrow
-        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, **({"music": music} if music else {})})
+        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, "format": fmt, **({"ig_id": ig_id} if ig_id else {}), **({"music": music} if music else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
     for f in failures:

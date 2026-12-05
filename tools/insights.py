@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Amar Latchman. All rights reserved. Proprietary; see LICENSE.
+"""
+Weekly report on how the Instagram reels are doing, by format and by city group.
+
+Reads the last 50 Instagram posts and their insights through the Meta Graph API, matches
+them to social/posted.json (format, category), and writes social/insights.md (also shown
+as the GitHub Actions job summary).
+
+Environment: META_TOKEN (required), PAGE_ID (optional)
+"""
+import datetime as dt
+import json
+import os
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from post_daily import ROOT, LOG, g, find_accounts  # noqa: E402
+
+# tried in order: newer API versions renamed some metrics
+METRIC_SETS = [
+    "views,reach,saved,shares,likes,comments,total_interactions,ig_reels_avg_watch_time",
+    "reach,saved,shares,likes,comments,total_interactions,ig_reels_avg_watch_time",
+    "reach,saved,shares,likes,comments,total_interactions",
+    "reach,saved,likes,comments",
+]
+
+
+def insights(media_id, token):
+    for metrics in METRIC_SETS:
+        try:
+            d = g("GET", f"{media_id}/insights", access_token=token, metric=metrics)["data"]
+            return {x["name"]: (x.get("values") or [{}])[0].get("value", x.get("total_value", {}).get("value", 0)) or 0 for x in d}
+        except RuntimeError:
+            continue
+    return {}
+
+
+def main():
+    token = os.environ["META_TOKEN"]
+    _, ig = find_accounts(token)
+    if not ig:
+        sys.exit("Instagram account isn't linked to the Page")
+    media = g("GET", f"{ig}/media", access_token=token, limit=50,
+              fields="id,caption,timestamp,permalink,media_product_type")["data"]
+    log = json.loads(LOG.read_text()).get("posted", []) if LOG.exists() else []
+    by_id = {r["ig_id"]: r for r in log if r.get("ig_id")}
+
+    def match(m):
+        if m["id"] in by_id:
+            return by_id[m["id"]]
+        t = dt.datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00"))
+        near = [r for r in log if r.get("at") and abs((dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) - t).total_seconds()) < 3600]
+        return near[0] if near else {}
+
+    rows = []
+    for m in media:
+        if m.get("media_product_type") not in ("REELS", None):
+            continue
+        r = match(m)
+        rows.append({**insights(m["id"], token), "when": m["timestamp"][:10], "link": m.get("permalink", ""),
+                     "format": r.get("format", "old"), "category": r.get("category", "?"),
+                     "title": (m.get("caption") or "").split("\n")[0][:60]})
+    key = "views" if any("views" in x for x in rows) else "reach"
+
+    def table(group):
+        agg = defaultdict(lambda: defaultdict(float))
+        for x in rows:
+            a = agg[x[group]]
+            a["posts"] += 1
+            for k in (key, "shares", "saved", "comments", "total_interactions", "ig_reels_avg_watch_time"):
+                a[k] += x.get(k, 0) or 0
+        out = [f"| {group} | posts | avg {key} | avg watch (s) | shares | saves | comments |", "|---|---|---|---|---|---|---|"]
+        for name, a in sorted(agg.items(), key=lambda kv: -kv[1][key] / kv[1]["posts"]):
+            n = a["posts"]
+            out.append(f"| {name} | {n:.0f} | {a[key] / n:.0f} | {a['ig_reels_avg_watch_time'] / n / 1000:.1f} | "
+                       f"{a['shares']:.0f} | {a['saved']:.0f} | {a['comments']:.0f} |")
+        return "\n".join(out)
+
+    top = sorted(rows, key=lambda x: -(x.get(key, 0) or 0))[:5]
+    md = [f"# Reel report, {dt.date.today().isoformat()}", "",
+          f"{len(rows)} reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.", "",
+          "## By format", table("format"), "", "## By city group", table("category"), "",
+          "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top]]
+    text = "\n".join(md) + "\n"
+    (ROOT / "social" / "insights.md").write_text(text)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(text)
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

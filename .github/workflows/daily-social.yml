@@ -25,6 +25,10 @@ on:
         description: "Record only, don't post"
         type: boolean
         default: false
+      format:
+        description: "Reel format for this run: fair, guess or unfair (blank = rotation)"
+        required: false
+        default: ""
       scheduled:
         description: "Follow the posting schedule (used by the hourly Cloudflare trigger)"
         type: boolean
@@ -71,6 +75,7 @@ jobs:
           POST_INDEX: ${{ github.event.inputs.index }}
           PLATFORMS: ${{ github.event.inputs.platforms || 'instagram,facebook' }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+          FORMAT: ${{ github.event.inputs.format }}
         run: python3 tools/post_daily.py
       - name: Save the posting log
         if: always()
@@ -89,6 +94,22 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Share dry-run reels on the reel-samples branch
+        if: github.event.inputs.dry_run == 'true'
+        run: |
+          ls reel-*.mp4 >/dev/null 2>&1 || exit 0
+          name="sample-${{ github.event.inputs.format || 'rotation' }}-${{ github.run_id }}"
+          mkdir -p "$RUNNER_TEMP/s" && cp reel-*.mp4 "$RUNNER_TEMP/s/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin reel-samples 2>/dev/null && git checkout -q -B reel-samples origin/reel-samples || git checkout -q --orphan reel-samples
+            git rm -rq --cached . >/dev/null 2>&1 || true
+            for f in "$RUNNER_TEMP"/s/*.mp4; do cp "$f" "$name-$(basename "$f")"; git add -f "$name-$(basename "$f")"; done
+            git commit -q -m "Reel sample $name [skip ci]"
+            git push -q origin reel-samples && exit 0
+            sleep 3
+          done
       - name: Keep the reel
         if: always()
         uses: actions/upload-artifact@v4
