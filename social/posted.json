@@ -143,6 +143,20 @@
       ],
       "format": "classic",
       "ig_id": "18140513989740183"
+    },
+    {
+      "id": "uk-north-vs-south-london-who-travels-more",
+      "category": "uk",
+      "date": "2026-12-06",
+      "at": "2026-12-06T12:30:49Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "ig_id": "18124315127470606"
     }
   ]
 }
