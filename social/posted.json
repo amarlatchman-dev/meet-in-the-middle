@@ -129,6 +129,20 @@
         "instagram_story",
         "facebook_story"
       ]
+    },
+    {
+      "id": "northamerica-la-traffic-solved-for-the-group",
+      "category": "northamerica",
+      "date": "2026-12-05",
+      "at": "2026-12-06T03:28:10Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "ig_id": "18140513989740183"
     }
   ]
 }
