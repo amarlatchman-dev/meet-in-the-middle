@@ -3323,7 +3323,7 @@ async function reelV3(R) {
   await wait(1100);
   $("v3-chat").classList.add("gone");
   const meet = R.meetLL, b = L.latLngBounds(R.people.map((p) => [p.lat, p.lon]).concat([meet]));
-  map.flyToBounds(b, { paddingTopLeft: [120, 330], paddingBottomRight: [170, 820], duration: 1.1 });
+  map.flyToBounds(b, { paddingTopLeft: [130, 400], paddingBottomRight: [180, 1000], duration: 1.1 });
   await wait(1200);
   // routes draw in from every home at once
   await new Promise((done) => {
@@ -3350,7 +3350,7 @@ async function reelV3(R) {
   }
   await wait(700);
   const hi = Math.max(...secs.map(mins)), lo = Math.min(...secs.map(mins)), spread = hi - lo;
-  const chips = [`nobody over ${hi} min`, spread <= 2 ? "same trip for everyone" : `all within ${spread} min`, "one link for the group chat"];
+  const chips = [`nobody over ${hi} min`, spread <= 2 ? "same trip for everyone" : spread <= 10 ? `all within ${spread} min` : `${N} friends, 1 fair spot`, "one link for the group chat"];
   const pay = $("v3-pay");
   pay.innerHTML = `<h2>${escapeHtml(v3Noun())},<br><em>halfway.</em></h2><div class="v3-chips">${chips.map((c, i) => `<span style="animation-delay:${0.25 + i * 0.18}s">${escapeHtml(c)}</span>`).join("")}</div>`;
   pay.hidden = false;
