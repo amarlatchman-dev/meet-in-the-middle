@@ -89,6 +89,12 @@ def main():
           "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top]]
     if ERRORS and not any(x.get(key) for x in rows):
         md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
+        try:  # which permissions the token really has (names only, never the token)
+            d = g("GET", "debug_token", input_token=token, access_token=token)["data"]
+            md += ["", f"Token permissions: {', '.join(sorted(d.get('scopes', []))) or 'none listed'}",
+                   f"Token type: {d.get('type', '?')}, app: {d.get('application', '?')}"]
+        except RuntimeError as ex:
+            md += ["", f"(Couldn't list the token's permissions: {str(ex)[:200]})"]
         print("::warning::Instagram insights failed: " + ERRORS[-1])
     text = "\n".join(md) + "\n"
     (ROOT / "social" / "insights.md").write_text(text)
