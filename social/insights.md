@@ -30,5 +30,8 @@
 Meta's answer:
 
 ```
-GET 18108549020198174/insights: 400 {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"APe2ocBITDiMibdBt9fl-f3"}}
+GET 18108549020198174/insights: 400 {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AV9WEAtpAW_pCuz72iVoW_l"}}
 ```
+
+Token permissions: business_management, instagram_basic, instagram_content_publish, pages_manage_posts, pages_read_engagement, pages_show_list, public_profile
+Token type: SYSTEM_USER, app: Halfwise Poster
