@@ -3273,7 +3273,7 @@ async function reelV2(R) {
 // travel-time pills, a payoff line with ticks, then a slogan end card. &chat="Name: text|Name: text" and
 // &noun=brunch override the generated chat and payoff line.
 const V3_NOUN = { coffee: "coffee", food: "dinner", drinks: "drinks", activity: "plans", free: "the hangout", any: "the hangout" };
-let v3ChatDone = null, v3Answer = null, v3Reveal = false;
+let v3Answer = null, v3Reveal = false;
 function v3Noun() { return QS.get("noun") || V3_NOUN[settings.want] || "the hangout"; }
 function v3Bubble(name, color, html, cls) {
   const el = document.createElement("div");
@@ -3305,7 +3305,7 @@ async function v3Chat() {
     await wait(1050);
   }
   v3Answer = v3Bubble("halfwise", "#fff", '<span class="v3-dots"><i></i><i></i><i></i></span>', "hw");
-  await wait(600);
+  await wait(900);
 }
 async function reelV3(R) {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -3313,8 +3313,8 @@ async function reelV3(R) {
   const nameOf = (k) => (people.find((q) => q.id === R.people[k].id) || R.people[k]).name;
   const hideExtras = () => { altMarkers.forEach((m) => map.removeLayer(m)); map.removeLayer(venueLayer); if (meetMarker) map.removeLayer(meetMarker); };
   clearRoutes(); hideExtras();
-  await v3ChatDone;
   for (let i = 0; i < 50 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
+  await v3Chat(); // the chat starts once the answer is ready, so the video has no waiting in it
   const v = R.venues && R.venues[0];
   if (v) await pickVenue(0); else { startRoutes(); showMeetMarker(); }
   setRouteProgress(0); hideExtras();
@@ -3509,7 +3509,6 @@ if (REEL) {
     const f = document.createElement("link"); f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap"; document.head.appendChild(f);
     if (people.length > 1) map.fitBounds(L.latLngBounds(people.map((p) => [p.lat, p.lon])), { paddingTopLeft: [110, 940], paddingBottomRight: [110, 240], animate: false });
     setHud("", "");
-    v3ChatDone = v3Chat();
     setTimeout(() => analyze(), 300);
   } else if (REEL_V2) {
     const hook = QS.get("hook") || (REEL_FORMAT === "guess" ? `Guess where these ${people.length} friends should meet 🤔` : REEL_FORMAT === "unfair" ? "Our usual spot vs the fair spot 👀" : `Where should ${people.length} friends meet?`);
