@@ -117,7 +117,9 @@ def due(sched, log):
     return True, ""
 
 
-FORMATS = ["fair", "guess", "unfair"]  # plain fair spot, guess-the-spot, usual spot vs fair spot
+FORMATS = ["fair", "guess", "unfair", "chat"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel
+ROTATION = ["fair", "guess", "unfair"]  # what "new_format" rotates through; "reel_style": "v3" makes every reel a chat reel
+REEL_STYLE = ""  # set from schedule.json "reel_style" in main()
 HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
     "The friend who lives furthest always picks 😤",
     "Stop making the same friend travel the furthest",
@@ -141,7 +143,9 @@ def pick_format(e, log):
         return os.environ["FORMAT"]
     if e.get("format") in FORMATS:
         return e["format"]
-    return FORMATS[len(log.get("posted", [])) % len(FORMATS)]
+    if REEL_STYLE == "v3":
+        return "chat"
+    return ROTATION[len(log.get("posted", [])) % len(ROTATION)]
 
 
 def overlay_for(e, fmt):
@@ -168,6 +172,9 @@ def caption_for(sched, e, fmt="fair"):
     if fmt == "guess":
         return (f"Guess before the reveal 👀 Where should these {n} friends in {city} meet?\n\n"
                 f"Comment your guess 👇\n\nFind your own group's fair spot, free: halfwise.app (link in bio)\n\n{tags}")
+    if fmt == "chat":
+        return (f"Every group chat, every weekend 😅\n\n{n} friends across {city}, one spot that's fair for all of them.\n\n"
+                f"Tag the friend who always says \"somewhere in the middle\" 👇\n\nFree at halfwise.app (link in bio)\n\n{tags}")
     if fmt == "unfair":
         return (f"Tag the friend who always makes everyone travel 😅\n\n"
                 f"The usual spot vs the fair spot for {n} friends in {city}.\n\n"
@@ -182,8 +189,17 @@ def record(e, out, fmt="fair"):
     for k in ("mode", "goal", "place", "want", "feature", "when"):
         if e.get(k):
             cmd += [f"--{k}", e[k]]
+    if os.environ.get("REEL_URL"):
+        cmd += ["--url", os.environ["REEL_URL"]]  # e.g. a local copy of this branch, for trying page changes
     if classic(e):
         cmd += ["--style", "classic"]
+    elif fmt == "chat":
+        cmd += ["--style", "v3"]
+        noun = e.get("noun") or ("brunch" if "brunch" in (e.get("hook", "") + e.get("caption", "")).lower() else "")
+        if noun:
+            cmd += ["--noun", noun]
+        if e.get("chat"):
+            cmd += ["--chat", e["chat"]]
     else:
         cmd += ["--format", fmt]
         hook = overlay_for(e, fmt)
@@ -332,6 +348,8 @@ def main():
     global NEW_FORMAT
     sched = json.loads((ROOT / "social" / "schedule.json").read_text())
     NEW_FORMAT = bool(sched.get("new_format")) or os.environ.get("FORMAT") in FORMATS
+    global REEL_STYLE
+    REEL_STYLE = os.environ.get("REEL_STYLE") or sched.get("reel_style", "")
     log = read_log()
     today = today_toronto()
     picked = bool(os.environ.get("POST_INDEX", "").strip())

@@ -23,7 +23,9 @@
     --format  fair | guess | unfair              (v2 reels: plain, guess-the-spot, or usual spot vs fair spot)
     --hook    big opening line (v2 reels), e.g. "The friend who lives furthest always picks 😤"
     --hook2   line shown at the reveal (optional)
-    --style   v2 (default) | classic             (classic = the original longer reel)
+    --style   v2 (default) | v3 | classic        (v3 = group chat hook + route draw; classic = the original longer reel)
+    --noun    v3 payoff word, e.g. brunch -> "brunch, halfway." (default from --want)
+    --chat    v3 chat lines, "Name: text|Name: text" (default: generated from the names)
     --url     site to record                     (default https://halfwise.app/)
     --out     output file                        (default reel.mp4)
 */
@@ -56,7 +58,7 @@ const qs = new URLSearchParams({ reel: "1" });
 if (args.city) qs.set("city", args.city);
 if (args.place) qs.set("place", args.place);
 if (args.feature) qs.set("feature", args.feature);
-for (const k of ["format", "hook", "hook2", "style"]) if (args[k]) qs.set(k, args[k]);
+for (const k of ["format", "hook", "hook2", "style", "noun", "chat"]) if (args[k]) qs.set(k, args[k]);
 const url = `${base}?${qs}#g=${b64(JSON.stringify(group))}`;
 const out = path.resolve(args.out || "reel.mp4");
 

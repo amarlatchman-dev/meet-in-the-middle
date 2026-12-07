@@ -26,7 +26,11 @@ on:
         type: boolean
         default: false
       format:
-        description: "Reel format for this run: fair, guess or unfair (blank = rotation)"
+        description: "Reel format for this run: fair, guess, unfair or chat (blank = rotation)"
+        required: false
+        default: ""
+      site:
+        description: "Site to record: blank = halfwise.app, local = this branch's own files"
         required: false
         default: ""
       scheduled:
@@ -76,7 +80,13 @@ jobs:
           PLATFORMS: ${{ github.event.inputs.platforms || 'instagram,facebook' }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
           FORMAT: ${{ github.event.inputs.format }}
-        run: python3 tools/post_daily.py
+          SITE: ${{ github.event.inputs.site }}
+        run: |
+          if [ "$SITE" = local ]; then
+            python3 -m http.server 8000 >/dev/null 2>&1 &
+            export REEL_URL=http://localhost:8000/
+          fi
+          python3 tools/post_daily.py
       - name: Save the posting log
         if: always()
         run: |
