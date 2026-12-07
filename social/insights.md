@@ -1,37 +1,29 @@
 # Reel report, 2026-12-07
 
-20 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
+22 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
 
 ## By format
-| format | posts | avg reach | avg watch (s) | shares | saves | comments |
+| format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 2 | 0 | 0.0 | 0 | 0 | 0 |
-| old | 18 | 0 | 0.0 | 0 | 0 | 0 |
+| classic | 2 | 1768 | 11.6 | 12 | 7 | 2 |
+| guess | 1 | 1674 | 7.3 | 9 | 2 | 0 |
+| old | 18 | 495 | 7.5 | 109 | 8 | 6 |
+| chat | 1 | 116 | 5.5 | 0 | 0 | 0 |
 
 ## By city group
-| category | posts | avg reach | avg watch (s) | shares | saves | comments |
+| category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| uk | 2 | 0 | 0.0 | 0 | 0 | 0 |
-| northamerica | 2 | 0 | 0.0 | 0 | 0 | 0 |
-| newyork | 2 | 0 | 0.0 | 0 | 0 | 0 |
-| ontario | 1 | 0 | 0.0 | 0 | 0 | 0 |
-| india | 1 | 0 | 0.0 | 0 | 0 | 0 |
-| australia | 1 | 0 | 0.0 | 0 | 0 | 0 |
-| ? | 11 | 0 | 0.0 | 0 | 0 | 0 |
+| australia | 2 | 1658 | 8.7 | 13 | 4 | 0 |
+| ontario | 1 | 1210 | 8.9 | 6 | 1 | 0 |
+| northamerica | 2 | 1124 | 10.4 | 10 | 6 | 2 |
+| uk | 2 | 798 | 9.7 | 2 | 1 | 0 |
+| india | 2 | 759 | 7.1 | 6 | 2 | 0 |
+| ? | 11 | 367 | 7.1 | 92 | 2 | 6 |
+| newyork | 2 | 154 | 5.6 | 1 | 1 | 0 |
 
 ## Top 5
-- 0 reach, 0 shares: [North vs South London: who travels more? 📍 Camden, Wimbledon](https://www.instagram.com/reel/Dgm20LATilM/) (classic, uk, 2026-12-06)
-- 0 reach, 0 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
-- 0 reach, 0 shares: [Brooklyn vs Queens: where do we eat? 📍 Park Slope, Flushing ](https://www.instagram.com/reel/DgjWaYrzcJy/) (old, newyork, 2026-12-05)
-- 0 reach, 0 shares: [How to start a group plan on Halfwise 📍 1) Tap Start a group](https://www.instagram.com/reel/DgivqJAypXn/) (old, ontario, 2026-12-04)
-- 0 reach, 0 shares: [Gurgaon + Noida + Delhi = ? 📍 Cyber City, Noida, Dwarka and ](https://www.instagram.com/reel/Dgh16QCggHl/) (old, india, 2026-12-04)
-
-## Couldn't read the stats
-Meta's answer:
-
-```
-GET 18108549020198174/insights: 400 {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"AV9WEAtpAW_pCuz72iVoW_l"}}
-```
-
-Token permissions: business_management, instagram_basic, instagram_content_publish, pages_manage_posts, pages_read_engagement, pages_show_list, public_profile
-Token type: SYSTEM_USER, app: Halfwise Poster
+- 2089 views, 10 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
+- 1789 views, 10 shares: [Driving vs the TTC: where do you meet? 📍 Everyone floods out](https://www.instagram.com/reel/Df_Q3wHkqcI/) (old, ?, 2026-11-21)
+- 1674 views, 9 shares: [Guess before the reveal 👀 Where should these 4 friends in Me](https://www.instagram.com/reel/DgoiXcMCw4G/) (guess, australia, 2026-12-07)
+- 1643 views, 4 shares: [Bondi, Parramatta, Chatswood: where's fair? 📍 Halfwise finds](https://www.instagram.com/reel/DggoyrENKE5/) (old, australia, 2026-12-04)
+- 1447 views, 2 shares: [North vs South London: who travels more? 📍 Camden, Wimbledon](https://www.instagram.com/reel/Dgm20LATilM/) (classic, uk, 2026-12-06)
