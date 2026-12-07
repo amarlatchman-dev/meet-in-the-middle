@@ -492,6 +492,8 @@ body.reel.v3 .v3-chat.gone { opacity: 0; transform: translateY(-60px); }
 .v3-pill i { font-style: normal; color: var(--c); }
 .v3-pill.star { background: #ffd34d; border-color: #ffd34d; color: #10151b; font-size: 46px; }
 .v3-pill.below { transform: translate(-50%, 55%); }
+.v3-pill.right { transform: translate(30px, -50%); }
+.v3-pill.left { transform: translate(calc(-100% - 30px), -50%); }
 .v3-pay { display: none; }
 body.reel.v3 .v3-pay:not([hidden]) { display: flex; flex-direction: column; gap: 22px; position: absolute; z-index: 650; left: 56px; right: 140px; bottom: 21%; animation: v3up .5s cubic-bezier(.2,1.2,.4,1) both; }
 .v3-pay h2 { margin: 0; font: 700 132px/.98 var(--f-display); letter-spacing: -.02em; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.95); }
@@ -3333,13 +3335,15 @@ async function reelV3(R) {
   });
   v3Reveal = true; showMeetMarker(); altMarkers.forEach((m) => map.removeLayer(m));
   // pills sit above their pin, or below it when that would cover a pill already placed
-  const rects = [], overlaps = (a) => rects.some((b) => a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 6 && b.top < a.bottom + 6);
+  const rects = [{ left: 0, right: 99999, top: map.getSize().y * 0.53, bottom: 99999 }], overlaps = (a) => rects.some((b) => a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 6 && b.top < a.bottom + 6);
   const pill = (ll, html, cls, z) => {
     const m = L.marker(ll, { interactive: false, zIndexOffset: z, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) }).addTo(map);
     const el = m.getElement().firstChild, pt = map.latLngToContainerPoint(ll), w = el.offsetWidth, h = el.offsetHeight; // offset sizes ignore the pop-in scale
-    const box = (dy) => ({ left: pt.x - w / 2, right: pt.x + w / 2, top: pt.y + dy, bottom: pt.y + dy + h });
-    let r = box(-1.5 * h);
-    if (overlaps(r)) { el.classList.add("below"); r = box(0.55 * h); }
+    const box = (dx, dy) => ({ left: pt.x + dx, right: pt.x + dx + w, top: pt.y + dy, bottom: pt.y + dy + h });
+    // above the pin, below it, then to its right or left: the first spot that's free
+    const spots = [["", box(-w / 2, -1.5 * h)], ["below", box(-w / 2, 0.55 * h)], ["right", box(30, -h / 2)], ["left", box(-w - 30, -h / 2)]];
+    const [cls, r] = spots.find(([, b]) => !overlaps(b)) || spots[0];
+    if (cls) el.classList.add(cls);
     rects.push(r);
   };
   pill(meet, `<div class="v3-pill star">★ ${escapeHtml(place)}</div>`, "", 2000);
