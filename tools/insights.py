@@ -58,13 +58,15 @@ def main():
         near = [r for r in log if r.get("at") and abs((dt.datetime.fromisoformat(r["at"].replace("Z", "+00:00")) - t).total_seconds()) < 3600]
         return near[0] if near else {}
 
+    sched = json.loads((ROOT / "social" / "schedule.json").read_text()).get("posts", [])
+    city_of = {e.get("id"): e.get("city", "") for e in sched}
     rows = []
     for m in media:
         if m.get("media_product_type") not in ("REELS", None):
             continue
         r = match(m)
         rows.append({**insights(m["id"], token), "when": m["timestamp"][:10], "link": m.get("permalink", ""),
-                     "format": r.get("format", "old"), "category": r.get("category", "?"),
+                     "format": r.get("format", "old"), "category": r.get("category", "?"), "city": city_of.get(r.get("id"), "?"),
                      "title": (m.get("caption") or "").split("\n")[0][:60]})
     key = "views" if any("views" in x for x in rows) else "reach"
 
@@ -86,7 +88,10 @@ def main():
     md = [f"# Reel report, {dt.date.today().isoformat()}", "",
           f"{len(rows)} reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.", "",
           "## By format", table("format"), "", "## By city group", table("category"), "",
-          "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top]]
+          "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top], "",
+          "## Every reel", f"| posted | {key} | watch (s) | shares | saves | comments | format | city | title |", "|---|---|---|---|---|---|---|---|---|",
+          *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "
+            f"{x.get('saved', 0) or 0:.0f} | {x.get('comments', 0) or 0:.0f} | {x['format']} | {x['city']} | {x['title'].replace('|', '/')} |" for x in sorted(rows, key=lambda x: x['when'])]]
     if ERRORS and not any(x.get(key) for x in rows):
         md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
         try:  # which permissions the token really has (names only, never the token)
