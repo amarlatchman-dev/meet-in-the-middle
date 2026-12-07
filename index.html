@@ -3342,8 +3342,8 @@ async function reelV3(R) {
     const box = (dx, dy) => ({ left: pt.x + dx, right: pt.x + dx + w, top: pt.y + dy, bottom: pt.y + dy + h });
     // above the pin, below it, then to its right or left: the first spot that's free
     const spots = [["", box(-w / 2, -1.5 * h)], ["below", box(-w / 2, 0.55 * h)], ["right", box(30, -h / 2)], ["left", box(-w - 30, -h / 2)]];
-    const [cls, r] = spots.find(([, b]) => !overlaps(b)) || spots[0];
-    if (cls) el.classList.add(cls);
+    const [spot, r] = spots.find(([, b]) => !overlaps(b)) || spots[0];
+    if (spot) el.classList.add(spot);
     rects.push(r);
   };
   pill(meet, `<div class="v3-pill star">★ ${escapeHtml(place)}</div>`, "", 2000);
