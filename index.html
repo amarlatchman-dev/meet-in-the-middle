@@ -481,30 +481,31 @@ body.reel.v3 .leaflet-marker-pane .meet-pin, body.reel.v3 .v3-pill { animation: 
 .v3-chat { display: none; }
 body.reel.v3 .v3-chat { display: flex; flex-direction: column; gap: 18px; position: absolute; z-index: 640; top: 9%; left: 56px; right: 56px; transition: opacity .5s, transform .5s; }
 body.reel.v3 .v3-chat.gone { opacity: 0; transform: translateY(-60px); }
-.v3-msg { align-self: flex-start; max-width: 86%; padding: 20px 28px 22px; border-radius: 34px 34px 34px 10px; background: rgba(28,34,42,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: #fff; font: 500 44px/1.2 var(--f-body); animation: v3msg .35s cubic-bezier(.2,1.3,.4,1) both; }
-.v3-msg b { display: block; font: 700 30px var(--f-display); color: var(--c); margin-bottom: 6px; }
+.v3-msg { align-self: flex-start; max-width: 90%; padding: 24px 34px 28px; border-radius: 34px 34px 34px 10px; background: rgba(28,34,42,.94); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: #fff; font: 500 58px/1.18 var(--f-body); animation: v3msg .35s cubic-bezier(.2,1.3,.4,1) both; }
+.v3-msg b { display: block; font: 700 36px var(--f-display); color: var(--c); margin-bottom: 6px; }
 .v3-msg.hw { align-self: flex-end; border-radius: 34px 34px 10px 34px; background: #2f6bff; }
 .v3-msg.hw b { color: #dce6ff; }
 .v3-dots { display: inline-flex; gap: 10px; padding: 8px 0 2px; }
 .v3-dots i { width: 16px; height: 16px; border-radius: 50%; background: #fff; opacity: .4; animation: v3dot 1s infinite; }
 .v3-dots i:nth-child(2) { animation-delay: .15s; } .v3-dots i:nth-child(3) { animation-delay: .3s; }
-.v3-pill { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; transform: translate(-50%, -150%); padding: 10px 20px; border-radius: 999px; background: rgba(8,12,16,.92); border: 3px solid var(--c); color: #fff; font: 700 34px var(--f-display); box-shadow: 0 6px 22px rgba(0,0,0,.6); }
+.v3-pill { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; transform: translate(-50%, -150%); padding: 10px 20px; border-radius: 999px; background: rgba(8,12,16,.92); border: 3px solid var(--c); color: #fff; font: 700 42px var(--f-display); box-shadow: 0 6px 22px rgba(0,0,0,.6); }
 .v3-pill i { font-style: normal; color: var(--c); }
-.v3-pill.star { transform: translate(-50%, 50%); background: #ffd34d; border-color: #ffd34d; color: #10151b; font-size: 38px; }
+.v3-pill.star { background: #ffd34d; border-color: #ffd34d; color: #10151b; font-size: 46px; }
+.v3-pill.below { transform: translate(-50%, 55%); }
 .v3-pay { display: none; }
 body.reel.v3 .v3-pay:not([hidden]) { display: flex; flex-direction: column; gap: 22px; position: absolute; z-index: 650; left: 56px; right: 140px; bottom: 21%; animation: v3up .5s cubic-bezier(.2,1.2,.4,1) both; }
-.v3-pay h2 { margin: 0; font: 700 92px/1 var(--f-display); letter-spacing: -.02em; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.95); }
+.v3-pay h2 { margin: 0; font: 700 132px/.98 var(--f-display); letter-spacing: -.02em; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.95); }
 .v3-pay h2 em, .v3-end em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: #ffd34d; letter-spacing: 0; }
 .v3-chips { display: flex; flex-wrap: wrap; gap: 14px; }
-.v3-chips span { padding: 12px 22px; border-radius: 999px; background: rgba(8,12,16,.9); border: 2px solid rgba(255,211,77,.7); color: #fff; font: 600 32px var(--f-body); animation: v3pop .4s cubic-bezier(.2,1.5,.4,1) both; }
+.v3-chips span { padding: 12px 22px; border-radius: 999px; background: rgba(8,12,16,.9); border: 2px solid rgba(255,211,77,.7); color: #fff; font: 600 42px var(--f-body); animation: v3pop .4s cubic-bezier(.2,1.5,.4,1) both; }
 .v3-chips span::before { content: "✓ "; color: #ffd34d; font-weight: 700; }
 .v3-end { display: none; }
 body.reel.v3 .v3-end:not([hidden]) { display: flex; position: absolute; z-index: 700; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 30px; background: radial-gradient(circle at 50% 40%, #1b2430, #05080b 70%); animation: ecIn .5s ease both; text-align: center; }
-.v3-end h2 { margin: 0; font: 700 112px/1.02 var(--f-display); letter-spacing: -.03em; color: #fff; }
-.v3-end .brand { display: flex; align-items: center; gap: 22px; margin-top: 40px; font: 700 84px var(--f-display); color: #fff; }
-.v3-end .brand img { width: 110px; height: 110px; }
-.v3-end .url { font: 700 46px var(--f-display); color: #10151b; background: #ffd34d; padding: 14px 40px; border-radius: 999px; }
-.v3-end .free { font: 600 34px var(--f-body); color: var(--muted); }
+.v3-end h2 { margin: 0; font: 700 124px/1.02 var(--f-display); letter-spacing: -.03em; color: #fff; }
+.v3-end .brand { display: flex; align-items: center; gap: 24px; margin-top: 40px; font: 700 100px var(--f-display); color: #fff; }
+.v3-end .brand img { width: 128px; height: 128px; }
+.v3-end .url { font: 700 58px var(--f-display); color: #10151b; background: #ffd34d; padding: 14px 40px; border-radius: 999px; }
+.v3-end .free { font: 600 40px var(--f-body); color: var(--muted); }
 @keyframes v3msg { from { opacity: 0; transform: translateY(30px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes v3pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 @keyframes v3up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
@@ -1868,7 +1869,7 @@ function setRouteProgress(u) {
   routeLayers.forEach((l) => l.setLatLngs(l._pts.slice(0, Math.max(1, Math.ceil(l._pts.length * u)))));
 }
 function showMeetMarker() {
-  if (!result || !result.meetLL) return;
+  if (!result || !result.meetLL || (REEL_V3 && !v3Reveal)) return;
   const ll = result.meetLL;
   if (meetMarker) map.removeLayer(meetMarker);
   meetMarker = L.marker(ll, {
@@ -3272,7 +3273,7 @@ async function reelV2(R) {
 // travel-time pills, a payoff line with ticks, then a slogan end card. &chat="Name: text|Name: text" and
 // &noun=brunch override the generated chat and payoff line.
 const V3_NOUN = { coffee: "coffee", food: "dinner", drinks: "drinks", activity: "plans", free: "the hangout", any: "the hangout" };
-let v3ChatDone = null, v3Answer = null;
+let v3ChatDone = null, v3Answer = null, v3Reveal = false;
 function v3Noun() { return QS.get("noun") || V3_NOUN[settings.want] || "the hangout"; }
 function v3Bubble(name, color, html, cls) {
   const el = document.createElement("div");
@@ -3330,12 +3331,22 @@ async function reelV3(R) {
     const step = (now) => { const u = Math.min(1, (now - t0) / dur); setRouteProgress(easeOut(u)); u < 1 ? requestAnimationFrame(step) : done(); };
     requestAnimationFrame(step);
   });
-  if (meetMarker) meetMarker.addTo(map);
-  const pills = [L.marker(meet, { interactive: false, zIndexOffset: 2000, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="v3-pill star">★ ${escapeHtml(place)}</div>` }) }).addTo(map)];
+  v3Reveal = true; showMeetMarker(); altMarkers.forEach((m) => map.removeLayer(m));
+  // pills sit above their pin, or below it when that would cover a pill already placed
+  const rects = [], overlaps = (a) => rects.some((b) => a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 6 && b.top < a.bottom + 6);
+  const pill = (ll, html, cls, z) => {
+    const m = L.marker(ll, { interactive: false, zIndexOffset: z, icon: L.divIcon({ className: "", iconSize: [0, 0], html }) }).addTo(map);
+    const el = m.getElement().firstChild, pt = map.latLngToContainerPoint(ll), w = el.offsetWidth, h = el.offsetHeight; // offset sizes ignore the pop-in scale
+    const box = (dy) => ({ left: pt.x - w / 2, right: pt.x + w / 2, top: pt.y + dy, bottom: pt.y + dy + h });
+    let r = box(-1.5 * h);
+    if (overlaps(r)) { el.classList.add("below"); r = box(0.55 * h); }
+    rects.push(r);
+  };
+  pill(meet, `<div class="v3-pill star">★ ${escapeHtml(place)}</div>`, "", 2000);
   for (let k = 0; k < N; k++) {
     await wait(140);
     const p = R.people[k];
-    pills.push(L.marker([p.lat, p.lon], { interactive: false, zIndexOffset: 1500, icon: L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="v3-pill" style="--c:${p.color}">${escapeHtml(nameOf(k))} <i>${mins(secs[k])} min</i></div>` }) }).addTo(map));
+    pill([p.lat, p.lon], `<div class="v3-pill" style="--c:${p.color}">${escapeHtml(nameOf(k))} <i>${mins(secs[k])} min</i></div>`, "", 1500);
   }
   await wait(700);
   const hi = Math.max(...secs.map(mins)), lo = Math.min(...secs.map(mins)), spread = hi - lo;
