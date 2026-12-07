@@ -74,10 +74,15 @@ def next_category(sched, log):
     cats = [c["id"] for c in sched.get("categories", [])] or ["ontario"]
     have = {post_category(sched, p) for p in sched["posts"]}
     cats = [c for c in cats if c in have] or cats
+    # a category's "min_gap_posts" makes it wait that many other posts before its next one (posts it less often)
+    gap = {c["id"]: c.get("min_gap_posts", 0) for c in sched.get("categories", [])}
+    recs = log.get("posted", [])
+    since = {c: next((n for n, rec in enumerate(reversed(recs)) if post_category(sched, rec) == c), len(recs)) for c in cats}
+    cats = [c for c in cats if since[c] >= gap.get(c, 0)] or cats
     awake = [c for c in cats if daytime(sched, c)]
     cats = awake or cats
     last = {}
-    for rec in log.get("posted", []):
+    for rec in recs:
         c = post_category(sched, rec)
         last[c] = max(last.get(c, ""), rec.get("at") or rec.get("date", ""))
     return sorted(cats, key=lambda c: (c in last, last.get(c, ""), cats.index(c)))[0]

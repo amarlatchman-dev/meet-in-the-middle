@@ -1,10 +1,13 @@
 {
-  "_about": "Reels for Instagram + Facebook. posts_per_day sets how many go out per day (the workflow runs 5 times a day and skips runs once enough have posted). Each post goes to the category posted least recently among those where it's daytime (9 am to 10 pm in its timezone), then picks that category's first not-yet-posted entry, using social/posted.json as the log, so editing or reordering never causes repeats. Give new entries a unique 'id' and a 'category'. With new_format true, reels rotate three formats (fair spot, guess the spot, usual spot vs fair spot) unless an entry sets 'format'; 'overlay' sets the big opening line. Keys: city, hook, people ('Name@lat,lon|...'), optional mode (drive|transit|bike|walk), goal (fair|balanced|total), want (any|food|drinks|coffee|activity|free), feature (venue|top5|plan|vote|leave|compare|open|parking|free|mode), when ('HH:MM'), place, caption, tags (extra hashtags).",
+  "_about": "Reels for Instagram + Facebook. posts_per_day sets how many go out per day (the workflow runs 5 times a day and skips runs once enough have posted). Each post goes to the category posted least recently among those where it's daytime (9 am to 10 pm in its timezone), then picks that category's first not-yet-posted entry, using social/posted.json as the log, so editing or reordering never causes repeats. Give new entries a unique 'id' and a 'category'. With new_format true, reels rotate three formats (fair spot, guess the spot, usual spot vs fair spot) unless an entry sets 'format'; 'overlay' sets the big opening line. Keys: city, hook, people ('Name@lat,lon|...'), optional mode (drive|transit|bike|walk), goal (fair|balanced|total), want (any|food|drinks|coffee|activity|free), feature (venue|top5|plan|vote|leave|compare|open|parking|free|mode), when ('HH:MM'), place, caption, tags (extra hashtags). A category's optional min_gap_posts makes it wait that many other posts between its own (to post it less often).",
   "start_date": "2026-11-20",
   "posts_per_day": 2,
   "new_format": true,
   "reel_style": "v3",
-  "formats": ["chat", "guess"],
+  "formats": [
+    "chat",
+    "guess"
+  ],
   "categories": [
     {
       "id": "ontario",
@@ -16,7 +19,9 @@
       "id": "newyork",
       "name": "New York",
       "hashtags": "#nyc #newyork #newyorkcity #brooklyn #friends #thingstodonyc #halfwise",
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "min_gap_posts": 11,
+      "note": "Posted about half as often: NYC reels got ~150 views vs 1,200-2,100 elsewhere (Dec 2026 report)."
     },
     {
       "id": "india",
@@ -378,7 +383,8 @@
       "caption": "Yonkers, Newark, Park Slope and Astoria. Parks and free spots that are fair for everyone.",
       "want": "free",
       "feature": "free",
-      "when": "14:00"
+      "when": "14:00",
+      "mode": "transit"
     },
     {
       "id": "newyork-start-a-group-plan-for-your-nyc-crew",

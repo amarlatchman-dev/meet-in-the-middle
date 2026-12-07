@@ -41,6 +41,32 @@ def insights(media_id, token):
     return {}
 
 
+def audience(ig, token):
+    """Where followers (and people who engaged this month) are: top countries and cities.
+    Instagram only gives these once the account has 100+ followers."""
+    out = []
+    try:
+        n = g("GET", ig, access_token=token, fields="followers_count").get("followers_count")
+        out.append(f"Followers: {n}")
+    except RuntimeError as ex:
+        out.append(f"(Couldn't read the follower count: {str(ex)[:200]})")
+    for label, metric, extra in (("Followers", "follower_demographics", {}),
+                                 ("People who engaged this month", "engaged_audience_demographics", {"timeframe": "this_month"})):
+        for breakdown in ("country", "city"):
+            try:
+                d = g("GET", f"{ig}/insights", access_token=token, metric=metric, period="lifetime",
+                      metric_type="total_value", breakdown=breakdown, **extra)["data"]
+                res = d[0]["total_value"]["breakdowns"][0]["results"] if d else []
+                top = sorted(res, key=lambda r: -r.get("value", 0))[:10]
+                total = sum(r.get("value", 0) for r in res) or 1
+                out += ["", f"**{label}, by {breakdown}**", ""] + [
+                    f"- {', '.join(r.get('dimension_values', []))}: {r.get('value', 0)} ({100 * r.get('value', 0) / total:.0f}%)" for r in top] \
+                    if top else ["", f"**{label}, by {breakdown}:** no data yet"]
+            except (RuntimeError, KeyError, IndexError) as ex:
+                out += ["", f"**{label}, by {breakdown}:** not available ({str(ex)[:160]})"]
+    return out
+
+
 def main():
     token = os.environ["META_TOKEN"]
     _, ig = find_accounts(token)
@@ -92,6 +118,7 @@ def main():
           "## Every reel", f"| posted | {key} | watch (s) | shares | saves | comments | format | city | title |", "|---|---|---|---|---|---|---|---|---|",
           *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "
             f"{x.get('saved', 0) or 0:.0f} | {x.get('comments', 0) or 0:.0f} | {x['format']} | {x['city']} | {x['title'].replace('|', '/')} |" for x in sorted(rows, key=lambda x: x['when'])]]
+    md += ["", "## Where the audience is", *audience(ig, token)]
     if ERRORS and not any(x.get(key) for x in rows):
         md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
         try:  # which permissions the token really has (names only, never the token)
