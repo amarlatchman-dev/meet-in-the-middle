@@ -120,6 +120,7 @@ def due(sched, log):
 FORMATS = ["fair", "guess", "unfair", "chat"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel
 ROTATION = ["fair", "guess", "unfair"]  # what "new_format" rotates through; "reel_style": "v3" makes every reel a chat reel
 REEL_STYLE = ""  # set from schedule.json "reel_style" in main()
+ROTATION_OVERRIDE = []  # schedule.json "formats", e.g. ["chat", "guess"]: the formats to take turns with
 HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
     "The friend who lives furthest always picks 😤",
     "Stop making the same friend travel the furthest",
@@ -143,9 +144,10 @@ def pick_format(e, log):
         return os.environ["FORMAT"]
     if e.get("format") in FORMATS:
         return e["format"]
-    if REEL_STYLE == "v3":
-        return "chat"
-    return ROTATION[len(log.get("posted", [])) % len(ROTATION)]
+    rot = ROTATION_OVERRIDE or (["chat"] if REEL_STYLE == "v3" else ROTATION)
+    # the format used least recently (never used counts as oldest), so they take turns
+    last = {f.get("format"): i for i, f in enumerate(log.get("posted", []))}
+    return min(rot, key=lambda f: last.get(f, -1))
 
 
 def overlay_for(e, fmt):
@@ -350,6 +352,8 @@ def main():
     NEW_FORMAT = bool(sched.get("new_format")) or os.environ.get("FORMAT") in FORMATS
     global REEL_STYLE
     REEL_STYLE = os.environ.get("REEL_STYLE") or sched.get("reel_style", "")
+    global ROTATION_OVERRIDE
+    ROTATION_OVERRIDE = [f for f in sched.get("formats", []) if f in FORMATS]
     log = read_log()
     today = today_toronto()
     picked = bool(os.environ.get("POST_INDEX", "").strip())

@@ -4,6 +4,7 @@
   "posts_per_day": 2,
   "new_format": true,
   "reel_style": "v3",
+  "formats": ["chat", "guess"],
   "categories": [
     {
       "id": "ontario",
