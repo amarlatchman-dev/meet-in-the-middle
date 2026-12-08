@@ -62,9 +62,9 @@
   "posts": [
     {
       "id": "how-to-start-a-group-plan",
-      "city": "the GTA",
+      "city": "Toronto",
       "hook": "How to start a group plan on Halfwise",
-      "people": "Nia@43.6851,-79.7597|Theo@43.7757,-79.2578|Zara@43.5513,-79.5869|Sam@43.8696,-79.2870",
+      "people": "Nia@43.6383,-79.4201|Theo@43.6623,-79.3307|Zara@43.7064,-79.3986|Sam@43.6650,-79.4700",
       "want": "food",
       "feature": "plan",
       "when": "19:00",
@@ -86,9 +86,9 @@
     },
     {
       "id": "no-more-where-should-we-go",
-      "city": "Durham & Toronto",
+      "city": "Durham & Scarborough",
       "hook": "No more \"where should we go?\" in the group chat",
-      "people": "Tariq@43.8509,-79.0204|Emma@43.8975,-78.9429|Josh@43.6453,-79.3806|Ana@43.7680,-79.4130|Kai@44.0592,-79.4613",
+      "people": "Tariq@43.8509,-79.0204|Emma@43.8975,-78.9429|Josh@43.8357,-79.0857|Ana@43.8040,-79.1860",
       "want": "any",
       "feature": "plan",
       "when": "18:30",
@@ -97,9 +97,9 @@
       "title": "No more \"where should we go?\""
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Toronto",
       "hook": "4 friends. 1 restaurant. 0 arguments.",
-      "people": "Maya@43.5933,-79.6441|Jordan@43.7757,-79.2578|Leah@43.8255,-79.5385|Omar@43.6383,-79.4201",
+      "people": "Maya@43.6455,-79.5240|Jordan@43.7680,-79.4130|Leah@43.7941,-79.5273|Omar@43.6383,-79.4201",
       "want": "food",
       "feature": "venue",
       "when": "19:00",
@@ -108,9 +108,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "the west GTA",
       "hook": "Stop arguing in the group chat",
-      "people": "Priyanka@43.6851,-79.7597|Devon@43.8696,-79.2870|Sasha@43.4675,-79.6877|Malik@43.8357,-79.0857",
+      "people": "Priyanka@43.6851,-79.7597|Devon@43.6455,-79.5240|Sasha@43.5933,-79.6441|Malik@43.7840,-79.6000",
       "want": "any",
       "feature": "top5",
       "when": "19:30",
@@ -163,9 +163,9 @@
       "title": "We voted on where to eat"
     },
     {
-      "city": "Our friend group's fair spot",
+      "city": "York Region",
       "hook": "Our friend group's fair spot",
-      "people": "Kim@43.5933,-79.6441|Andre@43.7680,-79.4130|Bri@43.8696,-79.2870|Tom@43.7920,-79.5940",
+      "people": "Kim@43.8150,-79.4250|Andre@43.7680,-79.4130|Bri@43.8696,-79.3140|Tom@43.8828,-79.4403",
       "want": "any",
       "feature": "leave",
       "when": "19:00",
@@ -184,9 +184,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Toronto",
       "hook": "Late night: what's actually still open?",
-      "people": "Ivy@43.6851,-79.7597|Omar@43.6383,-79.4201|Jay@43.8696,-79.2870|Rae@43.6205,-79.5132",
+      "people": "Ivy@43.6455,-79.5240|Omar@43.6383,-79.4201|Jay@43.6703,-79.4070|Rae@43.6623,-79.3307",
       "want": "food",
       "feature": "open",
       "when": "23:00",
@@ -226,9 +226,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Vaughan & North York",
       "hook": "Where to park when you meet up",
-      "people": "Dev@43.7920,-79.5940|Lia@43.5513,-79.5869|Chris@43.8828,-79.4403|Amy@43.6453,-79.3806",
+      "people": "Dev@43.7941,-79.5273|Lia@43.7840,-79.6000|Chris@43.8828,-79.4403|Amy@43.7680,-79.4130",
       "want": "activity",
       "feature": "parking",
       "when": "19:00",
@@ -248,9 +248,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Toronto",
       "hook": "Escape room night: fair for everyone",
-      "people": "Kim@43.5933,-79.6441|Andre@43.7680,-79.4130|Bri@43.8696,-79.2870|Tom@43.7920,-79.5940",
+      "people": "Kim@43.6383,-79.4201|Andre@43.7064,-79.3986|Bri@43.6790,-79.3470|Tom@43.6650,-79.4700",
       "want": "activity",
       "feature": "venue",
       "when": "19:30",
@@ -269,9 +269,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Toronto",
       "hook": "10 friends, one fair spot",
-      "people": "A@43.5933,-79.6441|B@43.7757,-79.2578|C@43.8255,-79.5385|D@43.6383,-79.4201|E@43.6851,-79.7597|F@43.8696,-79.2870|G@43.4675,-79.6877|H@43.8357,-79.0857|I@43.8828,-79.4403|J@43.6372,-79.5361",
+      "people": "A@43.6383,-79.4201|B@43.6623,-79.3307|C@43.6703,-79.4070|D@43.7064,-79.3986|E@43.7680,-79.4130|F@43.6790,-79.3470|G@43.6650,-79.4700|H@43.7350,-79.3440|I@43.6455,-79.5240|J@43.6150,-79.4980",
       "want": "food",
       "feature": "top5",
       "when": "19:00",
@@ -281,16 +281,16 @@
     {
       "city": "Niagara",
       "hook": "St. Catharines to Niagara Falls: meet halfway",
-      "people": "Cam@43.1594,-79.2469|Lou@43.0896,-79.0849|Rhea@43.2557,-79.8711|Sid@43.3255,-79.7990",
+      "people": "Cam@43.1594,-79.2469|Lou@43.0896,-79.0849|Rhea@43.1250,-79.1990|Sid@43.2550,-79.0710",
       "want": "drinks",
       "feature": "compare",
       "id": "st-catharines-to-niagara-falls-meet-halfway",
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
+      "city": "Toronto",
       "hook": "Coffee date halfway",
-      "people": "Alex@43.6851,-79.7597|Jamie@43.7757,-79.2578",
+      "people": "Alex@43.6383,-79.4201|Jamie@43.7680,-79.4130",
       "want": "coffee",
       "feature": "leave",
       "when": "10:30",
@@ -319,9 +319,9 @@
       "category": "ontario"
     },
     {
-      "city": "Greater Toronto Area",
-      "hook": "Brampton, Markham, Mississauga: who drives least?",
-      "people": "Raj@43.6851,-79.7597|Mei@43.8696,-79.2870|Ola@43.5933,-79.6441",
+      "city": "the west GTA",
+      "hook": "Brampton, Mississauga, Etobicoke: who drives least?",
+      "people": "Raj@43.6851,-79.7597|Ola@43.5933,-79.6441|Mei@43.6455,-79.5240",
       "want": "drinks",
       "feature": "parking",
       "when": "21:00",
@@ -391,10 +391,10 @@
     {
       "id": "newyork-free-things-to-do-fair-for-the-whole-group",
       "category": "newyork",
-      "city": "New York Metro",
+      "city": "New York City",
       "hook": "Free things to do, fair for the whole group",
-      "people": "Ava@40.9312,-73.8988|Ben@40.7357,-74.1724|Lena@40.6710,-73.9814|Ravi@40.7644,-73.9235",
-      "caption": "Yonkers, Newark, Park Slope and Astoria. Parks and free spots that are fair for everyone.",
+      "people": "Ava@40.7870,-73.9754|Ben@40.7440,-74.0324|Lena@40.6710,-73.9814|Ravi@40.7644,-73.9235",
+      "caption": "Upper West Side, Hoboken, Park Slope and Astoria. Parks and free spots that are fair for everyone.",
       "want": "free",
       "feature": "free",
       "when": "14:00",
@@ -624,8 +624,8 @@
       "category": "northamerica",
       "city": "Los Angeles",
       "hook": "LA traffic, solved for the group",
-      "people": "Kayla@34.0195,-118.4912|Diego@34.1478,-118.1445|Brandon@33.7701,-118.1937|Lily@34.0928,-118.3287",
-      "caption": "Santa Monica, Pasadena, Long Beach and Hollywood. The top 5 places by real drive time.",
+      "people": "Brandon@34.0211,-118.3965|Kayla@34.0618,-118.3004|Lily@34.0869,-118.2702|Diego@34.1115,-118.1920",
+      "caption": "Culver City, Koreatown, Silver Lake and Highland Park. The top 5 places by real drive time.",
       "want": "food",
       "feature": "top5",
       "when": "19:00",
@@ -671,8 +671,8 @@
       "id": "northamerica-katy-to-the-woodlands-without-the-fight",
       "category": "northamerica",
       "city": "Houston",
-      "hook": "Katy to The Woodlands, without the fight",
-      "people": "Marcus@29.7858,-95.8245|Kelsey@30.1658,-95.4613|Raj@29.6197,-95.6349|Tia@29.7604,-95.3698",
+      "hook": "Sugar Land to the Heights, without the fight",
+      "people": "Marcus@29.6197,-95.6349|Kelsey@29.7980,-95.4100|Raj@29.7058,-95.4588|Tia@29.7420,-95.3780",
       "caption": "Everyone gets their own leave-at time so the whole group arrives together.",
       "want": "food",
       "feature": "leave",
@@ -817,7 +817,7 @@
       "category": "australia",
       "city": "Sydney",
       "hook": "Start a group plan for your Sydney crew",
-      "people": "Jas@-33.9200,150.9230|Emma@-33.7969,151.2840|Will@-34.0587,151.1520|Nina@-33.8688,151.2093",
+      "people": "Jas@-33.8730,151.0940|Emma@-33.7969,151.2840|Will@-33.8915,151.2767|Nina@-33.8970,151.1790",
       "caption": "Share one link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
       "want": "food",
       "feature": "plan",
