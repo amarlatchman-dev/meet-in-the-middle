@@ -122,7 +122,7 @@ def due(sched, log):
     return True, ""
 
 
-FORMATS = ["fair", "guess", "unfair", "chat"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel
+FORMATS = ["fair", "guess", "unfair", "chat", "classic"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel, original how-to reel
 ROTATION = ["fair", "guess", "unfair"]  # what "new_format" rotates through; "reel_style": "v3" makes every reel a chat reel
 REEL_STYLE = ""  # set from schedule.json "reel_style" in main()
 AVOID = []  # schedule.json "avoid_venues": place names reels must not pick
@@ -176,7 +176,7 @@ def hashtags(sched, e, limit=5):
 
 def caption_for(sched, e, fmt="fair"):
     n, city, tags = len(e["people"].split("|")), e["city"], hashtags(sched, e)
-    if classic(e):
+    if fmt == "classic":
         body = e.get("caption") or "Everyone floods out along the real streets, and the fair spot is where they meet."
         return f"{e['hook']} 📍 {body}\n\nTry it with your group: halfwise.app (link in bio)\n\n{tags}"
     follow = ("Follow for your city next 📍\n"
@@ -204,14 +204,14 @@ def record(e, out, fmt="fair"):
     cmd = ["node", str(ROOT / "tools" / "record_reel.js"), "--people", e["people"],
            "--city", e["city"], "--out", str(out)]
     for k in ("mode", "goal", "place", "want", "feature", "when"):
-        if e.get(k) and (k != "feature" or classic(e)):  # "feature" only shapes the classic reel (plan/vote would force it)
+        if e.get(k) and (k != "feature" or fmt == "classic"):  # "feature" only shapes the classic reel (plan/vote would force it)
             cmd += [f"--{k}", e[k]]
     avoid = AVOID + [x for x in e.get("avoid", "").split("|") if x]
     if avoid:
         cmd += ["--avoid", "|".join(avoid)]  # places reported closed (schedule.json "avoid_venues")
     if os.environ.get("REEL_URL"):
         cmd += ["--url", os.environ["REEL_URL"]]  # e.g. a local copy of this branch, for trying page changes
-    if classic(e):
+    if fmt == "classic":
         cmd += ["--style", "classic"]
     elif fmt == "chat":
         cmd += ["--style", "v3"]
