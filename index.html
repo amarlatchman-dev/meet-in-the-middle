@@ -3401,6 +3401,8 @@ async function reelV3(R) {
     const spots = [["", box(-w / 2, -1.5 * h)], ["below", box(-w / 2, 0.55 * h)], ["right", box(30, -h / 2)], ["left", box(-w - 30, -h / 2)]];
     const [spot, r] = spots.find(([, b]) => !overlaps(b)) || spots[0];
     if (spot) el.classList.add(spot);
+    const W = map.getSize().x, shift = r.left < 24 ? 24 - r.left : r.right > W - 24 ? W - 24 - r.right : 0; // keep it on screen
+    if (shift) { el.style.marginLeft = shift + "px"; r.left += shift; r.right += shift; }
     rects.push(r);
   };
   pill(meet, `<div class="v3-pill star">★ ${escapeHtml(place)}</div>`, "", 2000);
