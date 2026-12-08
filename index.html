@@ -3310,7 +3310,7 @@ async function reelV2(R) {
     $("reel-card").hidden = false;
     document.body.dataset.reelReveal = document.body.dataset.reelReveal || String(Date.now());
   };
-  for (let i = 0; i < 50 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
+  for (let i = 0; i < 200 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
   if (result !== R) return finish();
   const v = R.venues && R.venues[0];
   // "unfair": first the usual spot (the friend's place that makes the longest trip worst), then the fair one
@@ -3333,7 +3333,7 @@ async function reelV2(R) {
       return finish();
     }
   }
-  if (!v) { setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, "", "#ffffff"); card("📍 The fair spot", "good", R.place ? R.place.main : "The middle", R.dist.map((d) => d.secs), `No one travels more than ${mins(Math.max(...R.dist.map((d) => d.secs)))} min`); return finish(); }
+  if (!v) { document.body.dataset.reelNoVenue = "1"; setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, "", "#ffffff"); card("📍 The fair spot", "good", R.place ? R.place.main : "The middle", R.dist.map((d) => d.secs), `No one travels more than ${mins(Math.max(...R.dist.map((d) => d.secs)))} min`); return finish(); }
   await pickVenue(0);
   if (REEL_FORMAT === "guess") { setHud("It's… 👇", "", "#ffffff"); await wait(250); }
   else setHud(QS.get("hook2") || `${N} friends. 1 fair spot.`, "", "#ffffff");
@@ -3388,7 +3388,7 @@ async function reelV3(R) {
   for (let i = 0; i < 200 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
   await v3Chat(); // the chat starts once the answer is ready, so the video has no waiting in it
   const v = R.venues && R.venues[0];
-  if (v) await pickVenue(0); else { startRoutes(); showMeetMarker(); }
+  if (v) await pickVenue(0); else { document.body.dataset.reelNoVenue = "1"; startRoutes(); showMeetMarker(); }
   setRouteProgress(0); hideExtras();
   const secs = v ? v.t : R.dist.map((d) => d.secs), place = v ? v.name : `the middle of ${(R.place && R.place.area) || QS.get("city") || "town"}`; // never a bare street name
   if (v3Answer) v3Answer.querySelector("span").textContent = `found it. fair for all ${N} 👇`;
@@ -3452,7 +3452,7 @@ async function reelFinale(R) {
   const feature = QS.get("feature") || "venue", N = R.people.length;
   const nameOf = (k) => (people.find((q) => q.id === R.people[k].id) || R.people[k]).name;
   const mins = (s) => `${Math.round(s / 60)} min`;
-  for (let i = 0; i < 50 && !(R.venues && R.venues.length) && result === R; i++) await wait(200);
+  for (let i = 0; i < 150 && !(R.venues && R.venues.length) && result === R; i++) await wait(200);
   await wait(1200);
   if (result !== R) return end();
   const v = R.venues && R.venues[0], at = meetDate();
@@ -3463,7 +3463,7 @@ async function reelFinale(R) {
     card("Which spot would you pick?", rows, "Fairest keeps the longest trip short. Least total saves the most time overall.");
     return end(5200);
   }
-  if (!v) { setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, (GOALS[R.goal] || GOALS.fair).hud, "#ffffff"); return end(); }
+  if (!v) { document.body.dataset.reelNoVenue = "1"; setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, (GOALS[R.goal] || GOALS.fair).hud, "#ffffff"); return end(); }
 
   if (feature === "plan") { // how to start a group plan, step by step, then the vote and the locked-in place
     const steps = [
