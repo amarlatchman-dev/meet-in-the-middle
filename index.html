@@ -1937,7 +1937,9 @@ async function rankVenues(R) {
   const seq = ++rankSeq;
   if (!nearby || nearby.R !== R) return;
   const want = WANTS[settings.want] || WANTS.any;
-  const cand = nearby.list.filter((p) => !p.cats.includes("parking") && p.cats.some((c) => want.cats.includes(c))).slice(0, 40).map((p) => ({ ...p }));
+  // reels name the place on screen, so they skip fast food and places with no sign they're still open (no website, hours or brand)
+  const reelOk = (p) => !REEL || (!/^(fast_food|food_court)$/.test(p.tags.amenity || "") && !!(p.tags.website || p.tags["contact:website"] || p.tags.opening_hours || p.tags.brand || p.tags.wikidata));
+  const cand = nearby.list.filter((p) => !p.cats.includes("parking") && p.cats.some((c) => want.cats.includes(c)) && reelOk(p)).slice(0, 40).map((p) => ({ ...p }));
   if (!cand.length) { R.venues = []; renderVenues(); return; }
   $("venues").hidden = false;
   $("venues").innerHTML = `<div class="vh"><span class="label">Best places for your group</span></div><p class="note"><span class="spin" style="display:inline-block;vertical-align:-2px;margin-right:8px"></span>Checking everyone's travel time to ${cand.length} places…</p>`;
@@ -1966,7 +1968,13 @@ async function rankVenues(R) {
     v.open = open;
     v.been = recentFor(v);
     const fast = (settings.want === "any" || settings.want === "food") && /^(fast_food|food_court)$/.test(v.tags.amenity || "") ? 3 : 0; // groups usually want somewhere to sit
-    v.cost = venueMetric(v.t, R.goal) / 60 + (open === false ? 25 : open === null ? 3 : 0) - detail + (v.been ? 4 : 0) + fast;
+    // lively areas: places with lots of other food, drink and things to do around them make better meeting spots
+    const around = nearby.list.reduce((n, q) => n + (q !== v && !q.cats.includes("parking") && Math.abs(q.lat - v.lat) < 0.004 && Math.abs(q.lon - v.lon) < 0.005 && hav(q.lat, q.lon, v.lat, v.lon) < 350 ? 1 : 0), 0);
+    const lively = Math.min(3, around / 5);
+    // map data not checked for years may describe a place that has closed
+    const checked = v.tags.check_date || v.tags["survey:date"] || "";
+    const stale = /^\d{4}/.test(checked) && at.getFullYear() - +checked.slice(0, 4) >= 4 ? 3 : 0;
+    v.cost = venueMetric(v.t, R.goal) / 60 + (open === false ? 25 : open === null ? 3 : 0) - detail - lively + stale + (v.been ? 4 : 0) + fast;
     return v;
   }).sort((a, b) => a.cost - b.cost).slice(0, 5);
   R.venues = scored;
@@ -3368,7 +3376,7 @@ async function reelV3(R) {
   const v = R.venues && R.venues[0];
   if (v) await pickVenue(0); else { startRoutes(); showMeetMarker(); }
   setRouteProgress(0); hideExtras();
-  const secs = v ? v.t : R.dist.map((d) => d.secs), place = v ? v.name : R.place ? R.place.main : "the middle";
+  const secs = v ? v.t : R.dist.map((d) => d.secs), place = v ? v.name : `the middle of ${(R.place && R.place.area) || QS.get("city") || "town"}`; // never a bare street name
   if (v3Answer) v3Answer.querySelector("span").textContent = `found it. fair for all ${N} 👇`;
   await wait(1100);
   $("v3-chat").classList.add("gone");
