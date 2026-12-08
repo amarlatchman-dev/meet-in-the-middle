@@ -80,8 +80,12 @@ const out = path.resolve(args.out || "reel.mp4");
   try {
     await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
   } catch (e) { // say where it got stuck
-    const st = await page.evaluate(() => ({ status: (document.getElementById("status") || {}).textContent, venues: typeof result !== "undefined" && result && result.venues ? result.venues.length : null, go: document.body.dataset.reelGo || "" })).catch(() => ({}));
+    const st = await Promise.race([
+      page.evaluate(() => ({ status: (document.getElementById("status") || {}).textContent, venues: typeof result !== "undefined" && result && result.venues ? result.venues.length : null, go: document.body.dataset.reelGo || "" })).catch(() => ({})),
+      new Promise((r) => setTimeout(() => r({ note: "page not responding" }), 5000)),
+    ]);
     console.error("Reel didn't finish:", JSON.stringify(st));
+    await browser.close().catch(() => {});
     throw e;
   }
   // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
