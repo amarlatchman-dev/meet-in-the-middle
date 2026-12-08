@@ -341,6 +341,15 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .chips.want button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a1400; font-weight: 700; }
 #venues { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
 #venues .vh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sendcard { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,211,77,.16), rgba(184,242,74,.08)); border: 1px solid rgba(255,211,77,.55); animation: sendIn .5s ease both; }
+.sendcard div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sendcard b { font: 700 15px var(--f-display); color: var(--text); }
+.sendcard small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.sendcard button { flex: none; border: 0; border-radius: 999px; padding: 11px 16px; background: var(--accent); color: #1a1400; font: 700 14px var(--f-display); cursor: pointer; box-shadow: 0 4px 16px rgba(255,211,77,.35); }
+.sendcard button:hover { filter: brightness(1.08); }
+.sendcard button:disabled { opacity: .7; cursor: default; }
+@keyframes sendIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#results .actions #send-group2 { background: var(--accent); color: #1a1400; border-color: var(--accent); font-weight: 700; }
 .venue { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; }
 .venue.best { border-color: #4a5d2a; }
 .venue.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
@@ -1676,6 +1685,7 @@ function renderResults() {
     <div class="actions">
       <a href="https://www.google.com/maps/search/?api=1&query=${ll}" target="_blank" rel="noopener">Open in Google Maps</a>
       <a href="https://www.google.com/maps/search/cafes+restaurants/@${ll},16z" target="_blank" rel="noopener">Cafés nearby</a>
+      ${canSendToGroup() ? '<button id="send-group2" data-send-group>📲 Send to the group</button>' : ""}
       <button id="copy">Copy coordinates</button>
     </div>
     <table><tbody>${rows}</tbody></table>
@@ -1963,6 +1973,39 @@ async function rankVenues(R) {
   renderVenues();
   if (plan) planApplyLock();
 }
+/* "Send to the group": after a search, the next step is getting everyone on board.
+   Starts a group plan (friends vote and say they're in) and shares its link with the best spot in the message.
+   Without the plans service it shares the group link instead. */
+function canSendToGroup() { return !REEL && !plan && !isExample && result && result.dist && people.length >= 2; }
+function sendCardHtml() {
+  if (!canSendToGroup()) return "";
+  const v = result.venues && result.venues[result.picked != null ? result.picked : 0];
+  const sub = plansAvailable ? "Everyone votes and taps “I'm in” from one link. No app or sign-up." : "Everyone sees the same spot and their own travel time.";
+  return `<div class="sendcard"><div><b>${v ? `${escapeHtml(v.name)} works for everyone` : "You found your fair spot"}</b><small>${sub}</small></div><button data-send-group>📲 Send to the group</button></div>`;
+}
+function sendText() {
+  const R = result, v = R.venues && R.venues[R.picked != null ? R.picked : 0];
+  const secs = v ? v.t : R.dist.map((d) => d.secs), longest = Math.max(1, Math.round(Math.max(...secs) / 60));
+  const when = meetDate().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
+  const spot = v ? v.name : R.place ? R.place.main : "a spot in the middle";
+  return `Found our fair spot: ${spot} 📍 Nobody travels more than ${longest} min. ${when}?`;
+}
+async function sendToGroup(btn) {
+  track("send-group", "Send to the group");
+  const text = sendText();
+  if (!plansAvailable) { // no plans service: share the group link (still opens with everyone's spots)
+    const url = groupLink();
+    if (navigator.share) { try { await navigator.share({ title: "Halfwise", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Copied. Paste it in your group chat."); } catch (e) { prompt("Copy this link:", url); }
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = "Making the link…"; }
+  await planStart();
+  if (!plan) { if (btn) { btn.disabled = false; btn.textContent = "📲 Send to the group"; } return; }
+  try { await planShare(`${text} Vote and say if you're in:`); }
+  catch (e) { toast("Your plan is ready: tap Share in the plan bar to send it."); }
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-send-group]"); if (b) sendToGroup(b); });
 function renderVenues() {
   const box = $("venues"), R = result;
   venueLayer.clearLayers();
@@ -1976,7 +2019,7 @@ function renderVenues() {
   const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
   box.hidden = false;
   const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
-  box.innerHTML = `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
+  box.innerHTML = sendCardHtml() + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
     shown.map((v, i) => {
       const times = v.t.map((s, k) => `<span style="--c:${R.people[k].color}">${escapeHtml((people.find((q) => q.id === R.people[k].id) || R.people[k]).name)} ${Math.round(s / 60)}</span>`).join("");
       const st = v.open === true ? `<span class="st-open">Open at ${fmtClock(at)}</span>` : v.open === false ? `<span class="st-closed">Closed at ${fmtClock(at)}</span>` : "Hours not listed";
@@ -2918,11 +2961,14 @@ function planExit() {
   people.forEach((p) => delete p.srvId);
   renderPlanBar(); refresh(); if (result && result.venues) renderVenues();
 }
-async function planShare() {
+async function planShare(custom) {
   const lk = plan.data && plan.data.locked;
-  const url = planShareLink(), text = lk ? `We're meeting at ${lk.venue.name}, ${planLockDate().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}. Tap to say you're in and get directions:` : "Join our group plan on Halfwise: add where you're coming from and vote on where we go.";
+  const url = planShareLink(), text = custom && !lk ? custom : lk ? `We're meeting at ${lk.venue.name}, ${planLockDate().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}. Tap to say you're in and get directions:` : "Join our group plan on Halfwise: add where you're coming from and vote on where we go.";
   track("plan-share", "Shared a group plan");
-  if (navigator.share) { try { await navigator.share({ title: "Halfwise group plan", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  if (navigator.share) {
+    try { await navigator.share({ title: "Halfwise group plan", text, url }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; if (e && e.name === "NotAllowedError" && custom) throw e; }
+  }
   try { await navigator.clipboard.writeText(url); toast("Plan link copied. Paste it in your group chat."); }
   catch (e) { prompt("Copy this link:", url); }
 }
