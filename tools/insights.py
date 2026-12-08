@@ -45,13 +45,17 @@ GOAT = "https://halfwise.goatcounter.com/api/v0"
 
 
 def goat(path, **params):
+    import urllib.error
     import urllib.parse
     import urllib.request
     url = f"{GOAT}/{path}?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ['GOATCOUNTER_TOKEN']}",
                                                "Content-Type": "application/json", "User-Agent": "halfwise-report/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as ex:  # GoatCounter explains errors in the body
+        raise RuntimeError(f"{path}: HTTP {ex.code} {ex.read()[:300].decode('utf8', 'replace')}") from None
 
 
 def website(rows):
@@ -61,6 +65,11 @@ def website(rows):
     end = dt.date.today() + dt.timedelta(days=1)
     rng = {"start": (end - dt.timedelta(days=30)).isoformat(), "end": end.isoformat()}
     out = []
+    try:
+        me = goat("me").get("user", {})
+        out.append(f"(GoatCounter key works; site {me.get('site', '?')})")
+    except Exception as ex:  # noqa: BLE001
+        out.append(f"(GoatCounter key check: {str(ex)[:300]})")
     try:
         tot = goat("stats/total", **rng)
         days = {d["day"]: d.get("daily", 0) for d in tot.get("stats", [])}
