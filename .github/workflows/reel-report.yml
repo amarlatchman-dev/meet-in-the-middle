@@ -21,6 +21,7 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           PAGE_ID: ${{ vars.PAGE_ID }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: python3 tools/insights.py
       - name: Save it
         run: |

@@ -41,6 +41,55 @@ def insights(media_id, token):
     return {}
 
 
+GOAT = "https://halfwise.goatcounter.com/api/v0"
+
+
+def goat(path, **params):
+    import urllib.parse
+    import urllib.request
+    url = f"{GOAT}/{path}?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ['GOATCOUNTER_TOKEN']}",
+                                               "Content-Type": "application/json", "User-Agent": "halfwise-report/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def website(rows):
+    """halfwise.app visits from GoatCounter: last 30 days by day (with that day's reels), referrers, countries, pages."""
+    if not os.environ.get("GOATCOUNTER_TOKEN"):
+        return ["Add a GoatCounter API key as the GOATCOUNTER_TOKEN secret to see website visits here."]
+    end = dt.date.today() + dt.timedelta(days=1)
+    rng = {"start": (end - dt.timedelta(days=30)).isoformat(), "end": end.isoformat()}
+    out = []
+    try:
+        tot = goat("stats/total", **rng)
+        days = {d["day"]: d.get("daily", 0) for d in tot.get("stats", [])}
+        week = sum(v for d, v in days.items() if d > (end - dt.timedelta(days=8)).isoformat())
+        prev = sum(v for d, v in days.items() if (end - dt.timedelta(days=15)).isoformat() < d <= (end - dt.timedelta(days=8)).isoformat())
+        change = f" ({'+' if week >= prev else ''}{(week - prev) / prev * 100:.0f}% on the week before)" if prev else ""
+        out += [f"Visits in the last 30 days: {tot.get('total', sum(days.values()))}. Last 7 days: {week}{change}.", "",
+                "| day | visits | reels posted that day (views) |", "|---|---|---|"]
+        reels = defaultdict(list)
+        for x in rows:
+            reels[x["when"]].append(f"{x['city']} ({x.get('views', x.get('reach', 0)) or 0:.0f})")
+        for d in sorted(days, reverse=True)[:21]:
+            out.append(f"| {d} | {days[d]} | {', '.join(reels.get(d, [])) or ''} |")
+    except Exception as ex:  # noqa: BLE001 (show what went wrong, keep the rest of the report)
+        return [f"Couldn't read GoatCounter: {str(ex)[:300]}"]
+    for title, page in (("Where visitors came from", "toprefs"), ("Countries", "locations")):
+        try:
+            st = goat(f"stats/{page}", limit=10, **rng).get("stats", [])
+            out += ["", f"**{title}**", ""] + ([f"- {s.get('name') or '(direct / unknown)'}: {s.get('count', 0)}" for s in st] or ["- none yet"])
+        except Exception as ex:  # noqa: BLE001
+            out += ["", f"**{title}:** couldn't read ({str(ex)[:160]})"]
+    try:
+        hits = goat("stats/hits", limit=10, **rng).get("hits", [])
+        out += ["", "**Top pages**", ""] + [f"- {h.get('path')}: {h.get('count', 0)}" for h in hits]
+    except Exception as ex:  # noqa: BLE001
+        out += ["", f"**Top pages:** couldn't read ({str(ex)[:160]})"]
+    return out
+
+
 def audience(ig, token):
     """Where followers (and people who engaged this month) are: top countries and cities.
     Instagram only gives these once the account has 100+ followers."""
@@ -119,6 +168,7 @@ def main():
           *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "
             f"{x.get('saved', 0) or 0:.0f} | {x.get('comments', 0) or 0:.0f} | {x['format']} | {x['city']} | {x['title'].replace('|', '/')} |" for x in sorted(rows, key=lambda x: x['when'])]]
     md += ["", "## Where the audience is", *audience(ig, token)]
+    md += ["", "## Website (halfwise.app)", *website(rows)]
     if ERRORS and not any(x.get(key) for x in rows):
         md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
         try:  # which permissions the token really has (names only, never the token)
