@@ -507,7 +507,8 @@ body.reel.v3 .v3-end:not([hidden]) { display: flex; position: absolute; z-index:
 .v3-end .brand { display: flex; align-items: center; gap: 24px; margin-top: 40px; font: 700 100px var(--f-display); color: #fff; }
 .v3-end .brand img { width: 128px; height: 128px; }
 .v3-end .url { font: 700 58px var(--f-display); color: #10151b; background: #ffd34d; padding: 14px 40px; border-radius: 999px; }
-.v3-end .free { font: 600 40px var(--f-body); color: var(--muted); }
+.v3-end .follow { margin-top: 10px; font: 700 50px var(--f-display); color: #fff; }
+.v3-end .credit { font: 600 44px var(--f-body); color: #ffd34d; margin-bottom: 10px; }
 @keyframes v3msg { from { opacity: 0; transform: translateY(30px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes v3pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 @keyframes v3up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
@@ -3227,6 +3228,7 @@ async function reelV2(R) {
     await wait(3300);
     $("reel-card").hidden = true;
     $("endcard").querySelector(".ec-line").textContent = "Find your group's fair spot";
+    $("endcard").querySelector(".ec-free").textContent = "Free · follow for your city next 👇";
     $("endcard").querySelector(".ec-free").hidden = false;
     $("endcard").hidden = false;
     await wait(2000);
@@ -3361,7 +3363,8 @@ async function reelV3(R) {
   document.body.dataset.reelReveal = String(Date.now());
   await wait(3400);
   pay.hidden = true;
-  $("v3-end").innerHTML = `<h2>drop your spots.<br>get one <em>fair</em> one.</h2><div class="brand"><img src="icon.svg" alt="">halfwise</div><div class="url">halfwise.app</div><div class="free">free · no sign-up</div>`;
+  $("v3-end").innerHTML = `<h2>drop your spots.<br>get one <em>fair</em> one.</h2><div class="brand"><img src="icon.svg" alt="">halfwise</div><div class="url">halfwise.app</div><div class="follow">follow for your city next 👇</div>`;
+  if (QS.get("credit")) $("v3-end").insertAdjacentHTML("afterbegin", `<div class="credit">made for ${escapeHtml(QS.get("credit"))}'s crew 🙌</div>`);
   $("v3-end").hidden = false;
   await wait(2300);
   document.body.dataset.reelDone = "1";

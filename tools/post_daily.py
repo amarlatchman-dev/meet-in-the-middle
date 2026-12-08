@@ -147,6 +147,8 @@ def classic(e):
 def pick_format(e, log):
     if os.environ.get("FORMAT") in FORMATS:  # manual runs can pick one
         return os.environ["FORMAT"]
+    if e.get("requested_by"):
+        return "chat"  # a follower's request: their message opens the reel
     if e.get("format") in FORMATS:
         return e["format"]
     rot = ROTATION_OVERRIDE or (["chat"] if REEL_STYLE == "v3" else ROTATION)
@@ -176,12 +178,19 @@ def caption_for(sched, e, fmt="fair"):
     if classic(e):
         body = e.get("caption") or "Everyone floods out along the real streets, and the fair spot is where they meet."
         return f"{e['hook']} 📍 {body}\n\nTry it with your group: halfwise.app (link in bio)\n\n{tags}"
+    follow = ("Follow for your city next 📍\n"
+              "Want a reel for YOUR group? Comment your neighbourhoods 👇 and we'll make it.\n\n"
+              "Free at halfwise.app (link in bio)")
+    if e.get("requested_by"):
+        who = e["requested_by"]
+        return (f"Made for {who}'s crew 🙌\n\n{e.get('caption') or f'{n} spots across {city}'}: here's the spot that's fair for everyone.\n\n"
+                f"{follow}\n\n{tags}")
     if fmt == "guess":
         return (f"Guess before the reveal 👀 Where should these {n} friends in {city} meet?\n\n"
-                f"Comment your guess 👇\n\nFind your own group's fair spot, free: halfwise.app (link in bio)\n\n{tags}")
+                f"Comment your guess 👇\n\n{follow}\n\n{tags}")
     if fmt == "chat":
         return (f"Every group chat, every weekend 😅\n\n{n} friends across {city}, one spot that's fair for all of them.\n\n"
-                f"Tag the friend who always says \"somewhere in the middle\" 👇\n\nFree at halfwise.app (link in bio)\n\n{tags}")
+                f"Tag the friend who always says \"somewhere in the middle\" 👇\n\n{follow}\n\n{tags}")
     if fmt == "unfair":
         return (f"Tag the friend who always makes everyone travel 😅\n\n"
                 f"The usual spot vs the fair spot for {n} friends in {city}.\n\n"
@@ -207,6 +216,8 @@ def record(e, out, fmt="fair"):
             cmd += ["--noun", noun]
         if e.get("chat"):
             cmd += ["--chat", e["chat"]]
+        if e.get("requested_by"):
+            cmd += ["--credit", e["requested_by"]]
     else:
         cmd += ["--format", fmt]
         hook = overlay_for(e, fmt)
@@ -370,9 +381,12 @@ def main():
     if not forced and not ok:
         print(f"Not posting now: {why}.")
         return
-    category = None if picked else next_category(sched, log)
-    print(f"Category: {category or 'forced entry'}")
-    order = candidates(sched, log, category)
+    # followers' requests (entries with "requested_by") go before the rotation, oldest first
+    done = {r["id"] for r in log.get("posted", [])}
+    requests = [i for i, p in enumerate(sched["posts"]) if p.get("requested_by") and p["id"] not in done]
+    category = None if picked or requests else next_category(sched, log)
+    print(f"Category: {category or ('request' if requests and not picked else 'forced entry')}")
+    order = requests + [i for i in candidates(sched, log, None) if i not in requests] if requests and not picked else candidates(sched, log, category)
     video = e = None
     fmt = "fair"
     for i in order[:4]:  # if a reel fails to record, try the next unposted one

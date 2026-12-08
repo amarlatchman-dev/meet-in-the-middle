@@ -46,6 +46,13 @@
       "name": "Australia",
       "hashtags": "#australia #aussie #friends #weekendvibes #halfwise",
       "timezone": "Australia/Sydney"
+    },
+    {
+      "id": "world",
+      "name": "Requests from elsewhere",
+      "hashtags": "#friends #hangout #meetup #halfwise",
+      "timezone": "UTC",
+      "min_gap_posts": 9999
     }
   ],
   "hashtags_default": "#toronto #gta #ontario #friends #hangout #thingstodotoronto #halfwise",
@@ -809,6 +816,19 @@
       "feature": "plan",
       "when": "19:00",
       "tags": "#sydney"
+    },
+    {
+      "id": "request-test-crew-toronto-2026-12-08",
+      "category": "ontario",
+      "requested_by": "@test_crew",
+      "city": "Toronto",
+      "hook": "@test_crew's crew: where's fair?",
+      "caption": "Etobicoke, Scarborough, Markham and Mississauga",
+      "chat": "@test_crew: me + friends in Etobicoke, Scarborough, Markham and Mississauga. where do we meet??",
+      "people": "Etobicoke@43.6205,-79.5132|Scarborough@43.7731,-79.2578|Markham@43.8561,-79.3370|Mississauga@43.5890,-79.6441",
+      "mode": "drive",
+      "want": "food",
+      "feature": "venue"
     }
   ]
 }
