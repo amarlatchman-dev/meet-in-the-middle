@@ -199,6 +199,19 @@
       ],
       "format": "guess",
       "ig_id": "17959092756307703"
+    },
+    {
+      "id": "plan-your-next-hangout-in-30-seconds",
+      "category": "ontario",
+      "date": "2026-12-08",
+      "at": "2026-12-08T14:12:16Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "ig_id": "18606812728068542"
     }
   ]
 }
