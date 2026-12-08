@@ -94,3 +94,13 @@ Swap the city hashtags for each reel. Keep 5–10 hashtags.
 - Meta setup: the **halfwise.app** business portfolio has the app **Halfwise Poster** and the system user **Halfwise poster**, which has Content access to the Page and the Instagram account.
 - The repository secret `META_TOKEN` holds that system user's token, which doesn't expire. If posting stops with an auth error, generate a new one in Business Suite (Settings, then System users) and replace the secret.
 - To test, go to **Actions**, then **Daily social reel**, then **Run workflow**. Tick "Record only" to see the video without posting. Each run keeps the MP4 as a download for 14 days.
+
+## Follower reel requests
+
+When someone comments their neighbourhoods ("me + friends in Etobicoke, Scarborough and Markham"):
+
+1. Open **Actions → Add a reel request → Run workflow** (works in the GitHub phone app).
+2. Fill in their handle, the city and the neighbourhoods (comma-separated). Pick what they're meeting for and how they travel.
+3. Leave **post now** unticked to post it at the next posting slot (requests go before the normal rotation), or tick it to post straight away.
+
+The reel opens with their message, ends with "made for @name's crew", and the caption credits them. Reply to their comment once it's up so they see it.
