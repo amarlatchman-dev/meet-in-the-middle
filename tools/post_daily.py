@@ -141,7 +141,7 @@ NEW_FORMAT = True  # set from schedule.json "new_format" in main(); false keeps 
 
 
 def classic(e):
-    return not NEW_FORMAT or e.get("feature") in ("plan", "vote")  # the how-to reels keep the original style
+    return not NEW_FORMAT  # every reel uses the current format (the old how-to reels kept the classic style until Dec 2026)
 
 
 def pick_format(e, log):

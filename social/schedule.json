@@ -59,36 +59,39 @@
   "posts": [
     {
       "id": "how-to-start-a-group-plan",
-      "city": "How to start a group plan",
+      "city": "the GTA",
       "hook": "How to start a group plan on Halfwise",
       "people": "Nia@43.6851,-79.7597|Theo@43.7757,-79.2578|Zara@43.5513,-79.5869|Sam@43.8696,-79.2870",
       "want": "food",
       "feature": "plan",
       "when": "19:00",
       "caption": "1) Tap Start a group plan 2) Share the link in your group chat 3) Friends add where they're coming from, no sign-up 4) Vote and lock it in. Everyone gets a calendar invite and their leave-at time.",
-      "category": "ontario"
+      "category": "ontario",
+      "title": "How to start a group plan"
     },
     {
       "id": "plan-your-next-hangout-in-30-seconds",
-      "city": "Plan your next hangout in 30 seconds",
+      "city": "Hamilton & Burlington",
       "hook": "Plan your next hangout in 30 seconds",
       "people": "Liam@43.2557,-79.8711|Sofia@43.3255,-79.7990|Noor@43.4675,-79.6877|Ben@43.5183,-79.8774",
       "want": "drinks",
       "feature": "plan",
       "when": "20:00",
       "caption": "Start a group plan, drop the link in the chat, and let everyone add their spot and vote. Halfwise finds the place that's fair for all of you.",
-      "category": "ontario"
+      "category": "ontario",
+      "title": "Plan your next hangout in 30 seconds"
     },
     {
       "id": "no-more-where-should-we-go",
-      "city": "No more \"where should we go?\"",
+      "city": "Durham & Toronto",
       "hook": "No more \"where should we go?\" in the group chat",
       "people": "Tariq@43.8509,-79.0204|Emma@43.8975,-78.9429|Josh@43.6453,-79.3806|Ana@43.7680,-79.4130|Kai@44.0592,-79.4613",
       "want": "any",
       "feature": "plan",
       "when": "18:30",
       "caption": "One link for the whole group: everyone adds where they're coming from, votes on the top places, and the host locks it in. Free, no sign-up.",
-      "category": "ontario"
+      "category": "ontario",
+      "title": "No more \"where should we go?\""
     },
     {
       "city": "Greater Toronto Area",
@@ -145,7 +148,7 @@
       "category": "ontario"
     },
     {
-      "city": "We voted on where to eat",
+      "city": "Toronto",
       "hook": "We voted on where to eat",
       "people": "Ari@43.6623,-79.3307|Bea@43.6703,-79.4070|Cole@43.7680,-79.4130|Dina@43.6372,-79.5361|Eli@43.7064,-79.3986",
       "want": "food",
@@ -153,7 +156,8 @@
       "when": "19:00",
       "caption": "Start a group plan, share the link, everyone votes, lock it in. Calendar invite and leave-at times included.",
       "id": "we-voted-on-where-to-eat",
-      "category": "ontario"
+      "category": "ontario",
+      "title": "We voted on where to eat"
     },
     {
       "city": "Our friend group's fair spot",
