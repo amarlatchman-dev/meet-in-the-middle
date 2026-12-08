@@ -125,6 +125,7 @@ def due(sched, log):
 FORMATS = ["fair", "guess", "unfair", "chat"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel
 ROTATION = ["fair", "guess", "unfair"]  # what "new_format" rotates through; "reel_style": "v3" makes every reel a chat reel
 REEL_STYLE = ""  # set from schedule.json "reel_style" in main()
+AVOID = []  # schedule.json "avoid_venues": place names reels must not pick
 ROTATION_OVERRIDE = []  # schedule.json "formats", e.g. ["chat", "guess"]: the formats to take turns with
 HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
     "The friend who lives furthest always picks 😤",
@@ -203,8 +204,11 @@ def record(e, out, fmt="fair"):
     cmd = ["node", str(ROOT / "tools" / "record_reel.js"), "--people", e["people"],
            "--city", e["city"], "--out", str(out)]
     for k in ("mode", "goal", "place", "want", "feature", "when"):
-        if e.get(k):
+        if e.get(k) and (k != "feature" or classic(e)):  # "feature" only shapes the classic reel (plan/vote would force it)
             cmd += [f"--{k}", e[k]]
+    avoid = AVOID + [x for x in e.get("avoid", "").split("|") if x]
+    if avoid:
+        cmd += ["--avoid", "|".join(avoid)]  # places reported closed (schedule.json "avoid_venues")
     if os.environ.get("REEL_URL"):
         cmd += ["--url", os.environ["REEL_URL"]]  # e.g. a local copy of this branch, for trying page changes
     if classic(e):
@@ -368,6 +372,8 @@ def main():
     NEW_FORMAT = bool(sched.get("new_format")) or os.environ.get("FORMAT") in FORMATS
     global REEL_STYLE
     REEL_STYLE = os.environ.get("REEL_STYLE") or sched.get("reel_style", "")
+    global AVOID
+    AVOID = [x for x in sched.get("avoid_venues", []) if x]
     global ROTATION_OVERRIDE
     ROTATION_OVERRIDE = [f for f in sched.get("formats", []) if f in FORMATS]
     log = read_log()
@@ -394,12 +400,19 @@ def main():
         fmt = "classic" if classic(e) else pick_format(e, log)
         print(f"Entry #{i} [{e['id']}]: {e['city']} ({len(e['people'].split('|'))} people, {e.get('mode', 'drive')}, format {fmt})")
         video = ROOT / f"reel-{i}.mp4"
-        try:
-            record(e, video, fmt)
-            break
-        except subprocess.CalledProcessError:
-            print(f"::warning::Recording {e['id']} failed; trying the next one")
+        for attempt in (1, 2):  # the public routing servers are sometimes slow: retry once before moving on
+            try:
+                record(e, video, fmt)
+                break
+            except subprocess.CalledProcessError:
+                print(f"::warning::Recording {e['id']} failed (attempt {attempt})")
+                if attempt == 1:
+                    time.sleep(20)
+        else:
+            print(f"::warning::Skipping {e['id']}; trying the next one")
             video = None
+            continue
+        break
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
     music = add_music(video, len(log.get("posted", [])))

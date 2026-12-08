@@ -26,6 +26,7 @@
     --style   v2 (default) | v3 | classic        (v3 = group chat hook + route draw; classic = the original longer reel)
     --noun    v3 payoff word, e.g. brunch -> "brunch, halfway." (default from --want)
     --chat    v3 chat lines, "Name: text|Name: text" (default: generated from the names)
+    --avoid   places to leave out, "Name|Name" (e.g. ones reported closed)
     --credit  v3 end card credit, e.g. @name -> "made for @name's crew"
     --url     site to record                     (default https://halfwise.app/)
     --out     output file                        (default reel.mp4)
@@ -59,7 +60,7 @@ const qs = new URLSearchParams({ reel: "1" });
 if (args.city) qs.set("city", args.city);
 if (args.place) qs.set("place", args.place);
 if (args.feature) qs.set("feature", args.feature);
-for (const k of ["format", "hook", "hook2", "style", "noun", "chat", "credit"]) if (args[k]) qs.set(k, args[k]);
+for (const k of ["format", "hook", "hook2", "style", "noun", "chat", "credit", "avoid"]) if (args[k]) qs.set(k, args[k]);
 const url = `${base}?${qs}#g=${b64(JSON.stringify(group))}`;
 const out = path.resolve(args.out || "reel.mp4");
 
@@ -74,8 +75,19 @@ const out = path.resolve(args.out || "reel.mp4");
   }
   const page = await ctx.newPage();
   const started = Date.now(); // recording starts with the page
+  page.on("pageerror", (e) => console.error("page error:", e.message));
   await page.goto(url);
-  await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
+  try {
+    await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
+  } catch (e) { // say where it got stuck
+    const st = await Promise.race([
+      page.evaluate(() => ({ status: (document.getElementById("status") || {}).textContent, venues: typeof result !== "undefined" && result && result.venues ? result.venues.length : null, go: document.body.dataset.reelGo || "" })).catch(() => ({})),
+      new Promise((r) => setTimeout(() => r({ note: "page not responding" }), 5000)),
+    ]);
+    console.error("Reel didn't finish:", JSON.stringify(st));
+    await browser.close().catch(() => {});
+    throw e;
+  }
   // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
   const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0 }));
   await page.waitForTimeout(args.style === "classic" ? 2500 : 600);
