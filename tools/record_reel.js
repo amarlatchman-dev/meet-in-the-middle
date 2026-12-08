@@ -75,8 +75,15 @@ const out = path.resolve(args.out || "reel.mp4");
   }
   const page = await ctx.newPage();
   const started = Date.now(); // recording starts with the page
+  page.on("pageerror", (e) => console.error("page error:", e.message));
   await page.goto(url);
-  await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
+  try {
+    await page.waitForFunction(() => document.body.dataset.reelDone === "1", null, { timeout: 120000 });
+  } catch (e) { // say where it got stuck
+    const st = await page.evaluate(() => ({ status: (document.getElementById("status") || {}).textContent, venues: typeof result !== "undefined" && result && result.venues ? result.venues.length : null, go: document.body.dataset.reelGo || "" })).catch(() => ({}));
+    console.error("Reel didn't finish:", JSON.stringify(st));
+    throw e;
+  }
   // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
   const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0 }));
   await page.waitForTimeout(args.style === "classic" ? 2500 : 600);
