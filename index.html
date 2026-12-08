@@ -1939,8 +1939,12 @@ async function rankVenues(R) {
   const want = WANTS[settings.want] || WANTS.any;
   // reels name the place on screen, so they skip fast food and places with no sign they're still open (no website, hours or brand)
   const avoid = (QS.get("avoid") || "").toLowerCase().split("|").map((x) => x.trim()).filter(Boolean); // places reported closed
-  const reelOk = (p) => !REEL || (!avoid.some((a) => (p.name || "").toLowerCase().includes(a)) && !/^(fast_food|food_court)$/.test(p.tags.amenity || "") && !!(p.tags.website || p.tags["contact:website"] || p.tags.opening_hours || p.tags.brand || p.tags.wikidata));
-  const cand = nearby.list.filter((p) => !p.cats.includes("parking") && p.cats.some((c) => want.cats.includes(c)) && reelOk(p)).slice(0, 40).map((p) => ({ ...p }));
+  const fits = nearby.list.filter((p) => !p.cats.includes("parking") && p.cats.some((c) => want.cats.includes(c)) && !avoid.some((a) => (p.name || "").toLowerCase().includes(a)));
+  const sitDown = (p) => !/^(fast_food|food_court)$/.test(p.tags.amenity || "");
+  const verified = (p) => !!(p.tags.website || p.tags["contact:website"] || p.tags.opening_hours || p.tags.brand || p.tags.wikidata);
+  // reels: verified sit-down places, else any sit-down place, else whatever fits
+  const pool = !REEL ? fits : [fits.filter((p) => sitDown(p) && verified(p)), fits.filter(sitDown), fits].find((l) => l.length >= 3) || fits;
+  const cand = pool.slice(0, 40).map((p) => ({ ...p }));
   if (!cand.length) { R.venues = []; renderVenues(); return; }
   $("venues").hidden = false;
   $("venues").innerHTML = `<div class="vh"><span class="label">Best places for your group</span></div><p class="note"><span class="spin" style="display:inline-block;vertical-align:-2px;margin-right:8px"></span>Checking everyone's travel time to ${cand.length} places…</p>`;
