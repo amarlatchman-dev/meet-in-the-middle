@@ -400,12 +400,19 @@ def main():
         fmt = "classic" if classic(e) else pick_format(e, log)
         print(f"Entry #{i} [{e['id']}]: {e['city']} ({len(e['people'].split('|'))} people, {e.get('mode', 'drive')}, format {fmt})")
         video = ROOT / f"reel-{i}.mp4"
-        try:
-            record(e, video, fmt)
-            break
-        except subprocess.CalledProcessError:
-            print(f"::warning::Recording {e['id']} failed; trying the next one")
+        for attempt in (1, 2):  # the public routing servers are sometimes slow: retry once before moving on
+            try:
+                record(e, video, fmt)
+                break
+            except subprocess.CalledProcessError:
+                print(f"::warning::Recording {e['id']} failed (attempt {attempt})")
+                if attempt == 1:
+                    time.sleep(20)
+        else:
+            print(f"::warning::Skipping {e['id']}; trying the next one")
             video = None
+            continue
+        break
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
     music = add_music(video, len(log.get("posted", [])))
