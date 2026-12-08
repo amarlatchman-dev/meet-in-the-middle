@@ -3376,7 +3376,8 @@ async function reelV3(R) {
   const nameOf = (k) => (people.find((q) => q.id === R.people[k].id) || R.people[k]).name;
   const hideExtras = () => { altMarkers.forEach((m) => map.removeLayer(m)); map.removeLayer(venueLayer); if (meetMarker) map.removeLayer(meetMarker); };
   clearRoutes(); hideExtras();
-  for (let i = 0; i < 50 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
+  // wait for the place list (up to 30 s): this is before the video starts, so it costs nothing on screen
+  for (let i = 0; i < 200 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
   await v3Chat(); // the chat starts once the answer is ready, so the video has no waiting in it
   const v = R.venues && R.venues[0];
   if (v) await pickVenue(0); else { startRoutes(); showMeetMarker(); }
