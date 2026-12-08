@@ -1,0 +1,68 @@
+name: Add a reel request
+
+# Turns a follower's comment into a reel: fill this in from the Actions tab (or the
+# GitHub phone app). The request posts before the normal rotation, as a chat reel
+# that opens with their message and credits them. Tick "post now" to post it straight away.
+on:
+  workflow_dispatch:
+    inputs:
+      handle:
+        description: "Their Instagram handle, e.g. @name"
+        required: true
+      city:
+        description: "City or area, e.g. Toronto"
+        required: true
+      places:
+        description: "2 to 6 neighbourhoods, separated by commas"
+        required: true
+      want:
+        description: "What they're meeting for"
+        type: choice
+        options: [any, food, drinks, coffee, activity, free]
+        default: any
+      mode:
+        description: "How they get around"
+        type: choice
+        options: [drive, transit, bike, walk]
+        default: drive
+      post_now:
+        description: "Post it now instead of at the next posting slot"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write  # to start the posting workflow when "post now" is ticked
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the request to the schedule
+        id: add
+        env:
+          HANDLE: ${{ github.event.inputs.handle }}
+          CITY: ${{ github.event.inputs.city }}
+          PLACES: ${{ github.event.inputs.places }}
+          WANT: ${{ github.event.inputs.want }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          python3 tools/add_request.py --handle "$HANDLE" --city "$CITY" --places "$PLACES" --want "$WANT" --mode "$MODE" | tee out.txt
+          grep '^index=' out.txt >> "$GITHUB_OUTPUT"
+      - name: Save it
+        env:
+          HANDLE: ${{ github.event.inputs.handle }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/schedule.json
+          git commit -q -m "Reel request from $HANDLE [skip ci]"
+          for attempt in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Post it now
+        if: github.event.inputs.post_now == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-social.yml --ref main -f index=${{ steps.add.outputs.index }}
