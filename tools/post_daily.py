@@ -125,6 +125,7 @@ def due(sched, log):
 FORMATS = ["fair", "guess", "unfair", "chat"]  # plain fair spot, guess-the-spot, usual spot vs fair spot, group-chat (v3) reel
 ROTATION = ["fair", "guess", "unfair"]  # what "new_format" rotates through; "reel_style": "v3" makes every reel a chat reel
 REEL_STYLE = ""  # set from schedule.json "reel_style" in main()
+AVOID = []  # schedule.json "avoid_venues": place names reels must not pick
 ROTATION_OVERRIDE = []  # schedule.json "formats", e.g. ["chat", "guess"]: the formats to take turns with
 HOOKS = [  # big opening lines for "fair" reels (an entry's own "overlay" wins)
     "The friend who lives furthest always picks 😤",
@@ -205,6 +206,9 @@ def record(e, out, fmt="fair"):
     for k in ("mode", "goal", "place", "want", "feature", "when"):
         if e.get(k):
             cmd += [f"--{k}", e[k]]
+    avoid = AVOID + [x for x in e.get("avoid", "").split("|") if x]
+    if avoid:
+        cmd += ["--avoid", "|".join(avoid)]  # places reported closed (schedule.json "avoid_venues")
     if os.environ.get("REEL_URL"):
         cmd += ["--url", os.environ["REEL_URL"]]  # e.g. a local copy of this branch, for trying page changes
     if classic(e):
@@ -368,6 +372,8 @@ def main():
     NEW_FORMAT = bool(sched.get("new_format")) or os.environ.get("FORMAT") in FORMATS
     global REEL_STYLE
     REEL_STYLE = os.environ.get("REEL_STYLE") or sched.get("reel_style", "")
+    global AVOID
+    AVOID = [x for x in sched.get("avoid_venues", []) if x]
     global ROTATION_OVERRIDE
     ROTATION_OVERRIDE = [f for f in sched.get("formats", []) if f in FORMATS]
     log = read_log()

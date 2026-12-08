@@ -1938,7 +1938,8 @@ async function rankVenues(R) {
   if (!nearby || nearby.R !== R) return;
   const want = WANTS[settings.want] || WANTS.any;
   // reels name the place on screen, so they skip fast food and places with no sign they're still open (no website, hours or brand)
-  const reelOk = (p) => !REEL || (!/^(fast_food|food_court)$/.test(p.tags.amenity || "") && !!(p.tags.website || p.tags["contact:website"] || p.tags.opening_hours || p.tags.brand || p.tags.wikidata));
+  const avoid = (QS.get("avoid") || "").toLowerCase().split("|").map((x) => x.trim()).filter(Boolean); // places reported closed
+  const reelOk = (p) => !REEL || (!avoid.some((a) => (p.name || "").toLowerCase().includes(a)) && !/^(fast_food|food_court)$/.test(p.tags.amenity || "") && !!(p.tags.website || p.tags["contact:website"] || p.tags.opening_hours || p.tags.brand || p.tags.wikidata));
   const cand = nearby.list.filter((p) => !p.cats.includes("parking") && p.cats.some((c) => want.cats.includes(c)) && reelOk(p)).slice(0, 40).map((p) => ({ ...p }));
   if (!cand.length) { R.venues = []; renderVenues(); return; }
   $("venues").hidden = false;
