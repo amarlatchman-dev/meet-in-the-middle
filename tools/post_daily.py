@@ -204,7 +204,7 @@ def record(e, out, fmt="fair"):
     cmd = ["node", str(ROOT / "tools" / "record_reel.js"), "--people", e["people"],
            "--city", e["city"], "--out", str(out)]
     for k in ("mode", "goal", "place", "want", "feature", "when"):
-        if e.get(k):
+        if e.get(k) and (k != "feature" or classic(e)):  # "feature" only shapes the classic reel (plan/vote would force it)
             cmd += [f"--{k}", e[k]]
     avoid = AVOID + [x for x in e.get("avoid", "").split("|") if x]
     if avoid:
