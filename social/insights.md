@@ -68,4 +68,64 @@ Followers: 27
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-Couldn't read GoatCounter: HTTP Error 404: Not Found
+(GoatCounter key works; site 140208)
+Visits in the last 30 days: 601. Last 7 days: 364 (+217% on the week before).
+
+| day | visits | reels posted that day (views) |
+|---|---|---|
+| 2026-12-08 | 100 | Plan your next hangout in 30 seconds (0), Brisbane & Gold Coast (1721) |
+| 2026-12-07 | 82 | Bengaluru (174), Melbourne (1697) |
+| 2026-12-06 | 52 | London (1453), Los Angeles (2096) |
+| 2026-12-05 | 39 | New York City (155) |
+| 2026-12-04 | 28 | How to start a group plan (1211), Delhi NCR (1404), Sydney (1644) |
+| 2026-12-03 | 35 | Chicago (163) |
+| 2026-12-02 | 28 | London (149), New York City (157) |
+| 2026-12-01 | 44 |  |
+| 2026-11-30 | 43 | Greater Toronto Area (154) |
+| 2026-11-29 | 0 | Greater Toronto Area (155) |
+| 2026-11-28 | 12 | Durham Region (157) |
+| 2026-11-27 | 9 | Our friend group's fair spot (154) |
+| 2026-11-26 | 3 | We voted on where to eat (158) |
+| 2026-11-25 | 4 | Durham Region (143) |
+| 2026-11-24 | 11 | ? (170) |
+| 2026-11-23 | 12 | ? (164) |
+| 2026-11-22 | 11 | ? (153) |
+| 2026-11-21 | 38 | ? (1789) |
+| 2026-11-20 | 50 | ? (850) |
+| 2026-11-19 | 0 |  |
+| 2026-11-18 | 0 |  |
+
+**Where visitors came from**
+
+- (direct / unknown): 224
+- l.instagram.com: 221
+- ig: 84
+- Google: 29
+- www.facebook.com: 6
+- api.halfwise.app: 5
+
+**Countries**
+
+- Canada: 211
+- Australia: 168
+- United States: 84
+- United Kingdom: 72
+- India: 31
+- Bangladesh: 7
+- Thailand: 7
+- Vietnam: 7
+- France: 5
+- Netherlands: 3
+
+**Top pages**
+
+- /: 179
+- add-person: 71
+- find-spot-drive: 59
+- tour-done: 37
+- group-size-2: 29
+- use-my-location: 28
+- tab-results: 22
+- find-spot-transit: 22
+- group-size-4: 19
+- group-size-3: 18
