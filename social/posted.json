@@ -212,6 +212,20 @@
       ],
       "format": "classic",
       "ig_id": "18606812728068542"
+    },
+    {
+      "id": "india-hitech-city-vs-secunderabad-who-travels-more",
+      "category": "india",
+      "date": "2026-12-09",
+      "at": "2026-12-09T06:10:59Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "chat",
+      "ig_id": "18381879856241198"
     }
   ]
 }
