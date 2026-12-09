@@ -226,6 +226,20 @@
       ],
       "format": "chat",
       "ig_id": "18381879856241198"
+    },
+    {
+      "id": "northamerica-plateau-laval-longueuil-o-se-rejoindre",
+      "category": "northamerica",
+      "date": "2026-12-09",
+      "at": "2026-12-09T15:10:42Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "guess",
+      "ig_id": "18124729469472864"
     }
   ]
 }
