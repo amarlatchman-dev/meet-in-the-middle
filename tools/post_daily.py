@@ -145,7 +145,12 @@ def classic(e):
     return not NEW_FORMAT  # every reel uses the current format (the old how-to reels kept the classic style until Dec 2026)
 
 
+ROT_SLOT = None  # where this post sits in a fixed "formats" pattern (saved in posted.json as "slot")
+
+
 def pick_format(e, log):
+    global ROT_SLOT
+    ROT_SLOT = None
     if os.environ.get("FORMAT") in FORMATS:  # manual runs can pick one
         return os.environ["FORMAT"]
     if e.get("requested_by"):
@@ -153,8 +158,18 @@ def pick_format(e, log):
     if e.get("format") in FORMATS:
         return e["format"]
     rot = ROTATION_OVERRIDE or (["chat"] if REEL_STYLE == "v3" else ROTATION)
+    posted = [f.get("format") for f in log.get("posted", [])]
+    if len(set(rot)) < len(rot):
+        # a fixed pattern (a format listed twice gets two turns, spaced as listed): continue from the
+        # last rotation post's slot; requests and manual picks have no slot, so they don't shift it
+        slots = [f["slot"] for f in log.get("posted", []) if isinstance(f.get("slot"), int)]
+        if slots:
+            ROT_SLOT = (slots[-1] + 1) % len(rot)
+        else:  # first time: start where the format isn't a repeat of the last post
+            ROT_SLOT = next((k for k, f in enumerate(rot) if f != (posted[-1] if posted else None)), 0)
+        return rot[ROT_SLOT]
     # the format used least recently (never used counts as oldest), so they take turns
-    last = {f.get("format"): i for i, f in enumerate(log.get("posted", []))}
+    last = {f: i for i, f in enumerate(posted)}
     return min(rot, key=lambda f: last.get(f, -1))
 
 
@@ -479,7 +494,7 @@ def main():
             except Exception as ex:
                 print(f"::warning::Facebook story: {ex}")
     if any(p in done for p in ("instagram", "facebook")):  # log it even if one platform failed, so it isn't posted again tomorrow
-        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, "format": fmt, **({"ig_id": ig_id} if ig_id else {}), **({"music": music} if music else {})})
+        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, "format": fmt, **({"slot": ROT_SLOT} if ROT_SLOT is not None else {}), **({"ig_id": ig_id} if ig_id else {}), **({"music": music} if music else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
     for f in failures:
