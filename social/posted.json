@@ -254,6 +254,21 @@
       ],
       "format": "classic",
       "ig_id": "18257025748311142"
+    },
+    {
+      "id": "uk-4-mates-1-pub-0-arguments",
+      "category": "uk",
+      "date": "2026-12-10",
+      "at": "2026-12-10T16:10:40Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "chat",
+      "slot": 1,
+      "ig_id": "18144940651755879"
     }
   ]
 }
