@@ -5,7 +5,7 @@
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 4 | 3424 | 12.3 | 190 | 28 | 7 |
+| classic | 4 | 3430 | 12.3 | 192 | 28 | 7 |
 | guess | 3 | 1720 | 7.2 | 15 | 6 | 0 |
 | chat | 2 | 745 | 5.2 | 19 | 3 | 0 |
 | old | 18 | 502 | 7.5 | 121 | 9 | 6 |
@@ -14,7 +14,7 @@
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
 | ontario | 2 | 4569 | 10.9 | 140 | 17 | 5 |
-| australia | 4 | 1854 | 9.5 | 75 | 12 | 0 |
+| australia | 4 | 1860 | 9.5 | 77 | 12 | 0 |
 | northamerica | 3 | 1295 | 9.1 | 10 | 7 | 2 |
 | india | 3 | 967 | 6.4 | 25 | 5 | 0 |
 | uk | 2 | 811 | 9.6 | 2 | 1 | 0 |
@@ -23,7 +23,7 @@
 
 ## Top 5
 - 7909 views, 122 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
-- 2210 views, 56 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
+- 2232 views, 58 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
 - 2108 views, 10 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
 - 1832 views, 6 shares: [Guess before the reveal 👀 Where should these 4 friends in Br](https://www.instagram.com/reel/DgrOGagsyv0/) (guess, australia, 2026-12-08)
 - 1792 views, 10 shares: [Driving vs the TTC: where do you meet? 📍 Everyone floods out](https://www.instagram.com/reel/Df_Q3wHkqcI/) (old, ?, 2026-11-21)
@@ -57,7 +57,7 @@
 | 2026-12-08 | 1832 | 7.5 | 6 | 3 | 0 | guess | Brisbane & Gold Coast | Guess before the reveal 👀 Where should these 4 friends in Br |
 | 2026-12-09 | 1606 | 6.9 | 0 | 1 | 0 | guess | Montréal | Guess before the reveal 👀 Where should these 4 friends in Mo |
 | 2026-12-09 | 1286 | 5.1 | 19 | 3 | 0 | chat | Hyderabad | Every group chat, every weekend 😅 |
-| 2026-12-10 | 2210 | 13.4 | 56 | 5 | 0 | classic | Perth | Freo, Joondalup, Midland: who drives? 📍 See everyone's trave |
+| 2026-12-10 | 2232 | 13.4 | 58 | 5 | 0 | classic | Perth | Freo, Joondalup, Midland: who drives? 📍 See everyone's trave |
 
 ## Where the audience is
 Followers: 32
@@ -71,12 +71,12 @@ Followers: 32
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key check: me: HTTP 404 {"error":"not found"})
+(GoatCounter key works; site 140208)
 Visits in the last 30 days: 894. Last 7 days: 594 (+247% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-10 | 35 | Perth (2210) |
+| 2026-12-10 | 35 | Perth (2232) |
 | 2026-12-09 | 131 | Montréal (1606), Hyderabad (1286) |
 | 2026-12-08 | 227 | Hamilton & Burlington (7909), Brisbane & Gold Coast (1832) |
 | 2026-12-07 | 82 | Bengaluru (204), Melbourne (1722) |
