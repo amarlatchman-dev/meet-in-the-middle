@@ -348,6 +348,27 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 .sendcard button { flex: none; border: 0; border-radius: 999px; padding: 11px 16px; background: var(--accent); color: #1a1400; font: 700 14px var(--f-display); cursor: pointer; box-shadow: 0 4px 16px rgba(255,211,77,.35); }
 .sendcard button:hover { filter: brightness(1.08); }
 .sendcard button:disabled { opacity: .7; cursor: default; }
+.savecard { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--raise); border: 1px solid var(--line); }
+.savecard > span { flex: 1; min-width: 0; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.savecard > span b { color: var(--text); }
+.savecard > button { flex: none; border: 1px solid var(--line); background: none; color: var(--text); border-radius: 999px; padding: 7px 12px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+.savecard form { flex: 1; display: flex; gap: 6px; min-width: 0; }
+.savecard input { flex: 1; min-width: 0; background: var(--panel, #0e151b); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 14px; }
+.savecard form button { background: var(--accent); border: 0; border-radius: 8px; padding: 0 14px; font-weight: 700; color: #1a1400; }
+.g-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(135deg, rgba(255,211,77,.16), rgba(184,242,74,.08)); border: 1px solid rgba(255,211,77,.55); color: var(--text); }
+.g-hero span { font-size: 12.5px; color: var(--muted); }
+.g-hero b { font: 700 15px var(--f-display); }
+#install { position: fixed; z-index: 1900; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px 12px 14px; border-radius: 16px; background: #0e151b; border: 1px solid rgba(255,211,77,.55); box-shadow: 0 10px 30px rgba(0,0,0,.6); animation: sendIn .4s ease both; }
+#install img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+#install div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#install b { font: 700 14px var(--f-display); color: var(--text); }
+#install small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+#install small b { font: inherit; font-weight: 700; color: var(--text); }
+#install small svg { width: 14px; height: 14px; vertical-align: -2px; fill: none; stroke: var(--text); stroke-width: 2; }
+#install .go { flex: none; border: 0; border-radius: 999px; padding: 9px 16px; background: var(--accent); color: #1a1400; font: 700 14px var(--f-display); cursor: pointer; }
+#install .x { flex: none; background: none; border: 0; color: var(--muted); font-size: 20px; padding: 2px 4px; cursor: pointer; }
 @keyframes sendIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 #results .actions #send-group2 { background: var(--accent); color: #1a1400; border-color: var(--accent); font-weight: 700; }
 .venue { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; }
@@ -571,6 +592,7 @@ body.reel.v3 .v3-end:not([hidden]) { display: flex; position: absolute; z-index:
           <section id="account" hidden></section>
           <label class="anim-toggle"><input type="checkbox" id="anim-on" checked> Play the flood animation</label>
           <button class="mi" id="menu-save">Save this group</button>
+          <button class="mi" id="menu-install" hidden>Add to home screen</button>
           <button class="mi" id="invite">Share a one-time link</button>
           <nav class="mlinks"><a href="about.html">How it works</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
           <p class="privacy-note">Your people and locations stay in this browser unless you start a group plan or sign in. <a href="privacy.html">Privacy policy</a></p>
@@ -2040,7 +2062,7 @@ function renderVenues() {
   const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
   box.hidden = false;
   const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
-  box.innerHTML = sendCardHtml() + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
+  box.innerHTML = sendCardHtml() + saveCardHtml() + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
     shown.map((v, i) => {
       const times = v.t.map((s, k) => `<span style="--c:${R.people[k].color}">${escapeHtml((people.find((q) => q.id === R.people[k].id) || R.people[k]).name)} ${Math.round(s / 60)}</span>`).join("");
       const st = v.open === true ? `<span class="st-open">Open at ${fmtClock(at)}</span>` : v.open === false ? `<span class="st-closed">Closed at ${fmtClock(at)}</span>` : "Hours not listed";
@@ -2068,6 +2090,8 @@ function renderVenues() {
       .on("click", () => { const el = $("venue-" + i); if (el) { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); } })
       .addTo(venueLayer);
   });
+  renderGroups(); // hides "Welcome back" once there are results
+  maybeOfferInstall();
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#venues button[data-pick]"); if (b) return pickVenue(+b.dataset.pick);
@@ -2727,16 +2751,35 @@ function shortDate(ts) { return new Date(ts).toLocaleDateString([], { month: "sh
 $("group-save").addEventListener("click", () => { $("group-save").hidden = true; $("group-save-form").hidden = false; $("group-name").focus(); });
 $("group-save-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = $("group-name").value.trim() || "My group";
+  saveGroup($("group-name").value);
+  $("group-name").value = ""; $("group-save-form").hidden = true; $("group-save").hidden = false;
+});
+function saveGroup(raw, where) {
+  const name = (raw || "").trim().slice(0, 30) || "My group";
   const groups = readList(GROUPS_KEY).filter((g) => g.name.toLowerCase() !== name.toLowerCase());
   groups.unshift({ id: Date.now().toString(36), name, saved: Date.now(), used: Date.now(),
     people: people.map((p) => ({ name: p.name, lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5), label: p.label })),
     mode: settings.mode, goal: settings.goal, want: settings.want });
   writeList(GROUPS_KEY, groups.slice(0, 12));
-  $("group-name").value = ""; $("group-save-form").hidden = true; $("group-save").hidden = false;
   toast(`Saved “${name}”. It's at the top of the panel next time.`);
-  track("group-save", "Saved a group");
+  track("group-save" + (where ? "-" + where : ""), "Saved a group");
   renderGroups();
+  if (result && result.venues) renderVenues();
+}
+// after a search: offer to save the group (once it isn't saved already)
+function saveCardHtml() {
+  if (!canSendToGroup() || currentGroupName()) return "";
+  return `<div class="savecard" id="savecard"><span><b>Same crew next time?</b> Save them and it's one tap.</span><button data-save-open>Save group</button></div>`;
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-save-open]")) return;
+  const card = $("savecard"); if (!card) return;
+  card.innerHTML = `<form data-save-form><input maxlength="30" placeholder="Name it, e.g. Friday crew" aria-label="Group name" enterkeyhint="done"><button>Save</button></form>`;
+  card.querySelector("input").focus();
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("[data-save-form]"); if (!f) return;
+  e.preventDefault(); saveGroup(f.querySelector("input").value, "results");
 });
 function loadGroup(g) {
   if (plan) return toast("Leave the group plan first.");
@@ -2755,7 +2798,9 @@ function renderGroups() {
   const groups = readList(GROUPS_KEY), recent = readList(RECENT_KEY).slice(0, 3);
   if (REEL || plan || (!groups.length && !recent.length)) { box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = (groups.length ? `<span class="label">Your groups</span><div class="g-list">` + groups.map((g) => `
+  const hero = groups.length && !hasResults() ? groups[0] : null;
+  box.innerHTML = (hero ? `<button class="g-hero" data-run="${hero.id}"><span>Welcome back 👋</span><b>Find a spot for ${escapeHtml(hero.name)} →</b></button>` : "") +
+    (groups.length ? `<span class="label">Your groups</span><div class="g-list">` + groups.map((g) => `
       <div class="g-row"><div class="g-main"><b>${escapeHtml(g.name)}</b><small>${g.people.map((p) => escapeHtml(p.name)).join(", ")}</small></div>
         ${plansAvailable ? `<button class="again" data-again="${g.id}">Plan again</button>` : ""}<button data-load="${g.id}">Load</button>
         <button class="del" data-del="${g.id}" aria-label="Delete ${escapeHtml(g.name)}">&times;</button></div>`).join("") + `</div>` : "") +
@@ -2763,6 +2808,7 @@ function renderGroups() {
 }
 document.addEventListener("click", (e) => {
   const t = e.target, find = (id) => readList(GROUPS_KEY).find((g) => g.id === id);
+  const rn = t.closest("#groups button[data-run]"); if (rn) { const g = find(rn.dataset.run); if (g) { loadGroup(g); track("group-run", "Welcome back: ran a saved group"); if (!$("go").disabled) $("go").click(); } return; }
   const ld = t.closest("#groups button[data-load]"); if (ld) { const g = find(ld.dataset.load); if (g) { loadGroup(g); track("group-load", "Loaded a saved group"); } return; }
   const ag = t.closest("#groups button[data-again]"); if (ag) { const g = find(ag.dataset.again); if (g) { loadGroup(g); track("plan-again", "Plan again with a saved group"); planStart(); } return; }
   const dl = t.closest("#groups button[data-del]"); if (dl) { tombstone("group", dl.dataset.del); writeList(GROUPS_KEY, readList(GROUPS_KEY).filter((g) => g.id !== dl.dataset.del)); renderGroups(); }
@@ -3577,6 +3623,56 @@ $("plan-start").hidden = true;
 if (!REEL) fetch(apiBase() + "/health", { signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined })
   .then((r) => { if (r.ok) { $("plan-start").hidden = false; plansAvailable = true; renderGroups(); initAccount(); } }).catch(() => {});
 renderPlaces();
+
+/* ---------------- add to home screen ---------------- */
+// Offered once, a moment after someone's first result; "not now" waits 3 weeks. Android/desktop
+// Chrome get a one-tap install; iPhone has no install button, so it shows the Share steps.
+const INSTALL_KEY = "hw.install";
+let installEvt = null, installOffered = false;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function installState() { try { return JSON.parse(localStorage.getItem(INSTALL_KEY)) || {}; } catch (e) { return {}; } }
+function setInstallState(v) { try { localStorage.setItem(INSTALL_KEY, JSON.stringify(v)); } catch (e) {} }
+function canInstall() { return !REEL && !navigator.webdriver && !isStandalone() && !!(installEvt || isIOS()); }
+function paintInstallMenu() { const b = $("menu-install"); if (b) b.hidden = !canInstall() || !!installState().done; }
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; paintInstallMenu(); });
+window.addEventListener("appinstalled", () => { track("app-installed", "Added to home screen"); setInstallState({ done: Date.now() }); hideInstall(); paintInstallMenu(); });
+function maybeOfferInstall() {
+  if (installOffered || isExample || !canInstall()) return;
+  const st = installState();
+  if (st.done || (st.no && Date.now() - st.no < 21 * 864e5)) return;
+  installOffered = true;
+  setTimeout(() => showInstall("auto"), 2500);
+}
+function showInstall(why) {
+  if (!canInstall()) return;
+  const ios = !installEvt;
+  let el = $("install");
+  if (!el) { el = document.createElement("div"); el.id = "install"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Add Halfwise to your home screen"); document.body.appendChild(el); }
+  const share = `<svg viewBox="0 0 24 24" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>`;
+  el.innerHTML = `<img src="icon-192.png" alt=""><div><b>Keep Halfwise on your home screen</b><small>${ios
+    ? `Tap ${share} <b>Share</b>, then <b>Add to Home Screen</b>. One tap next time your group can't decide.`
+    : "One tap next time your group can't decide. Free, no app store."}</small></div>${ios ? "" : `<button class="go" data-install>Add</button>`}<button class="x" data-install-no aria-label="Not now">&times;</button>`;
+  el.hidden = false;
+  track(`install-shown-${ios ? "ios" : "app"}-${why}`, "Home screen prompt shown");
+}
+function hideInstall() { const el = $("install"); if (el) el.hidden = true; }
+document.addEventListener("click", async (e) => {
+  if (e.target.closest("#menu-install")) { $("menu").hidden = true; return showInstall("menu"); }
+  if (e.target.closest("[data-install-no]")) { track("install-dismiss", "Home screen prompt: not now"); setInstallState({ ...installState(), no: Date.now() }); return hideInstall(); }
+  if (e.target.closest("[data-install]") && installEvt) {
+    const ev = installEvt; installEvt = null; hideInstall();
+    ev.prompt();
+    const c = await ev.userChoice.catch(() => ({}));
+    track(c.outcome === "accepted" ? "install-accept" : "install-decline", "Home screen install choice");
+    if (c.outcome !== "accepted") setInstallState({ ...installState(), no: Date.now() });
+    paintInstallMenu();
+  }
+});
+paintInstallMenu();
+if (!REEL && isStandalone()) setTimeout(() => track("open-from-home-screen", "Opened from the home screen"), 4000); // after the counter loads
+if (!REEL && "serviceWorker" in navigator && location.protocol === "https:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
 if (REEL) {
   map.invalidateSize();
   map.options.zoomSnap = 0.1; // fine zoom so the group fills the frame
