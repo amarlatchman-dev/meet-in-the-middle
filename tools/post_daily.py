@@ -250,6 +250,8 @@ AUDIO = ROOT / "social" / "audio"
 
 SFX = ROOT / "social" / "sfx"
 # cue name from the reel page -> (file in social/sfx/, gain in dB, seconds to start before the cue)
+# tracks with a beat drop: start them so the drop (seconds into the track) lands on the reveal
+TRACK_DROPS = {"music-2-pop-build.mp3": 10.0}
 SFX_FILES = {"reveal": ("reveal.wav", -6, 0.4), "lock": ("locked-in.wav", -6, 0.0), "pop": ("pop.wav", -9, 0.0)}
 
 
@@ -280,7 +282,14 @@ def add_music(video, n):
             return None
         inputs = ["-i", str(video)]
         if track:
-            inputs += ["-stream_loop", "-1", "-i", str(track)]
+            seek = 0.0
+            drop = TRACK_DROPS.get(track.name)
+            cue = cues.get("reveal") or next((e[1] for e in events if e[0] in ("reveal", "lock")), None)
+            if drop is not None and cue:
+                tlen = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(track)],
+                                            check=True, capture_output=True, text=True).stdout.strip())
+                seek = (drop - cue) % tlen
+            inputs += ["-stream_loop", "-1", *(["-ss", f"{seek:.3f}"] if seek else []), "-i", str(track)]
             base = f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85,afade=t=in:d=0.3,afade=t=out:st={max(0.0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
         else:
             base = f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.2f}[m]"
