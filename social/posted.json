@@ -269,6 +269,21 @@
       "format": "chat",
       "slot": 1,
       "ig_id": "18144940651755879"
+    },
+    {
+      "id": "australia-when-should-everyone-leave",
+      "category": "australia",
+      "date": "2026-12-11",
+      "at": "2026-12-11T08:11:02Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 2,
+      "ig_id": "18059710022811077"
     }
   ]
 }
