@@ -39,7 +39,8 @@
       "id": "uk",
       "name": "UK",
       "hashtags": "#uk #friends #thingstodo #pubs #halfwise",
-      "timezone": "Europe/London"
+      "timezone": "Europe/London",
+      "min_gap_posts": 11
     },
     {
       "id": "northamerica",
