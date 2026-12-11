@@ -248,40 +248,62 @@ def record(e, out, fmt="fair"):
 AUDIO = ROOT / "social" / "audio"
 
 
+SFX = ROOT / "social" / "sfx"
+# cue name from the reel page -> (file in social/sfx/, gain in dB, seconds to start before the cue)
+SFX_FILES = {"reveal": ("reveal.wav", -6, 0.4), "lock": ("locked-in.wav", -6, 0.0), "pop": ("pop.wav", -9, 0.0)}
+
+
 def add_music(video, n):
-    """Mix a background track from social/audio/ under the reel (tracks take turns).
-    Returns the track name, or None when there are no tracks or ffmpeg fails."""
+    """Mix the reel's sound: a background track from social/audio/ (tracks take turns) plus the
+    sound effects in social/sfx/ at the cues the page marked (reveal whoosh, locked-in chime,
+    chat pops). Returns the track name (None without music); the video is left silent if
+    there is nothing to add or ffmpeg fails."""
     tracks = sorted(p for p in AUDIO.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".aac"))
-    if not tracks:
-        return None
-    track = tracks[n % len(tracks)]
+    track = tracks[n % len(tracks)] if tracks else None
+    try:
+        cues = json.loads(Path(str(video) + ".json").read_text())
+    except (OSError, ValueError):
+        cues = {}
     try:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                    check=True, capture_output=True, text=True).stdout.strip())
-        out = video.with_name(video.stem + "-music.mp4")
-        fade = max(0.0, dur - 1.5)
-        reveal = None
-        try:
-            reveal = json.loads(Path(str(video) + ".json").read_text()).get("reveal")
-        except (OSError, ValueError):
-            pass
-        music = f"[1:a]volume=0.85,afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
-        if reveal is not None and 0 < reveal < dur:
-            # a short whoosh (filtered noise, rising then falling) that lands on the reveal
-            ms = int(max(0, reveal - 0.35) * 1000)
-            fx = (f"anoisesrc=d=0.6:c=pink:a=0.6,highpass=f=400,lowpass=f=5000,"
-                  f"afade=t=in:d=0.35,afade=t=out:st=0.35:d=0.25,volume=0.9,adelay={ms}|{ms},apad[w];"
-                  f"{music};[m][w]amix=inputs=2:duration=first:normalize=0[a]")
+        events, last = [], {}
+        for c in cues.get("sfx", []):
+            kind, t = c.get("kind"), float(c.get("t", -1))
+            if kind not in SFX_FILES or not 0 <= t < dur - 0.2 or not (SFX / SFX_FILES[kind][0]).exists():
+                continue
+            if t - last.get(kind, -9) < 0.3:  # two cues of the same kind close together: play it once
+                continue
+            last[kind] = t
+            events.append((kind, t))
+        if not track and not events:
+            return None
+        inputs = ["-i", str(video)]
+        if track:
+            inputs += ["-stream_loop", "-1", "-i", str(track)]
+            base = f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85,afade=t=in:d=0.3,afade=t=out:st={max(0.0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
         else:
-            fx = music.replace("[m]", "[a]")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-stream_loop", "-1", "-i", str(track),
-                        "-filter_complex", fx, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                        "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
+            base = f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.2f}[m]"
+        parts, labels = [base], ["[m]"]
+        for k, (kind, t) in enumerate(events):
+            fname, gain, lead = SFX_FILES[kind]
+            inputs += ["-i", str(SFX / fname)]
+            ms = int(max(0.0, t - lead) * 1000)
+            idx = (2 if track else 1) + k
+            parts.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={gain}dB,adelay={ms}|{ms},apad[e{k}]")
+            labels.append(f"[e{k}]")
+        fx = ";".join(parts) + (f";{''.join(labels)}amix=inputs={len(labels)}:duration=first:normalize=0[a]" if events else "")
+        if not events:
+            fx = fx.replace("[m]", "[a]")
+        out = video.with_name(video.stem + "-music.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", fx, "-map", "0:v", "-map", "[a]",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
         out.replace(video)
-        print(f"Music: {track.name}")
-        return track.name
+        counts = {k: sum(1 for e in events if e[0] == k) for k in SFX_FILES}
+        print(f"Sound: {track.name if track else 'no music'}; effects {', '.join(f'{k}×{v}' for k, v in counts.items() if v) or 'none'}")
+        return track.name if track else None
     except (subprocess.CalledProcessError, ValueError) as ex:
-        print(f"::warning::Couldn't add music ({ex}); posting without it")
+        print(f"::warning::Couldn't add sound ({ex}); posting without it")
         return None
 
 
