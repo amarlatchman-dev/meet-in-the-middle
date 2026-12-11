@@ -3384,6 +3384,7 @@ async function reelV2(R) {
       secs.map((t, k) => `<div class="rc-bar${k === worst && kcls === "bad" ? " worst" : ""}" style="--c:${R.people[k].color};--w:${Math.max(8, Math.round(t / max * 100))}%"><b>${escapeHtml(nameOf(k))}</b><i></i><span>${mins(t)} min</span></div>`).join("") +
       `<div class="rc-big ${bigCls || ""}">${escapeHtml(big)}</div>`;
     $("reel-card").hidden = false;
+    if (!document.body.dataset.reelReveal) reelSfx("reveal");
     document.body.dataset.reelReveal = document.body.dataset.reelReveal || String(Date.now());
   };
   for (let i = 0; i < 200 && !(R.venues && R.venues.length) && result === R; i++) await wait(150);
@@ -3422,12 +3423,15 @@ async function reelV2(R) {
 const V3_NOUN = { coffee: "coffee", food: "dinner", drinks: "drinks", activity: "plans", free: "the hangout", any: "the hangout" };
 let v3Answer = null, v3Reveal = false;
 function v3Noun() { return QS.get("noun") || V3_NOUN[settings.want] || "the hangout"; }
+// Sound-effect cues for reel recordings: the recorder reads these times and mixes in social/sfx/
+function reelSfx(kind) { if (!REEL) return; const d = document.body.dataset; d.reelSfx = (d.reelSfx ? d.reelSfx + "," : "") + kind + "@" + Date.now(); }
 function v3Bubble(name, color, html, cls) {
   const el = document.createElement("div");
   el.className = "v3-msg" + (cls ? " " + cls : "");
   el.style.setProperty("--c", color);
   el.innerHTML = `<b>${escapeHtml(name)}</b><span>${html}</span>`;
   $("v3-chat").appendChild(el);
+  reelSfx("pop");
   return el;
 }
 async function v3Chat() {
@@ -3507,6 +3511,7 @@ async function reelV3(R) {
   pay.innerHTML = `<h2>${escapeHtml(v3Noun())},<br><em>halfway.</em></h2><div class="v3-chips">${chips.map((c, i) => `<span style="animation-delay:${0.25 + i * 0.18}s">${escapeHtml(c)}</span>`).join("")}</div>`;
   pay.hidden = false;
   document.body.dataset.reelReveal = String(Date.now());
+  reelSfx("reveal");
   await wait(3400);
   pay.hidden = true;
   $("v3-end").innerHTML = `<h2>drop your spots.<br>get one <em>fair</em> one.</h2><div class="brand"><img src="icon.svg" alt="">halfwise</div><div class="url">halfwise.app</div><div class="follow">follow for your city next 👇</div>`;
@@ -3535,7 +3540,7 @@ async function reelFinale(R) {
 
   if (feature === "compare" && R.options) {
     const rows = Object.keys(GOALS).filter((g) => R.options[g]).map((g) => ({ a: GOALS[g].label, b: `longest ${mins(R.options[g].max)}`, hi: g === R.goal }));
-    setHud("3 ways to be fair", `${N} friends, 3 different spots`, "#ffffff");
+    setHud("3 ways to be fair", `${N} friends, 3 different spots`, "#ffffff"); reelSfx("reveal");
     card("Which spot would you pick?", rows, "Fairest keeps the longest trip short. Least total saves the most time overall.");
     return end(5200);
   }
@@ -3549,7 +3554,7 @@ async function reelFinale(R) {
       { a: "4. Vote and lock it in", b: "1 tap", hud: "Step 4: vote on the best places" },
     ];
     for (let k = 0; k < steps.length; k++) {
-      setHud("How to plan with your group", steps[k].hud, "#ffffff");
+      setHud("How to plan with your group", steps[k].hud, "#ffffff"); reelSfx("pop");
       card("Start a group plan", steps.map((x, i) => ({ a: x.a, b: x.b, hi: i === k })), k === 2 ? "Their floods appear as they join." : "");
       await wait(k === 0 ? 2400 : 2000);
     }
@@ -3558,7 +3563,7 @@ async function reelFinale(R) {
     card("Where should we go?", top.map((x, i) => ({ a: x.name, b: `${"●".repeat(votes[i] || 0)} ${votes[i] || 0} vote${votes[i] === 1 ? "" : "s"}`, hi: i === 0 })), "Ranked by everyone's real travel time.");
     await wait(3200);
     await pickVenue(0);
-    setHud(`Locked in: ${v.name}`, fmtClock(at), "#ffffff");
+    setHud(`Locked in: ${v.name}`, fmtClock(at), "#ffffff"); reelSfx("lock");
     card("Locked in ✓", [{ a: v.name, b: fmtClock(at), hi: true }, { a: "Calendar invite", b: "sent" }, { a: "Leave-at times", b: "for everyone" }], "Free at halfwise.app");
     return end(4200);
   }
@@ -3568,7 +3573,7 @@ async function reelFinale(R) {
     card("Where should we go?", top.map((x, i) => ({ a: x.name, b: `${"●".repeat(votes[i] || 0)} ${votes[i] || 0} vote${votes[i] === 1 ? "" : "s"}`, hi: i === 0 })), "Everyone votes from the same link.");
     await wait(3800);
     await pickVenue(0);
-    setHud(`Locked in: ${v.name}`, fmtClock(at), "#ffffff");
+    setHud(`Locked in: ${v.name}`, fmtClock(at), "#ffffff"); reelSfx("lock");
     card("Locked in ✓", [{ a: v.name, b: fmtClock(at), hi: true }, { a: "Longest trip", b: mins(Math.max(...v.t)) }], "Calendar invite and leave-at times for everyone.");
     return end(4200);
   }
@@ -3576,11 +3581,11 @@ async function reelFinale(R) {
     setHud(`Top ${R.venues.length} places for ${N} friends`, "Ranked by everyone's real travel time", "#ffffff");
     card("Best places for the group", R.venues.map((x, i) => ({ a: `${i + 1}. ${x.name}`, b: `max ${mins(Math.max(...x.t))}`, hi: i === 0 })));
     await wait(3800); $("reel-card").hidden = true;
-    await pickVenue(0);
+    reelSfx("reveal"); await pickVenue(0);
     setHud(`Meet at ${v.name}`, `No one travels more than ${mins(Math.max(...v.t))}`, "#ffffff");
     return end();
   }
-  await pickVenue(0);
+  reelSfx("reveal"); await pickVenue(0);
   const longest = mins(Math.max(...v.t));
   if (feature === "leave") {
     setHud(`Meet at ${v.name}`, `Everyone arrives at ${fmtClock(at)}`, "#ffffff");

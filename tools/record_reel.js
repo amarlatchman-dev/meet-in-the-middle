@@ -94,7 +94,7 @@ const out = path.resolve(args.out || "reel.mp4");
     throw new Error("No place found near the meeting point; not saving a reel without one");
   }
   // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
-  const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0 }));
+  const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0, sfx: document.body.dataset.reelSfx || "" }));
   await page.waitForTimeout(args.style === "classic" ? 2500 : 600);
   const total = (Date.now() - started) / 1000;
   const video = page.video();
@@ -102,7 +102,10 @@ const out = path.resolve(args.out || "reel.mp4");
   const webm = await video.path();
   const startAt = marks.go ? Math.max(0.8, (marks.go - started) / 1000 - 0.1) : 0.8;
   // when the reveal happens in the finished video, for lining up a sound effect
-  if (marks.reveal) fs.writeFileSync(out + ".json", JSON.stringify({ reveal: Math.max(0, (marks.reveal - started) / 1000 - startAt) }));
+  // when the reveal and each sound-effect cue happen in the finished video
+  const at = (ms) => Math.round(((ms - started) / 1000 - startAt) * 1000) / 1000;
+  const sfx = marks.sfx.split(",").filter(Boolean).map((x) => { const [kind, ms] = x.split("@"); return { kind, t: at(+ms) }; }).filter((x) => x.t >= 0);
+  fs.writeFileSync(out + ".json", JSON.stringify({ ...(marks.reveal ? { reveal: Math.max(0, at(marks.reveal)) } : {}), sfx }));
   // skip the loading part, then encode H.264 at 30 fps for the social apps
   execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(startAt), "-i", webm, "-t", String(Math.max(5, total - startAt)),
     "-r", "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium", "-movflags", "+faststart", out]);
