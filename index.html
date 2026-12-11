@@ -434,6 +434,11 @@ body.reel #skip { display: none !important; }
 /* Leaflet theming */
 .leaflet-container { background: var(--ink); font-family: var(--f-body); }
 .leaflet-control-attribution { background: rgba(5,8,11,.75) !important; color: var(--muted) !important; }
+.fit-btn { display: flex; align-items: center; gap: 6px; margin: 0 10px 10px 0 !important; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(12,18,23,.92); color: var(--text); font: 600 13px var(--f-body); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+.fit-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fit-btn:hover { border-color: var(--accent); }
+.fit-btn[hidden] { display: none !important; }
 .leaflet-control-attribution a { color: #a9bac4 !important; }
 .leaflet-bar a { background: var(--panel) !important; color: var(--text) !important; border-color: var(--line) !important; }
 .leaflet-tooltip.tag {
@@ -825,6 +830,30 @@ function syncMarkers() {
     m.getTooltip().on("add", (e) => e.target.getElement().style.setProperty("--c", p.color));
   }
 }
+// Zoom back out to show everyone, plus the meeting spot and the chosen place once there's a result
+function fitAll() {
+  const pts = people.map((p) => [p.lat, p.lon]);
+  if (result && result.meetLL) pts.push(result.meetLL);
+  const v = result && result.venues && result.picked != null ? result.venues[result.picked] : null;
+  if (v) pts.push([v.lat, v.lon]);
+  if (!pts.length) return;
+  if (pts.length === 1) return map.setView(pts[0], 13);
+  const b = L.latLngBounds(pts);
+  if (typeof isPhone === "function" && isPhone()) map.fitBounds(b, { paddingTopLeft: [24, 70], paddingBottomRight: [24, sheetPx() + 24] });
+  else map.fitBounds(b.pad(0.18));
+}
+const FitControl = L.Control.extend({
+  options: { position: "bottomright" },
+  onAdd() {
+    const b = L.DomUtil.create("button", "fit-btn");
+    b.type = "button"; b.id = "fit-btn"; b.title = "Show everyone"; b.setAttribute("aria-label", "Zoom out to show everyone");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.5"/></svg>Show everyone';
+    L.DomEvent.disableClickPropagation(b);
+    L.DomEvent.on(b, "click", () => { fitAll(); track("map-fit", "Zoomed out to show everyone"); });
+    return b;
+  },
+});
+map.addControl(new FitControl()); // reel recordings hide all map controls with CSS
 function fitToPeople() {
   if (!people.length) return;
   if (people.length === 1) return map.setView([people[0].lat, people[0].lon], 13);
@@ -905,6 +934,7 @@ function renderList() {
   if (people.length < 2 || isExample || plan) { $("save-row").hidden = true; $("group-save-form").hidden = true; }
   $("example").hidden = !isExample;
   $("go").disabled = people.length < 2 || busy;
+  const fb = document.getElementById("fit-btn"); if (fb) fb.hidden = !people.length;
   $("q").disabled = people.length >= MAX_PEOPLE;
   $("q").placeholder = people.length >= MAX_PEOPLE ? "That's 10, the maximum" : "Add someone: search an address";
   $("pick").disabled = people.length >= MAX_PEOPLE;
