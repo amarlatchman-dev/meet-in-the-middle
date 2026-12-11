@@ -1,0 +1,39 @@
+name: Design file check
+
+# Runs on pull requests that deliver design work (design/delivered/...) and comments
+# with whether each file has the right size, format and length for its name.
+on:
+  pull_request:
+    paths: ["design/delivered/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the delivered files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          git diff --name-only --diff-filter=AM "$BASE" "$HEAD" -- design/delivered > files.txt
+          tr '\n' '\0' < files.txt | xargs -0 python3 tools/check_design.py > report.md
+          cat report.md
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file report.md --edit-last 2>/dev/null \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f "labels[]=needs-review" >/dev/null || true
