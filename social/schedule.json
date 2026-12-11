@@ -32,7 +32,8 @@
       "id": "india",
       "name": "India",
       "hashtags": "#india #friends #weekendplans #foodie #halfwise",
-      "timezone": "Asia/Kolkata"
+      "timezone": "Asia/Kolkata",
+      "min_gap_posts": 11
     },
     {
       "id": "uk",
@@ -96,7 +97,8 @@
       "when": "18:30",
       "caption": "One link for the whole group: everyone adds where they're coming from, votes on the top places, and the host locks it in. Free, no sign-up.",
       "category": "ontario",
-      "title": "No more \"where should we go?\""
+      "title": "No more \"where should we go?\"",
+      "format": "chat"
     },
     {
       "city": "Toronto",
