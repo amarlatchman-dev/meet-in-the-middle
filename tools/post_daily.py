@@ -30,6 +30,7 @@ import requests
 
 API = "https://graph.facebook.com/v21.0"
 ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://halfwise.app"  # GitHub Pages serves the repo here (reel covers are fetched from it)
 
 
 LOG = ROOT / "social" / "posted.json"
@@ -343,14 +344,22 @@ def upload_binary(url, token, video):
         raise RuntimeError(f"upload: {r.status_code} {r.text}")
 
 
-def post_instagram(ig, token, video, caption, video_url=None):
-    """Upload the file directly, or (video_url) let Instagram fetch it from a public URL."""
+def cover_url_for(e):
+    """Public URL of the entry's custom cover (schedule.json "cover", a file in the repo served by halfwise.app)."""
+    c = e.get("cover")
+    return f"{SITE}/{c}" if c and (ROOT / c).exists() else None
+
+
+def post_instagram(ig, token, video, caption, video_url=None, cover_url=None):
+    """Upload the file directly, or (video_url) let Instagram fetch it from a public URL.
+    cover_url sets the reel's cover (the thumbnail on the profile grid)."""
+    extra = {"cover_url": cover_url} if cover_url else {}
     if video_url:
         c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
-              video_url=video_url, caption=caption, share_to_feed="true")
+              video_url=video_url, caption=caption, share_to_feed="true", **extra)
     else:
         c = g("POST", f"{ig}/media", access_token=token, media_type="REELS",
-              upload_type="resumable", caption=caption, share_to_feed="true")
+              upload_type="resumable", caption=caption, share_to_feed="true", **extra)
         upload_binary(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v21.0/{c['id']}", token, video)
     wait_ig(token, c["id"])
     m = g("POST", f"{ig}/media_publish", access_token=token, creation_id=c["id"])
@@ -475,7 +484,10 @@ def main():
             try:
                 if not ig:
                     raise RuntimeError("Instagram account isn't linked to the Page")
-                ig_id = post_instagram(ig, token, video, caption)
+                cover = cover_url_for(e) if attempt == 1 else None  # if the cover is the problem, the retry posts without it
+                if cover:
+                    print(f"Cover: {cover}")
+                ig_id = post_instagram(ig, token, video, caption, cover_url=cover)
                 done.append("instagram")
                 ig_error = None
                 break
