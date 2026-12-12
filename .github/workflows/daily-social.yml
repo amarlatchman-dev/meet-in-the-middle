@@ -33,6 +33,10 @@ on:
         description: "Site to record: blank = halfwise.app, local = this branch's own files"
         required: false
         default: ""
+      voiceover:
+        description: "Add the spoken hook at the start (for testing; live posts follow schedule.json \"voiceover\")"
+        type: boolean
+        default: false
       scheduled:
         description: "Follow the posting schedule (used by the hourly Cloudflare trigger)"
         type: boolean
@@ -81,6 +85,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
           FORMAT: ${{ github.event.inputs.format }}
           SITE: ${{ github.event.inputs.site }}
+          VOICEOVER: ${{ github.event.inputs.voiceover == 'true' && '1' || '0' }}
         run: |
           if [ "$SITE" = local ]; then
             python3 -m http.server 8000 >/dev/null 2>&1 &

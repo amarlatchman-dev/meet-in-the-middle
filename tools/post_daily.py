@@ -253,10 +253,15 @@ SFX = ROOT / "social" / "sfx"
 # cue name from the reel page -> (file in social/sfx/, gain in dB, seconds to start before the cue)
 # tracks with a beat drop: start them so the drop (seconds into the track) lands on the reveal
 TRACK_DROPS = {"music-2-pop-build.mp3": 10.0}
+VOICE = ROOT / "social" / "voice"
+# Spoken hook at the start of the reel (Dot's Canadian reads), picked by format. Off unless
+# schedule.json "voiceover" is true or a manual run sets VOICEOVER=1.
+VOICE_HOOKS = {"fair": "hook-1.wav", "unfair": "hook-2.wav", "chat": "hook-3.wav", "guess": "hook-4.wav", "classic": "hook-5.wav"}
+VOICE_AT = 0.3  # seconds into the reel
 SFX_FILES = {"reveal": ("reveal.wav", -6, 0.4), "lock": ("locked-in.wav", -6, 0.0), "pop": ("pop.wav", -9, 0.0)}
 
 
-def add_music(video, n):
+def add_music(video, n, voice=None):
     """Mix the reel's sound: a background track from social/audio/ (tracks take turns) plus the
     sound effects in social/sfx/ at the cues the page marked (reveal whoosh, locked-in chime,
     chat pops). Returns the track name (None without music); the video is left silent if
@@ -279,6 +284,12 @@ def add_music(video, n):
                 continue
             last[kind] = t
             events.append((kind, t))
+        vo_end = 0.0
+        if voice:
+            vlen = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(voice)],
+                                        check=True, capture_output=True, text=True).stdout.strip())
+            vo_end = VOICE_AT + vlen
+            events.insert(0, ("voice", VOICE_AT))
         if not track and not events:
             return None
         inputs = ["-i", str(video)]
@@ -291,13 +302,13 @@ def add_music(video, n):
                                             check=True, capture_output=True, text=True).stdout.strip())
                 seek = (drop - cue) % tlen
             inputs += ["-stream_loop", "-1", *(["-ss", f"{seek:.3f}"] if seek else []), "-i", str(track)]
-            base = f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85,afade=t=in:d=0.3,afade=t=out:st={max(0.0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
+            base = f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume='if(lt(t,{vo_end + 0.2:.2f}),0.3,0.85)':eval=frame,afade=t=in:d=0.3,afade=t=out:st={max(0.0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.2f}[m]"
         else:
             base = f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.2f}[m]"
         parts, labels = [base], ["[m]"]
         for k, (kind, t) in enumerate(events):
-            fname, gain, lead = SFX_FILES[kind]
-            inputs += ["-i", str(SFX / fname)]
+            fname, gain, lead = SFX_FILES[kind] if kind != "voice" else (None, 2, 0.0)
+            inputs += ["-i", str(voice if kind == "voice" else SFX / fname)]
             ms = int(max(0.0, t - lead) * 1000)
             idx = (2 if track else 1) + k
             parts.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={gain}dB,adelay={ms}|{ms},apad[e{k}]")
@@ -310,7 +321,7 @@ def add_music(video, n):
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
         out.replace(video)
         counts = {k: sum(1 for e in events if e[0] == k) for k in SFX_FILES}
-        print(f"Sound: {track.name if track else 'no music'}; effects {', '.join(f'{k}×{v}' for k, v in counts.items() if v) or 'none'}")
+        print(f"Sound: {track.name if track else 'no music'}{'; voice ' + voice.name if voice else ''}; effects {', '.join(f'{k}×{v}' for k, v in counts.items() if v) or 'none'}")
         return track.name if track else None
     except (subprocess.CalledProcessError, ValueError) as ex:
         print(f"::warning::Couldn't add sound ({ex}); posting without it")
@@ -470,7 +481,11 @@ def main():
         break
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
-    music = add_music(video, len(log.get("posted", [])))
+    voice = None
+    if sched.get("voiceover") or os.environ.get("VOICEOVER") == "1":
+        voice = VOICE / VOICE_HOOKS.get(fmt, "hook-1.wav")
+        voice = voice if voice.exists() else None
+    music = add_music(video, len(log.get("posted", [])), voice)
     caption = caption_for(sched, e, fmt)
     if os.environ.get("DRY_RUN") == "1":
         print("Dry run: recorded, not posting.\n" + caption)
