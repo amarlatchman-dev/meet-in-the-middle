@@ -3536,17 +3536,20 @@ async function reelFinale(R) {
   const feature = QS.get("feature") || "venue", N = R.people.length;
   const nameOf = (k) => (people.find((q) => q.id === R.people[k].id) || R.people[k]).name;
   const mins = (s) => `${Math.round(s / 60)} min`;
+  // the comparison doesn't show a place, so it doesn't wait for the places search
+  if (feature === "compare" && R.options) {
+    const rows = Object.keys(GOALS).filter((g) => R.options[g]).map((g) => ({ a: GOALS[g].label, b: `longest ${mins(R.options[g].max)}`, hi: g === R.goal }));
+    await wait(1200);
+    if (result !== R) return end();
+    setHud("3 ways to be fair", `${N} friends, 3 different spots`, "#ffffff"); reelSfx("reveal");
+    card("Which spot would you pick?", rows, "Fairest keeps the longest trip short. Least total saves the most time overall.");
+    return end(5200);
+  }
   for (let i = 0; i < 150 && !(R.venues && R.venues.length) && result === R; i++) await wait(200);
   await wait(1200);
   if (result !== R) return end();
   const v = R.venues && R.venues[0], at = meetDate();
 
-  if (feature === "compare" && R.options) {
-    const rows = Object.keys(GOALS).filter((g) => R.options[g]).map((g) => ({ a: GOALS[g].label, b: `longest ${mins(R.options[g].max)}`, hi: g === R.goal }));
-    setHud("3 ways to be fair", `${N} friends, 3 different spots`, "#ffffff"); reelSfx("reveal");
-    card("Which spot would you pick?", rows, "Fairest keeps the longest trip short. Least total saves the most time overall.");
-    return end(5200);
-  }
   if (!v) { document.body.dataset.reelNoVenue = "1"; setHud(`Meet near ${R.place ? R.place.main : "the middle"}`, (GOALS[R.goal] || GOALS.fair).hud, "#ffffff"); return end(); }
 
   if (feature === "plan") { // how to start a group plan, step by step, then the vote and the locked-in place
