@@ -58,6 +58,64 @@ def goat(path, **params):
         raise RuntimeError(f"{path}: HTTP {ex.code} {ex.read()[:300].decode('utf8', 'replace')}") from None
 
 
+SOURCES = ["Instagram", "Google", "Facebook", "Other search", "Other social", "Halfwise links", "Direct / unknown", "Other"]
+
+
+def source_of(name):
+    """Group a GoatCounter referrer into a source."""
+    n = (name or "").lower()
+    if not n or "direct" in n or "unknown" in n:
+        return "Direct / unknown"
+    if "instagram" in n or n in ("ig", "igshid"):
+        return "Instagram"
+    if "google" in n:
+        return "Google"
+    if "facebook" in n or n in ("fb", "fbclid") or n.startswith("l.facebook") or n.startswith("m.facebook"):
+        return "Facebook"
+    if any(k in n for k in ("bing", "duckduckgo", "yahoo", "ecosia", "brave", "yandex", "baidu", "qwant", "startpage")):
+        return "Other search"
+    if any(k in n for k in ("tiktok", "youtube", "reddit", "t.co", "twitter", "x.com", "whatsapp", "threads", "snapchat", "linkedin", "pinterest", "discord", "telegram")):
+        return "Other social"
+    if "halfwise" in n:
+        return "Halfwise links"
+    return "Other"
+
+
+def source_counts(start, end):
+    """Visits per source between two dates (inclusive), from GoatCounter's referrer stats."""
+    st = goat("stats/toprefs", limit=100, start=f"{start.isoformat()}T00:00:00Z", end=f"{end.isoformat()}T23:59:59Z").get("stats", [])
+    c = defaultdict(int)
+    for x in st:
+        c[source_of(x.get("name"))] += x.get("count", 0)
+    return c
+
+
+def sources_table(periods):
+    """Markdown table: one row per (label, start, end), a column per source that has any visits."""
+    data = [(label, source_counts(a, b)) for label, a, b in periods]
+    cols = [s for s in SOURCES if any(c.get(s) for _, c in data)]
+    out = ["| | " + " | ".join(cols) + " | total | Instagram share |", "|---" * (len(cols) + 3) + "|"]
+    for label, c in data:
+        tot = sum(c.values())
+        share = f"{100 * c.get('Instagram', 0) / tot:.0f}%" if tot else "–"
+        out.append(f"| {label} | " + " | ".join(str(c.get(s, 0)) for s in cols) + f" | {tot} | {share} |")
+    return out
+
+
+def sources_section():
+    today = dt.date.today()
+    fmt = lambda d: d.strftime("%b %-d")
+    days = [(f"{d.strftime('%a')} {fmt(d)}", d, d) for d in (today - dt.timedelta(days=i) for i in range(14))]
+    monday = today - dt.timedelta(days=today.weekday())
+    weeks = []
+    for i in range(6):
+        a = monday - dt.timedelta(weeks=i)
+        b = min(a + dt.timedelta(days=6), today)
+        weeks.append((f"{fmt(a)}–{fmt(b)}" + (" (so far)" if b == today else ""), a, b))
+    return (["", "**Where visitors came from, by day** (UTC days; \"ig\" and l.instagram.com both count as Instagram)", ""] + sources_table(days) +
+            ["", "**Where visitors came from, by week** (Monday to Sunday)", ""] + sources_table(weeks))
+
+
 def website(rows):
     """halfwise.app visits from GoatCounter: last 30 days by day (with that day's reels), referrers, countries, pages."""
     if not os.environ.get("GOATCOUNTER_TOKEN"):
@@ -85,7 +143,11 @@ def website(rows):
             out.append(f"| {d} | {days[d]} | {', '.join(reels.get(d, [])) or ''} |")
     except Exception as ex:  # noqa: BLE001 (show what went wrong, keep the rest of the report)
         return [f"Couldn't read GoatCounter: {str(ex)[:300]}"]
-    for title, page in (("Where visitors came from", "toprefs"), ("Countries", "locations")):
+    try:
+        out += sources_section()
+    except Exception as ex:  # noqa: BLE001
+        out += ["", f"**Sources by day and week:** couldn't read ({str(ex)[:160]})"]
+    for title, page in (("Where visitors came from (last 30 days, top 10)", "toprefs"), ("Countries", "locations")):
         try:
             st = goat(f"stats/{page}", limit=10, **rng).get("stats", [])
             out += ["", f"**{title}**", ""] + ([f"- {s.get('name') or '(direct / unknown)'}: {s.get('count', 0)}" for s in st] or ["- none yet"])
