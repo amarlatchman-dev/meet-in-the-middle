@@ -11,8 +11,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://static.cloudflareinsights.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://halfwise.goatcounter.com https://*.googleusercontent.com; connect-src 'self' https://photon.komoot.io https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.private.coffee https://maps.mail.ru https://overpass.kumi.systems https://routing.openstreetmap.de https://router.project-osrm.org https://tiles.halfwise.app https://api.halfwise.app http://localhost:8787 https://halfwise.goatcounter.com https://cloudflareinsights.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Halfwise: find the fair place to meet</title>
-<meta name="description" content="Add up to 10 friends and Halfwise finds the fairest place to meet, using real drive, transit, bike and walking times. Then find food, activities and free spots nearby.">
+<title>Halfwise: find a fair place to meet in the middle</title>
+<meta name="description" content="Halfwise finds the fairest place for your group to meet in the middle. Add up to 10 friends and it uses real drive, transit, bike and walking times, not just the halfway point on a map, then finds food, drinks and things to do nearby. Free, no sign-up.">
 <link rel="canonical" href="https://halfwise.app/">
 <meta name="theme-color" content="#05080b">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -20,6 +20,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Halfwise">
+<meta name="application-name" content="Halfwise">
+<meta name="apple-mobile-web-app-title" content="Halfwise">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://halfwise.app/#website", "name": "Halfwise", "alternateName": ["Halfwise app", "halfwise.app"], "url": "https://halfwise.app/", "publisher": {"@id": "https://halfwise.app/#org"}}, {"@type": "Organization", "@id": "https://halfwise.app/#org", "name": "Halfwise", "url": "https://halfwise.app/", "logo": {"@type": "ImageObject", "url": "https://halfwise.app/icon-512.png", "width": 512, "height": 512}, "sameAs": ["https://www.instagram.com/halfwise.app/"]}, {"@type": "WebApplication", "@id": "https://halfwise.app/#app", "name": "Halfwise", "url": "https://halfwise.app/", "description": "Find the fairest place for a group to meet in the middle, using real drive, transit, bike and walking times, then pick food, drinks, coffee or things to do nearby.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "image": "https://halfwise.app/og.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://halfwise.app/#org"}}]}</script>
 <meta property="og:title" content="Halfwise: find the fair place to meet">
 <meta property="og:description" content="Group plans, solved: the fair spot for everyone, the best places nearby, and a vote to lock it in.">
 <meta property="og:url" content="https://halfwise.app/">
@@ -599,7 +602,7 @@ body.reel.v3 .v3-end:not([hidden]) { display: flex; position: absolute; z-index:
           <button class="mi" id="menu-save">Save this group</button>
           <button class="mi" id="menu-install" hidden>Add to home screen</button>
           <button class="mi" id="invite">Share a one-time link</button>
-          <nav class="mlinks"><a href="about.html">How it works</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
+          <nav class="mlinks"><a href="about.html">How it works</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a href="https://www.instagram.com/halfwise.app/" target="_blank" rel="noopener me">Instagram</a></nav>
           <p class="privacy-note">Your people and locations stay in this browser unless you start a group plan or sign in. <a href="privacy.html">Privacy policy</a></p>
         </div>
       </div>
