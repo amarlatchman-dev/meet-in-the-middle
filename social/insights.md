@@ -1,29 +1,29 @@
-# Reel report, 2026-12-11
+# Reel report, 2026-12-12
 
 30 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
 
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 5 | 3766 | 12.2 | 245 | 40 | 7 |
-| guess | 4 | 1660 | 7.1 | 17 | 7 | 0 |
+| classic | 5 | 3786 | 12.3 | 246 | 41 | 7 |
+| guess | 4 | 1666 | 7.1 | 17 | 7 | 0 |
 | chat | 3 | 798 | 5.5 | 19 | 3 | 0 |
 | old | 18 | 505 | 7.4 | 121 | 10 | 6 |
 
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| ontario | 2 | 4641 | 10.9 | 140 | 18 | 5 |
-| australia | 5 | 2485 | 10.0 | 130 | 24 | 0 |
+| ontario | 2 | 4648 | 10.9 | 140 | 18 | 5 |
+| australia | 5 | 2503 | 10.0 | 131 | 25 | 0 |
 | northamerica | 3 | 1306 | 9.0 | 10 | 7 | 2 |
 | india | 3 | 976 | 6.3 | 25 | 5 | 0 |
 | uk | 3 | 838 | 8.4 | 2 | 1 | 0 |
-| newyork | 3 | 591 | 5.9 | 3 | 2 | 0 |
+| newyork | 3 | 599 | 5.9 | 3 | 2 | 0 |
 | ? | 11 | 374 | 7.1 | 92 | 3 | 6 |
 
 ## Top 5
-- 8048 views, 122 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
-- 5612 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
+- 8061 views, 122 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
+- 5613 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
 - 2112 views, 10 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
 - 1841 views, 6 shares: [Guess before the reveal 👀 Where should these 4 friends in Br](https://www.instagram.com/reel/DgrOGagsyv0/) (guess, australia, 2026-12-08)
 - 1794 views, 10 shares: [Driving vs the TTC: where do you meet? 📍 Everyone floods out](https://www.instagram.com/reel/Df_Q3wHkqcI/) (old, ?, 2026-11-21)
@@ -53,14 +53,14 @@
 | 2026-12-06 | 2112 | 12.0 | 10 | 6 | 2 | classic | Los Angeles | LA traffic, solved for the group 📍 Santa Monica, Pasadena, L |
 | 2026-12-07 | 210 | 5.2 | 0 | 0 | 0 | chat | Bengaluru | Every group chat, every weekend 😅 |
 | 2026-12-07 | 1730 | 7.2 | 9 | 2 | 0 | guess | Melbourne | Guess before the reveal 👀 Where should these 4 friends in Me |
-| 2026-12-08 | 8048 | 12.8 | 122 | 16 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
+| 2026-12-08 | 8061 | 12.8 | 122 | 16 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
 | 2026-12-08 | 1841 | 7.4 | 6 | 3 | 0 | guess | Brisbane & Gold Coast | Guess before the reveal 👀 Where should these 4 friends in Br |
 | 2026-12-09 | 1629 | 6.9 | 0 | 1 | 0 | guess | Montréal | Guess before the reveal 👀 Where should these 4 friends in Mo |
 | 2026-12-09 | 1302 | 5.1 | 19 | 3 | 0 | chat | Hyderabad | Every group chat, every weekend 😅 |
 | 2026-12-10 | 883 | 6.3 | 0 | 0 | 0 | chat | Greater Manchester | Every group chat, every weekend 😅 |
-| 2026-12-10 | 5612 | 14.0 | 95 | 13 | 0 | classic | Perth | Freo, Joondalup, Midland: who drives? 📍 See everyone's trave |
-| 2026-12-11 | 1442 | 6.8 | 2 | 1 | 0 | guess | New York + New Jersey | Guess before the reveal 👀 Where should these 4 friends in Ne |
-| 2026-12-11 | 1581 | 11.2 | 16 | 4 | 0 | classic | Adelaide | When should everyone leave? 📍 Glenelg, Norwood and Port Adel |
+| 2026-12-10 | 5613 | 14.0 | 95 | 13 | 0 | classic | Perth | Freo, Joondalup, Midland: who drives? 📍 See everyone's trave |
+| 2026-12-11 | 1466 | 6.8 | 2 | 1 | 0 | guess | New York + New Jersey | Guess before the reveal 👀 Where should these 4 friends in Ne |
+| 2026-12-11 | 1671 | 11.4 | 17 | 5 | 0 | classic | Adelaide | When should everyone leave? 📍 Glenelg, Norwood and Port Adel |
 
 ## Where the audience is
 Followers: 31
@@ -74,15 +74,16 @@ Followers: 31
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key check: me: HTTP 404 {"error":"not found"})
-Visits in the last 30 days: 1021. Last 7 days: 693 (+265% on the week before).
+(GoatCounter key works; site 140208)
+Visits in the last 30 days: 1027. Last 7 days: 660 (+204% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-11 | 55 | New York + New Jersey (1442), Adelaide (1581) |
-| 2026-12-10 | 107 | Greater Manchester (883), Perth (5612) |
+| 2026-12-12 | 0 |  |
+| 2026-12-11 | 61 | New York + New Jersey (1466), Adelaide (1671) |
+| 2026-12-10 | 107 | Greater Manchester (883), Perth (5613) |
 | 2026-12-09 | 131 | Montréal (1629), Hyderabad (1302) |
-| 2026-12-08 | 227 | Hamilton & Burlington (8048), Brisbane & Gold Coast (1841) |
+| 2026-12-08 | 227 | Hamilton & Burlington (8061), Brisbane & Gold Coast (1841) |
 | 2026-12-07 | 82 | Bengaluru (210), Melbourne (1730) |
 | 2026-12-06 | 52 | London (1475), Los Angeles (2112) |
 | 2026-12-05 | 39 | New York City (167) |
@@ -99,12 +100,11 @@ Visits in the last 30 days: 1021. Last 7 days: 693 (+265% on the week before).
 | 2026-11-24 | 11 | ? (173) |
 | 2026-11-23 | 12 | ? (166) |
 | 2026-11-22 | 11 | ? (158) |
-| 2026-11-21 | 38 | ? (1794) |
 
 **Where visitors came from**
 
 - l.instagram.com: 396
-- (direct / unknown): 335
+- (direct / unknown): 341
 - ig: 162
 - Google: 69
 - api.halfwise.app: 16
@@ -112,9 +112,9 @@ Visits in the last 30 days: 1021. Last 7 days: 693 (+265% on the week before).
 
 **Countries**
 
-- Canada: 445
+- Canada: 450
 - Australia: 275
-- United States: 130
+- United States: 131
 - United Kingdom: 72
 - India: 56
 - Bangladesh: 7
@@ -125,7 +125,7 @@ Visits in the last 30 days: 1021. Last 7 days: 693 (+265% on the week before).
 
 **Top pages**
 
-- /: 295
+- /: 297
 - add-person: 125
 - find-spot-drive: 96
 - tour-done: 68
