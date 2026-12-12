@@ -101,7 +101,37 @@ Visits in the last 30 days: 1027. Last 7 days: 660 (+204% on the week before).
 | 2026-11-23 | 12 | ? (166) |
 | 2026-11-22 | 11 | ? (158) |
 
-**Where visitors came from**
+**Where visitors came from, by day** (UTC days; "ig" and l.instagram.com both count as Instagram)
+
+| | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
+|---|---|---|---|---|---|---|---|
+| Sat Dec 12 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| Fri Dec 11 | 44 | 2 | 0 | 0 | 23 | 69 | 64% |
+| Thu Dec 10 | 75 | 7 | 0 | 5 | 21 | 108 | 69% |
+| Wed Dec 9 | 61 | 7 | 0 | 0 | 53 | 121 | 50% |
+| Tue Dec 8 | 146 | 36 | 0 | 11 | 36 | 229 | 64% |
+| Mon Dec 7 | 46 | 15 | 0 | 0 | 5 | 66 | 70% |
+| Sun Dec 6 | 40 | 0 | 0 | 0 | 13 | 53 | 75% |
+| Sat Dec 5 | 32 | 0 | 0 | 0 | 17 | 49 | 65% |
+| Fri Dec 4 | 37 | 1 | 1 | 0 | 3 | 42 | 88% |
+| Thu Dec 3 | 0 | 0 | 0 | 0 | 14 | 14 | 0% |
+| Wed Dec 2 | 10 | 0 | 0 | 0 | 35 | 45 | 22% |
+| Tue Dec 1 | 0 | 0 | 0 | 0 | 16 | 16 | 0% |
+| Mon Nov 30 | 7 | 1 | 0 | 0 | 32 | 40 | 18% |
+| Sun Nov 29 | 0 | 0 | 0 | 0 | 2 | 2 | 0% |
+
+**Where visitors came from, by week** (Monday to Sunday)
+
+| | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
+|---|---|---|---|---|---|---|---|
+| Dec 7–Dec 12 (so far) | 372 | 67 | 0 | 16 | 138 | 593 | 63% |
+| Nov 30–Dec 6 | 126 | 2 | 1 | 0 | 130 | 259 | 49% |
+| Nov 23–Nov 29 | 16 | 0 | 5 | 0 | 33 | 54 | 30% |
+| Nov 16–Nov 22 | 44 | 0 | 0 | 0 | 40 | 84 | 52% |
+| Nov 9–Nov 15 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| Nov 2–Nov 8 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+
+**Where visitors came from (last 30 days, top 10)**
 
 - l.instagram.com: 396
 - (direct / unknown): 341
