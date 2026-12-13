@@ -9,7 +9,7 @@
     "classic",
     "guess"
   ],
-  "voiceover": false,
+  "voiceover": true,
   "avoid_venues": [
     "Roscoe's House of Chicken"
   ],
