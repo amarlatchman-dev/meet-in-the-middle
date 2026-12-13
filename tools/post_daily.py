@@ -52,6 +52,21 @@ def read_log():
         return {"posted": []}
 
 
+def another_run_posted(log):
+    """Whether the posting log on the remote branch has a post this run's copy doesn't
+    (two runs overlapping, e.g. GitHub's backup schedule and the Cloudflare trigger)."""
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", branch], cwd=ROOT, check=True, timeout=60)
+        remote = json.loads(subprocess.run(["git", "show", f"origin/{branch}:social/posted.json"], cwd=ROOT, check=True,
+                                           capture_output=True, text=True, timeout=30).stdout)
+    except (subprocess.SubprocessError, OSError, ValueError) as ex:
+        print(f"::warning::Couldn't re-check the posting log ({ex})")
+        return False
+    mine = {(r.get("id"), r.get("at")) for r in log.get("posted", [])}
+    return any((r.get("id"), r.get("at")) not in mine for r in remote.get("posted", []))
+
+
 def post_category(sched, rec_or_entry):
     """Category of a post (or of a log record, via its post id)."""
     if rec_or_entry.get("category"):
@@ -489,6 +504,9 @@ def main():
     caption = caption_for(sched, e, fmt)
     if os.environ.get("DRY_RUN") == "1":
         print("Dry run: recorded, not posting.\n" + caption)
+        return
+    if not forced and another_run_posted(log):
+        print("Another run posted while this one was recording; not posting a duplicate.")
         return
     token = os.environ["META_TOKEN"]
     page, ig = find_accounts(token)

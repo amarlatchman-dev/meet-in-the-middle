@@ -55,6 +55,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # the branch as it is now, not when the run was queued (so the posting log is current)
       - name: Is a post due?
         id: due
         env:
