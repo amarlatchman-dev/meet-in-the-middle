@@ -330,6 +330,22 @@
       "format": "chat",
       "ig_id": "17879325003593502",
       "music": "music-1-lofi-house.mp3"
+    },
+    {
+      "id": "australia-start-a-group-plan-for-your-sydney-crew",
+      "category": "australia",
+      "date": "2026-12-13",
+      "at": "2026-12-13T10:13:14Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18222801142351045",
+      "music": "music-2-pop-build.mp3"
     }
   ]
 }
