@@ -1875,6 +1875,8 @@ function play(skipSolo, instant) {
   const limitAll = Math.min(R.all.keys[R.all.keys.length - 1] || 0, Math.max(...R.dist.map((d) => d.secs)) * 1.35);
   const phases = [];
   if (REEL_V2) { skipSolo = true; document.body.dataset.reelGo = document.body.dataset.reelGo || String(Date.now()); }
+  // classic reels: the video starts ~1.8 s before the floods (a beat of the title and pins), not during the wait for the routing server
+  else if (REEL && !REEL_V3 && !document.body.dataset.reelGo) document.body.dataset.reelGo = String(Date.now() - 1800);
   if (!skipSolo && !reduceMotion && !instant) {
     const per = Math.max(1.1, Math.min(2.4, 9 / N));
     for (let i = 0; i < N; i++) phases.push({ type: "solo", person: i, dur: per });
