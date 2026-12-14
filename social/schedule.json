@@ -845,6 +845,127 @@
       "when": "19:00",
       "tags": "#sydney",
       "cover": "social/covers/sydney-group-plan.jpg"
+    },
+    {
+      "id": "australia-melbourne-plan-your-next-hangout-in-30-seconds",
+      "category": "australia",
+      "city": "Melbourne",
+      "hook": "Plan your next hangout in 30 seconds",
+      "people": "Jack@-37.8230,144.9980|Priya@-37.8000,144.9000|Ella@-37.8190,145.1220|Tom@-37.7670,144.9600",
+      "caption": "Richmond, Footscray, Box Hill and Brunswick. One link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "want": "food",
+      "feature": "plan",
+      "when": "19:00",
+      "tags": "#melbourne #melbournefood"
+    },
+    {
+      "id": "australia-scarborough-armadale-rockingham-who-drives",
+      "category": "australia",
+      "city": "Perth",
+      "hook": "Scarborough, Armadale, Rockingham: who drives?",
+      "people": "Sam@-31.8940,115.7570|Chloe@-32.1530,116.0150|Liam@-32.2790,115.7290",
+      "caption": "See everyone's drive time side by side, then pick the fairest spot.",
+      "want": "food",
+      "feature": "compare",
+      "when": "18:30",
+      "tags": "#perth #perthlife"
+    },
+    {
+      "id": "australia-penrith-cronulla-manly-who-drives",
+      "category": "australia",
+      "city": "Sydney",
+      "hook": "Penrith, Cronulla, Manly: who drives?",
+      "people": "Josh@-33.7510,150.6940|Mia@-34.0560,151.1520|Ruby@-33.7970,151.2860",
+      "caption": "Western Sydney, the Shire and the Northern Beaches. See who's really doing the long drive.",
+      "want": "food",
+      "feature": "compare",
+      "when": "18:30",
+      "tags": "#sydney #sydneylife"
+    },
+    {
+      "id": "australia-ipswich-redcliffe-cleveland-the-fair-middle",
+      "category": "australia",
+      "city": "Brisbane",
+      "hook": "Ipswich, Redcliffe, Cleveland: the fair middle",
+      "people": "Kai@-27.6150,152.7600|Zoe@-27.2300,153.1100|Ben@-27.5280,153.2650",
+      "caption": "Halfwise finds the place that's fair for all three, by real drive time.",
+      "want": "food",
+      "feature": "venue",
+      "when": "18:30",
+      "tags": "#brisbane #brisbanefood"
+    },
+    {
+      "id": "australia-surfers-coolangatta-nerang-where-do-we-eat",
+      "category": "australia",
+      "city": "Gold Coast",
+      "hook": "Surfers, Coolangatta, Nerang: where do we eat?",
+      "people": "Aisha@-28.0000,153.4300|Noah@-28.1680,153.5370|Grace@-27.9900,153.3350",
+      "caption": "The top 5 places ranked by everyone's real drive time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "18:30",
+      "tags": "#goldcoast #goldcoastfood"
+    },
+    {
+      "id": "australia-adelaide-4-mates-1-brunch-spot-0-arguments",
+      "category": "australia",
+      "city": "Adelaide",
+      "hook": "4 mates. 1 brunch spot. 0 arguments.",
+      "people": "Lachlan@-34.9800,138.5150|Hannah@-34.9500,138.6070|Ravi@-34.8840,138.5940|Isla@-34.9200,138.4950",
+      "caption": "Glenelg, Unley, Prospect and Henley Beach. The fairest café for all four.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "10:30",
+      "tags": "#adelaide #adelaidecafe #brunch"
+    },
+    {
+      "id": "australia-sydney-when-should-everyone-leave",
+      "category": "australia",
+      "city": "Sydney",
+      "hook": "When should everyone leave?",
+      "people": "Jas@-33.8150,151.0011|Emma@-33.7969,151.1803|Will@-33.8970,151.1790|Nina@-33.8930,151.2470",
+      "caption": "Parramatta, Chatswood, Newtown and Bondi Junction by train and bus. Everyone gets their own leave-at time so you all arrive together.",
+      "mode": "transit",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#sydney #sydneytrains"
+    },
+    {
+      "id": "australia-werribee-dandenong-epping-where-s-fair",
+      "category": "australia",
+      "city": "Melbourne",
+      "hook": "Werribee, Dandenong, Epping: where's fair?",
+      "people": "Marco@-37.9000,144.6610|Lily@-37.9870,145.2150|Dan@-37.6510,145.0250",
+      "caption": "West, south-east and north. Halfwise finds the spot that's fair for everyone, not just whoever's closest to the city.",
+      "want": "food",
+      "feature": "venue",
+      "when": "18:30",
+      "tags": "#melbourne"
+    },
+    {
+      "id": "australia-northside-vs-southside-where-s-fair",
+      "category": "australia",
+      "city": "Brisbane",
+      "hook": "Northside vs Southside: where's fair?",
+      "people": "Oscar@-27.3850,153.0310|Sophie@-27.5800,153.0600|Hamza@-27.4990,152.9730|Mia@-27.5030,153.1010",
+      "caption": "Chermside, Sunnybank, Indooroopilly and Carindale. The top 5 spots by everyone's real drive time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#brisbane"
+    },
+    {
+      "id": "australia-coffee-halfway-newtown-bondi-balmain-surry-hills",
+      "category": "australia",
+      "city": "Sydney",
+      "hook": "Coffee halfway: Newtown, Bondi, Balmain, Surry Hills",
+      "people": "Ella@-33.8970,151.1790|Jack@-33.8915,151.2767|Priya@-33.8580,151.1800|Tom@-33.8860,151.2110",
+      "caption": "The fairest café for four inner-city friends.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "10:30",
+      "tags": "#sydney #sydneycafe #coffee"
     }
   ]
 }
