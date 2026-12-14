@@ -2091,8 +2091,8 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-se
    country's OpenTable domain. Links carry rel="sponsored" and every click is counted (book-<partner>). */
 const PARTNERS = {
   // Viator (Tripadvisor) partner program: PID like "P00123456"; mcid 42383 is Viator's standard affiliate link code
-  viator: { id: "", url: "https://www.viator.com/searchResults/all?text={q}&pid={id}&mcid=42383&medium=link", label: "Book this", for: "activity" },
-  // OpenTable affiliate program: the network gives the link format once approved (paste it here with {id})
+  viator: { id: "P00337834", url: "https://www.viator.com/searchResults/all?text={q}&pid={id}&mcid=42383&medium=link", label: "Book this", for: "activity" },
+  // OpenTable affiliate program (on Partnerize since June 2026): paste the Partnerize link format here with {id} once approved
   opentable: { id: "", url: "", label: "Book a table", for: "table", countries: ["CA", "US", "GB", "AU", "IE"] },
   // Quandoo on impact.com (UK and Australia only)
   quandoo: { id: "", url: "", label: "Book a table", for: "table", countries: ["GB", "AU"] },
