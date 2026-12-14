@@ -816,8 +816,7 @@
       "feature": "venue",
       "when": "18:00",
       "tags": "#canberra",
-      "cover": "social/covers/canberra.jpg",
-      "paused": true
+      "cover": "social/covers/canberra.jpg"
     },
     {
       "id": "australia-melbourne-trams-made-fair",
