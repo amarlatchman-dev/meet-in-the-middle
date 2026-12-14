@@ -90,8 +90,12 @@ const out = path.resolve(args.out || "reel.mp4");
   }
   // a reel ending on an empty pin ("meet near the 407") gets roasted: fail, so the poster retries or moves on
   if (await page.evaluate(() => document.body.dataset.reelNoVenue === "1")) {
+    const why = await page.evaluate(() => {
+      const s = document.getElementById("nb-status"), R = window.result;
+      return `places search: "${(s && s.textContent) || ""}", nearby loaded: ${typeof nearby !== "undefined" && nearby ? nearby.list.length : "none"}, venues: ${R && R.venues ? R.venues.length : "none"}`;
+    }).catch(() => "");
     await browser.close().catch(() => {});
-    throw new Error("No place found near the meeting point; not saving a reel without one");
+    throw new Error("No place found near the meeting point; not saving a reel without one (" + why + ")");
   }
   // v2 reels start the video when the floods start (the page notes the time), so there are no still frames
   const marks = await page.evaluate(() => ({ go: +document.body.dataset.reelGo || 0, reveal: +document.body.dataset.reelReveal || 0, sfx: document.body.dataset.reelSfx || "" }));
