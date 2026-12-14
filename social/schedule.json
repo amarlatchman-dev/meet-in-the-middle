@@ -134,7 +134,8 @@
       "when": "19:00",
       "caption": "Everyone gets their own leave-at time so the whole group arrives together.",
       "id": "when-should-everyone-leave",
-      "category": "ontario"
+      "category": "ontario",
+      "cover": "social/covers/toronto-leave.jpg"
     },
     {
       "city": "Greater Toronto Area",
@@ -143,7 +144,8 @@
       "feature": "compare",
       "caption": "Fairest, Balanced or Least total? One far-away friend changes everything.",
       "id": "why-the-middle-isn-t-always-fair",
-      "category": "ontario"
+      "category": "ontario",
+      "cover": "social/covers/gta-middle.jpg"
     },
     {
       "city": "Toronto",
@@ -381,7 +383,8 @@
       "mode": "transit",
       "want": "food",
       "feature": "leave",
-      "when": "19:30"
+      "when": "19:30",
+      "cover": "social/covers/new-york-leave.jpg"
     },
     {
       "id": "newyork-coffee-halfway-between-brooklyn-and-the-bronx",
@@ -477,7 +480,8 @@
       "want": "food",
       "feature": "leave",
       "when": "19:00",
-      "tags": "#chennai"
+      "tags": "#chennai",
+      "cover": "social/covers/chennai.jpg"
     },
     {
       "id": "india-hinjewadi-to-koregaon-park-the-fair-middle",
@@ -563,7 +567,8 @@
       "want": "food",
       "feature": "top5",
       "when": "19:00",
-      "tags": "#birmingham #westmidlands"
+      "tags": "#birmingham #westmidlands",
+      "cover": "social/covers/west-midlands.jpg"
     },
     {
       "id": "uk-glasgow-meets-edinburgh-halfway",
@@ -661,7 +666,8 @@
       "want": "food",
       "feature": "compare",
       "when": "19:00",
-      "tags": "#vancouver #yvr"
+      "tags": "#vancouver #yvr",
+      "cover": "social/covers/metro-vancouver.jpg"
     },
     {
       "id": "northamerica-brickell-doral-miami-beach-where-s-fair",
@@ -673,7 +679,8 @@
       "want": "drinks",
       "feature": "venue",
       "when": "20:00",
-      "tags": "#miami"
+      "tags": "#miami",
+      "cover": "social/covers/miami.jpg"
     },
     {
       "id": "northamerica-katy-to-the-woodlands-without-the-fight",
@@ -685,7 +692,8 @@
       "want": "food",
       "feature": "leave",
       "when": "19:00",
-      "tags": "#houston"
+      "tags": "#houston",
+      "cover": "social/covers/houston.jpg"
     },
     {
       "id": "northamerica-capitol-hill-vs-bellevue-coffee-halfway",
@@ -807,7 +815,8 @@
       "want": "drinks",
       "feature": "venue",
       "when": "18:00",
-      "tags": "#canberra"
+      "tags": "#canberra",
+      "cover": "social/covers/canberra.jpg"
     },
     {
       "id": "australia-melbourne-trams-made-fair",
@@ -833,7 +842,8 @@
       "want": "food",
       "feature": "plan",
       "when": "19:00",
-      "tags": "#sydney"
+      "tags": "#sydney",
+      "cover": "social/covers/sydney-group-plan.jpg"
     }
   ]
 }
