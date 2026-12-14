@@ -362,6 +362,22 @@
       "slot": 2,
       "ig_id": "18459563449120673",
       "music": "music-3-chillhop.mp3"
+    },
+    {
+      "id": "australia-bondi-parramatta-chatswood-where-s-fair",
+      "category": "australia",
+      "date": "2026-12-14",
+      "at": "2026-12-14T11:13:02Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "18107017259401065",
+      "music": "music-1-lofi-house.mp3"
     }
   ]
 }
