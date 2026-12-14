@@ -112,7 +112,8 @@ def candidates(sched, log, category=None):
     last = {}
     for rec in log.get("posted", []):
         last[rec["id"]] = max(last.get(rec["id"], ""), rec["date"])
-    pool = [i for i in range(len(posts)) if category is None or post_category(sched, posts[i]) == category] or list(range(len(posts)))
+    live = [i for i in range(len(posts)) if not posts[i].get("paused")]  # "paused": true skips an entry (e.g. one that keeps failing)
+    pool = [i for i in live if category is None or post_category(sched, posts[i]) == category] or live
     order = sorted(pool, key=lambda i: (posts[i]["id"] in last, last.get(posts[i]["id"], ""), i))
     if os.environ.get("POST_INDEX", "").strip():
         forced = int(os.environ["POST_INDEX"]) % len(posts)
