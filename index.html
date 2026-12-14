@@ -274,6 +274,9 @@ td small { display: block; color: var(--muted); font-size: 11px; }
 .site-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; }
 .site-foot a { color: var(--muted); text-decoration: none; }
 .site-foot a:hover { color: var(--text); text-decoration: underline; }
+.site-foot .aff { color: var(--muted); flex-basis: 100%; }
+.vact a.vbook { padding: 6px 10px; border-color: var(--accent, #ffcf3f); color: var(--accent, #ffcf3f); }
+#nb-list .d a.nbbook { color: var(--accent, #ffcf3f); }
 .site-foot .copy { color: var(--muted); opacity: .7; }
 /* --- compact layout (phase 1) --- */
 header.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -706,7 +709,7 @@ body.reel.v3 .v3-end:not([hidden]) { display: flex; position: absolute; z-index:
       <div id="nb-status" class="note"></div>
       <ul id="nb-list"></ul>
     </section>
-    <footer class="site-foot"><span class="copy">© 2026 Halfwise</span><a href="about.html">How it works</a><a href="privacy.html">Privacy</a></footer>
+    <footer class="site-foot"><span class="copy">© 2026 Halfwise</span><a href="about.html">How it works</a><a href="privacy.html">Privacy</a><span class="aff" id="aff-note" hidden>We may earn a small fee when you book through some links.</span></footer>
   </aside>
 
   <main id="mapwrap">
@@ -2082,6 +2085,49 @@ async function sendToGroup(btn) {
   catch (e) { toast("Your plan is ready: tap Share in the plan bar to send it."); }
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-send-group]"); if (b) sendToGroup(b); });
+/* ---------------- booking partners ----------------
+   Each partner is OFF until it has an "id" AND a "url" (fill both in once the program approves us).
+   In "url": {id} = our partner ID, {q} = place name, {lat}/{lon} = its location, {tld} = the
+   country's OpenTable domain. Links carry rel="sponsored" and every click is counted (book-<partner>). */
+const PARTNERS = {
+  // Viator (Tripadvisor) partner program: PID like "P00123456"; mcid 42383 is Viator's standard affiliate link code
+  viator: { id: "", url: "https://www.viator.com/searchResults/all?text={q}&pid={id}&mcid=42383&medium=link", label: "Book this", for: "activity" },
+  // OpenTable affiliate program: the network gives the link format once approved (paste it here with {id})
+  opentable: { id: "", url: "", label: "Book a table", for: "table", countries: ["CA", "US", "GB", "AU", "IE"] },
+  // Quandoo on impact.com (UK and Australia only)
+  quandoo: { id: "", url: "", label: "Book a table", for: "table", countries: ["GB", "AU"] },
+};
+if (/^(1|test)$/.test(new URLSearchParams(location.search).get("bookingtest") || "")) { // preview the buttons without real IDs
+  PARTNERS.viator.id = "TEST"; PARTNERS.opentable.id = "TEST";
+  PARTNERS.opentable.url = "https://www.opentable{tld}/s?term={q}&latitude={lat}&longitude={lon}&ref={id}";
+}
+const OT_TLD = { CA: ".ca", GB: ".co.uk", AU: ".com.au", IE: ".ie" };
+const partnerOn = (k) => !!(PARTNERS[k] && PARTNERS[k].id && PARTNERS[k].url);
+function bookingFor(t, cc) {
+  // which partner (if any) fits this place: a table for restaurants and bars, Viator for things to do
+  const table = /^(restaurant|bar|pub|biergarten)$/.test(t.amenity || "");
+  // Viator sells tours and tickets, so only sights and attractions (not bowling alleys or parks)
+  const thing = /^(attraction|museum|zoo|aquarium|theme_park|gallery)$/.test(t.tourism || "");
+  if (table) return ["opentable", "quandoo"].find((k) => partnerOn(k) && (!PARTNERS[k].countries || PARTNERS[k].countries.includes(cc))) || null;
+  if (thing && partnerOn("viator")) return "viator";
+  return null;
+}
+function bookingLink(p, cls) {
+  const cc = (result && result.place && result.place.cc) || unitsCountry || "";
+  const k = p.tags && p.name ? bookingFor(p.tags, cc) : null;
+  if (!k) return "";
+  const P = PARTNERS[k];
+  const city = (((result && result.place && result.place.area) || "").split(", ").pop() || "").trim();
+  const vals = { id: P.id, q: k === "viator" && city ? `${p.name} ${city}` : p.name, lat: p.lat.toFixed(6), lon: p.lon.toFixed(6) };
+  const href = P.url.replace("{tld}", OT_TLD[cc] || ".com").replace(/\{(\w+)\}/g, (m, f) => encodeURIComponent(vals[f] || ""));
+  return `<a class="${cls || "vbook"}" href="${escapeHtml(href)}" target="_blank" rel="sponsored noopener" onclick="track('book-${k}','Tapped ${escapeHtml(P.label)} (${k})')">${escapeHtml(P.label)}</a>`;
+}
+function syncAffiliateNote() {
+  const on = Object.keys(PARTNERS).some(partnerOn), el = $("aff-note");
+  if (el) el.hidden = !on;
+}
+syncAffiliateNote();
+
 function renderVenues() {
   const box = $("venues"), R = result;
   venueLayer.clearLayers();
@@ -2111,6 +2157,7 @@ function renderVenues() {
           <div class="vact">
             <button data-pick="${i}"${picked ? " disabled" : ""}>${picked ? "Picked ✓" : "Pick this"}</button>
             <a class="vdir" href="https://www.google.com/maps/dir/?api=1&destination=${v.lat.toFixed(6)},${v.lon.toFixed(6)}&travelmode=${travel}" target="_blank" rel="noopener" onclick="track('venue-directions','Opened directions to a venue')" aria-label="Directions to ${escapeHtml(v.name)}">↗ Directions</a>
+            ${bookingLink(v)}
             ${plan ? planVenueButtons(v) : ""}
           </div>
           ${plan ? planVoteLine(v) : ""}
@@ -2423,7 +2470,7 @@ function renderNearby() {
     const mode = (MODE_INFO[nearby.R.mode] || MODE_INFO.drive).gmaps;
     li.innerHTML = `<span class="k"></span>
       <div class="nm"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(poiKind(p.tags))}${p.free ? ' · <span class="free-tag">Free</span>' : ""}</small>${hours}</div>
-      <div class="d"><span>${fmtKm(p.d)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${mode}" target="_blank" rel="noopener" onclick="track('nearby-open-map','Opened a nearby place in Maps')">Directions</a></div>`;
+      <div class="d"><span>${fmtKm(p.d)}</span><a href="https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=${mode}" target="_blank" rel="noopener" onclick="track('nearby-open-map','Opened a nearby place in Maps')">Directions</a>${bookingLink(p, "nbbook")}</div>`;
     const focus = () => { map.flyTo([p.lat, p.lon], Math.max(map.getZoom(), 16), { duration: 0.8 }); m.openTooltip(); };
     li.addEventListener("click", (e) => { if (!e.target.closest("a")) focus(); });
     li.addEventListener("keydown", (e) => { if (e.key === "Enter") focus(); });
