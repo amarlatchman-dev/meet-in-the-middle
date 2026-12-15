@@ -75,6 +75,16 @@ const out = path.resolve(args.out || "reel.mp4");
     await ctx.route(/leaflet\.min\.css$/, (r) => r.fulfill({ body: css, contentType: "text/css" }));
     await ctx.route(/leaflet\.js$/, (r) => r.fulfill({ body: js, contentType: "application/javascript" }));
   }
+  if (!/^https:\/\/(www\.)?halfwise\.app\//.test(url)) {
+    // A local copy of the site (test runs) isn't allowed to read the pre-built places on
+    // tiles.halfwise.app (CORS), so it fell back to the busy public servers. Fetch them here instead.
+    await ctx.route(/^https:\/\/tiles\.halfwise\.app\//, async (r) => {
+      try {
+        const resp = await r.fetch();
+        await r.fulfill({ response: resp, headers: { ...resp.headers(), "access-control-allow-origin": "*" } });
+      } catch (e) { await r.abort().catch(() => {}); }
+    });
+  }
   const page = await ctx.newPage();
   const started = Date.now(); // recording starts with the page
   page.on("pageerror", (e) => console.error("page error:", e.message));
@@ -93,7 +103,7 @@ const out = path.resolve(args.out || "reel.mp4");
   // a reel ending on an empty pin ("meet near the 407") gets roasted: fail, so the poster retries or moves on
   if (await page.evaluate(() => document.body.dataset.reelNoVenue === "1")) {
     const why = await page.evaluate(() => {
-      const s = document.getElementById("nb-status"), R = window.result;
+      const s = document.getElementById("nb-status"), R = typeof result !== "undefined" ? result : null;
       return `places search: "${(s && s.textContent) || ""}", nearby loaded: ${typeof nearby !== "undefined" && nearby ? nearby.list.length : "none"}, venues: ${R && R.venues ? R.venues.length : "none"}`;
     }).catch(() => "");
     await browser.close().catch(() => {});
