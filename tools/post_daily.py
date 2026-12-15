@@ -243,6 +243,7 @@ def record(e, out, fmt="fair"):
         cmd += ["--avoid", "|".join(avoid)]  # places reported closed (schedule.json "avoid_venues")
     if os.environ.get("REEL_URL"):
         cmd += ["--url", os.environ["REEL_URL"]]  # e.g. a local copy of this branch, for trying page changes
+    cmd += ["--cover-title", e.get("cover_title") or e.get("hook") or f"Where should {len(e['people'].split('|'))} friends meet?"]  # automatic cover
     if fmt == "classic":
         cmd += ["--style", "classic"]
     elif fmt == "chat":
@@ -375,6 +376,29 @@ def cover_url_for(e):
     """Public URL of the entry's custom cover (schedule.json "cover", a file in the repo served by halfwise.app)."""
     c = e.get("cover")
     return f"{SITE}/{c}" if c and (ROOT / c).exists() else None
+
+
+def publish_auto_cover(path, e):
+    """Put the cover made with the reel on the repo's "covers" branch and return its public URL
+    (raw.githubusercontent.com serves it straight away; no site deploy needed)."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo or not path.exists():
+        return None
+    name = f"{e['id']}-{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d%H%M')}.jpg"
+    env = {**os.environ, "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+           "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+           "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
+    git = lambda *a, **k: subprocess.run(["git", *a], cwd=ROOT, env=env, check=True, capture_output=True, text=True, timeout=60, **k).stdout.strip()
+    try:
+        has = subprocess.run(["git", "fetch", "-q", "origin", "covers"], cwd=ROOT, capture_output=True, timeout=60).returncode == 0
+        blob = git("hash-object", "-w", str(path))
+        tree = git("mktree", input=f"100644 blob {blob}\t{name}\n")
+        commit = git("commit-tree", tree, *(["-p", "FETCH_HEAD"] if has else []), "-m", f"Cover for {e['id']}")
+        git("push", "-q", "origin", f"{commit}:refs/heads/covers")
+        return f"https://raw.githubusercontent.com/{repo}/{commit}/{name}"
+    except (subprocess.SubprocessError, OSError) as ex:
+        print(f"::warning::Couldn't publish the automatic cover ({ex})")
+        return None
 
 
 def post_instagram(ig, token, video, caption, video_url=None, cover_url=None):
@@ -513,12 +537,15 @@ def main():
     page, ig = find_accounts(token)
     want = os.environ.get("PLATFORMS", "instagram,facebook")
     failures, done, ig_error, fb_video, ig_id = [], [], None, None, None
+    cover_auto = None
     if "instagram" in want:
         for attempt in (1, 2):  # Instagram's upload sometimes fails once and works on a fresh try
             try:
                 if not ig:
                     raise RuntimeError("Instagram account isn't linked to the Page")
-                cover = cover_url_for(e) if attempt == 1 else None  # if the cover is the problem, the retry posts without it
+                if attempt == 1 and cover_auto is None:
+                    cover_auto = cover_url_for(e) or publish_auto_cover(Path(str(video) + ".cover.jpg"), e) or ""
+                cover = (cover_auto or None) if attempt == 1 else None  # if the cover is the problem, the retry posts without it
                 if cover:
                     print(f"Cover: {cover}")
                 ig_id = post_instagram(ig, token, video, caption, cover_url=cover)
