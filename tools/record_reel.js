@@ -126,7 +126,7 @@ const out = path.resolve(args.out || "reel.mp4");
    with the city tag, the hook as a big headline (its last phrase in gold italic) and the footer,
    in the same layout as the covers Dot designed (design/delivered/23-reel-covers-2). */
 function splitHook(h) {
-  h = h.replace(/'/g, "\u2019").replace(/"([^"]*)"/g, "\u201c$1\u201d").trim();
+  h = h.replace(/(^|\s)'([^']+)'(?=[\s.,!?:]|$)/g, "$1\u201c$2\u201d").replace(/'/g, "\u2019").replace(/"([^"]*)"/g, "\u201c$1\u201d").trim();
   const c = h.indexOf(": ");
   if (c > 0) return [h.slice(0, c + 1), h.slice(c + 2)];
   const sent = h.match(/[^.!?]+[.!?]+/g);
@@ -138,7 +138,7 @@ async function makeCover(page, ctx, file) {
   await page.evaluate(() => {
     const st = document.createElement("style");
     st.textContent = "#hud,.reel-card,.endcard,.reel-brand,.leaflet-tooltip,.leaflet-flood-pane,.vpin,[id^='v3-'],[id^='v2-']{display:none!important}" +
-      ".leaflet-routes-pane path{stroke-width:7px!important;stroke-opacity:1!important}" +
+      ".leaflet-routes-pane path{stroke-width:6px!important;stroke-opacity:1!important}" +
       ".leaflet-tile-pane{opacity:1!important;filter:sepia(.8) hue-rotate(170deg) saturate(1.5) brightness(.8) contrast(1.7)}"; // the navy tint of the designed covers
     document.head.appendChild(st);
     try { if (result && result.meetLL && typeof showMeetMarker === "function") showMeetMarker(); } catch (e) {}
@@ -150,7 +150,7 @@ async function makeCover(page, ctx, file) {
   });
   await page.waitForTimeout(4000); // routes finish drawing, tiles load
   await page.evaluate(() => document.querySelectorAll(".leaflet-routes-pane path").forEach((el) => {
-    const c = el.getAttribute("stroke"); if (c) el.style.filter = `drop-shadow(0 0 7px ${c}) drop-shadow(0 0 2px ${c})`; // glow in each route's colour
+    const c = el.getAttribute("stroke"); if (c) el.style.filter = `drop-shadow(0 0 6px ${c})`; // glow in each route's colour
   }));
   await page.waitForTimeout(300);
   const bg = (await page.screenshot({ type: "jpeg", quality: 92 })).toString("base64");
