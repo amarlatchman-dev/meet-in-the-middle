@@ -137,15 +137,21 @@ function splitHook(h) {
 async function makeCover(page, ctx, file) {
   await page.evaluate(() => {
     const st = document.createElement("style");
-    st.textContent = "#hud,.reel-card,.endcard,.reel-brand,.leaflet-tooltip,.leaflet-flood-pane,.vpin,[id^='v3-'],[id^='v2-']{display:none!important}";
+    st.textContent = "#hud,.reel-card,.endcard,.reel-brand,.leaflet-tooltip,.leaflet-flood-pane,.vpin,[id^='v3-'],[id^='v2-']{display:none!important}" +
+      ".leaflet-routes-pane path{stroke-width:9px!important;stroke-opacity:1!important}" +
+      ".leaflet-tile-pane{filter:sepia(.35) hue-rotate(165deg) saturate(1.6) brightness(.9) contrast(1.1)}"; // the navy tint of the designed covers
     document.head.appendChild(st);
     try { if (result && result.meetLL && typeof showMeetMarker === "function") showMeetMarker(); } catch (e) {}
     try { if (!routeLayers.length && typeof startRoutes === "function") startRoutes(); } catch (e) {}
     const pts = people.map((q) => [q.lat, q.lon]);
     if (result && result.meetLL) pts.push(result.meetLL);
-    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [140, 820], paddingBottomRight: [140, 560], animate: false });
+    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [170, 930], paddingBottomRight: [170, 620], animate: false });
   });
   await page.waitForTimeout(4000); // routes finish drawing, tiles load
+  await page.evaluate(() => document.querySelectorAll(".leaflet-routes-pane path").forEach((el) => {
+    const c = el.getAttribute("stroke"); if (c) el.style.filter = `drop-shadow(0 0 10px ${c}) drop-shadow(0 0 3px ${c})`; // glow in each route's colour
+  }));
+  await page.waitForTimeout(300);
   const bg = (await page.screenshot({ type: "jpeg", quality: 92 })).toString("base64");
   const icon = fs.readFileSync(path.join(__dirname, "..", "icon.svg")).toString("base64");
   const [lead, gold] = splitHook(args["cover-title"]);
@@ -155,7 +161,8 @@ async function makeCover(page, ctx, file) {
   await cp.setContent(`<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@1&display=block">
 <style>
-body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:#05080b url(data:image/jpeg;base64,${bg}) center/cover}
+body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;background:#05080b}
+.map{position:absolute;inset:0;background:url(data:image/jpeg;base64,${bg}) center/cover}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,#05080b 0%,rgba(5,8,11,.94) 24%,rgba(5,8,11,.55) 38%,rgba(5,8,11,0) 50%,rgba(5,8,11,0) 68%,rgba(5,8,11,.8) 76%,#05080b 84%)}
 .wrap{position:absolute;left:84px;right:76px;top:268px}
 .tag{display:inline-flex;align-items:center;gap:12px;font:500 26px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#ffd34d;padding:10px 20px;border:2px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(14,20,26,.85)}
@@ -165,17 +172,17 @@ h1 em{display:block;font:italic 400 calc(var(--fs)*1.14)/1.02 'Instrument Serif'
 .credit{position:absolute;right:84px;top:1408px;font:500 15px 'JetBrains Mono',monospace;color:rgba(207,216,221,.55)}
 .foot{position:absolute;left:84px;right:84px;top:1440px;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(255,255,255,.1);padding-top:26px;font:500 30px 'JetBrains Mono',monospace;color:#cfd8dd}
 .brand{display:flex;gap:14px;align-items:center;font:700 36px 'Space Grotesk',sans-serif;color:#fff}.brand img{width:46px;height:46px}.brand b{color:#ffd34d}
-</style></head><body><div class="shade"></div>
+</style></head><body><div class="map"></div><div class="shade"></div>
 <div class="wrap"><span class="tag"><i></i>${esc((args["cover-city"] || args.city || "").toUpperCase())}</span><h1 id="h">${esc(lead)}<em>${esc(gold)}</em></h1></div>
 <div class="credit">Basemap © Esri · Roads © OpenStreetMap contributors</div>
-<div class="foot"><span class="brand"><img src="data:image/svg+xml;base64,${icon}">Half<b>wise</b></span><span>halfwise.app</span></div>
+<div class="foot"><span class="brand"><img src="data:image/svg+xml;base64,${icon}"><span>Half<b>wise</b></span></span><span>halfwise.app</span></div>
 </body></html>`, { waitUntil: "networkidle" });
   await cp.evaluate(async () => {
     await document.fonts.ready;
     const h = document.getElementById("h");
-    for (let fs = 124; fs >= 70; fs -= 4) { // as big as fits: above the map, no word wider than the page
+    for (let fs = 112; fs >= 64; fs -= 4) { // as big as fits: above the map, no word wider than the page
       h.style.setProperty("--fs", fs + "px");
-      if (h.offsetHeight <= 560 && h.scrollWidth <= h.clientWidth + 1) break;
+      if (h.offsetHeight <= 440 && h.scrollWidth <= h.clientWidth + 1) break;
     }
   });
   await cp.screenshot({ path: file, type: "jpeg", quality: 90 });
