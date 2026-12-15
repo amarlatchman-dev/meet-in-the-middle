@@ -1,23 +1,23 @@
 # Reel report, 2026-12-15
 
-36 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
+37 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
 
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 9 | 2741 | 11.5 | 258 | 44 | 7 |
-| guess | 5 | 1677 | 7.2 | 32 | 12 | 2 |
+| classic | 9 | 2742 | 11.5 | 258 | 44 | 7 |
+| guess | 6 | 1398 | 6.0 | 32 | 12 | 2 |
 | chat | 4 | 948 | 6.1 | 21 | 3 | 0 |
 | old | 18 | 506 | 7.4 | 121 | 10 | 6 |
 
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| ontario | 4 | 3000 | 9.9 | 152 | 22 | 5 |
+| ontario | 4 | 3003 | 9.9 | 152 | 22 | 5 |
 | australia | 8 | 2117 | 10.3 | 133 | 25 | 0 |
 | northamerica | 4 | 1404 | 8.7 | 25 | 12 | 4 |
-| india | 3 | 980 | 6.3 | 25 | 4 | 0 |
 | uk | 3 | 841 | 8.4 | 2 | 1 | 0 |
+| india | 4 | 736 | 4.7 | 25 | 4 | 0 |
 | newyork | 3 | 605 | 5.9 | 3 | 2 | 0 |
 | ? | 11 | 374 | 7.1 | 92 | 3 | 6 |
 
@@ -65,8 +65,9 @@
 | 2026-12-12 | 1574 | 11.7 | 2 | 0 | 0 | classic | Melbourne | Melbourne trams, made fair 📍 The top 5 spots by everyone's r |
 | 2026-12-13 | 1693 | 7.8 | 15 | 5 | 2 | guess | Metro Vancouver | Guess before the reveal 👀 Where should these 4 friends in Me |
 | 2026-12-13 | 1352 | 10.0 | 0 | 0 | 0 | classic | Sydney | Start a group plan for your Sydney crew 📍 Share one link, ev |
-| 2026-12-14 | 1268 | 10.3 | 5 | 1 | 0 | classic | Toronto | When should everyone leave? 📍 Everyone gets their own leave- |
+| 2026-12-14 | 1281 | 10.3 | 5 | 1 | 0 | classic | Toronto | When should everyone leave? 📍 Everyone gets their own leave- |
 | 2026-12-14 | 1427 | 10.7 | 0 | 0 | 0 | classic | Sydney | Bondi, Parramatta, Chatswood: where's fair? 📍 Halfwise finds |
+| 2026-12-15 | 6 | 0.0 | 0 | 0 | 0 | guess | Chennai | Guess before the reveal 👀 Where should these 4 friends in Ch |
 
 ## Where the audience is
 Followers: 32
@@ -80,13 +81,13 @@ Followers: 32
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key check: me: HTTP 404 {"error":"not found"})
+(GoatCounter key works; site 140208)
 Visits in the last 30 days: 1332. Last 7 days: 604 (+23% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-15 | 5 |  |
-| 2026-12-14 | 79 | Toronto (1268), Sydney (1427) |
+| 2026-12-15 | 5 | Chennai (6) |
+| 2026-12-14 | 79 | Toronto (1281), Sydney (1427) |
 | 2026-12-13 | 184 | Metro Vancouver (1693), Sydney (1352) |
 | 2026-12-12 | 37 | Durham & Scarborough (1382), Melbourne (1574) |
 | 2026-12-11 | 61 | New York + New Jersey (1481), Adelaide (1712) |
