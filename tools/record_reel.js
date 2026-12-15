@@ -138,19 +138,19 @@ async function makeCover(page, ctx, file) {
   await page.evaluate(() => {
     const st = document.createElement("style");
     st.textContent = "#hud,.reel-card,.endcard,.reel-brand,.leaflet-tooltip,.leaflet-flood-pane,.vpin,[id^='v3-'],[id^='v2-']{display:none!important}" +
-      ".leaflet-routes-pane path{stroke-width:9px!important;stroke-opacity:1!important}" +
-      ".leaflet-tile-pane{opacity:1!important;filter:sepia(.9) hue-rotate(170deg) saturate(2.2) brightness(1.15) contrast(1.45)}"; // the navy tint of the designed covers
+      ".leaflet-routes-pane path{stroke-width:7px!important;stroke-opacity:1!important}" +
+      ".leaflet-tile-pane{opacity:1!important;filter:sepia(.8) hue-rotate(170deg) saturate(1.5) brightness(.8) contrast(1.7)}"; // the navy tint of the designed covers
     document.head.appendChild(st);
     try { if (result && result.meetLL && typeof showMeetMarker === "function") showMeetMarker(); } catch (e) {}
     try { if (!routeLayers.length && typeof startRoutes === "function") startRoutes(); } catch (e) {}
     const pts = people.map((q) => [q.lat, q.lon]);
     if (result && result.meetLL) pts.push(result.meetLL);
     map.options.zoomSnap = 0.05; // fill the space exactly, not the next whole zoom level down
-    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [120, 880], paddingBottomRight: [120, 600], animate: false });
+    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [110, 840], paddingBottomRight: [110, 580], animate: false });
   });
   await page.waitForTimeout(4000); // routes finish drawing, tiles load
   await page.evaluate(() => document.querySelectorAll(".leaflet-routes-pane path").forEach((el) => {
-    const c = el.getAttribute("stroke"); if (c) el.style.filter = `drop-shadow(0 0 10px ${c}) drop-shadow(0 0 3px ${c})`; // glow in each route's colour
+    const c = el.getAttribute("stroke"); if (c) el.style.filter = `drop-shadow(0 0 7px ${c}) drop-shadow(0 0 2px ${c})`; // glow in each route's colour
   }));
   await page.waitForTimeout(300);
   const bg = (await page.screenshot({ type: "jpeg", quality: 92 })).toString("base64");
