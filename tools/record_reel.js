@@ -139,13 +139,14 @@ async function makeCover(page, ctx, file) {
     const st = document.createElement("style");
     st.textContent = "#hud,.reel-card,.endcard,.reel-brand,.leaflet-tooltip,.leaflet-flood-pane,.vpin,[id^='v3-'],[id^='v2-']{display:none!important}" +
       ".leaflet-routes-pane path{stroke-width:9px!important;stroke-opacity:1!important}" +
-      ".leaflet-tile-pane{filter:sepia(.35) hue-rotate(165deg) saturate(1.6) brightness(.9) contrast(1.1)}"; // the navy tint of the designed covers
+      ".leaflet-tile-pane{opacity:1!important;filter:sepia(.9) hue-rotate(170deg) saturate(2.2) brightness(1.15) contrast(1.45)}"; // the navy tint of the designed covers
     document.head.appendChild(st);
     try { if (result && result.meetLL && typeof showMeetMarker === "function") showMeetMarker(); } catch (e) {}
     try { if (!routeLayers.length && typeof startRoutes === "function") startRoutes(); } catch (e) {}
     const pts = people.map((q) => [q.lat, q.lon]);
     if (result && result.meetLL) pts.push(result.meetLL);
-    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [170, 930], paddingBottomRight: [170, 620], animate: false });
+    map.options.zoomSnap = 0.05; // fill the space exactly, not the next whole zoom level down
+    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [120, 880], paddingBottomRight: [120, 600], animate: false });
   });
   await page.waitForTimeout(4000); // routes finish drawing, tiles load
   await page.evaluate(() => document.querySelectorAll(".leaflet-routes-pane path").forEach((el) => {
@@ -182,7 +183,7 @@ h1 em{display:block;font:italic 400 calc(var(--fs)*1.14)/1.02 'Instrument Serif'
     const h = document.getElementById("h");
     for (let fs = 112; fs >= 64; fs -= 4) { // as big as fits: above the map, no word wider than the page
       h.style.setProperty("--fs", fs + "px");
-      if (h.offsetHeight <= 440 && h.scrollWidth <= h.clientWidth + 1) break;
+      if (h.offsetHeight <= 470 && h.scrollWidth <= h.clientWidth + 1) break;
     }
   });
   await cp.screenshot({ path: file, type: "jpeg", quality: 90 });
