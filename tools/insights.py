@@ -153,11 +153,35 @@ def website(rows):
             out += ["", f"**{title}**", ""] + ([f"- {s.get('name') or '(direct / unknown)'}: {s.get('count', 0)}" for s in st] or ["- none yet"])
         except Exception as ex:  # noqa: BLE001
             out += ["", f"**{title}:** couldn't read ({str(ex)[:160]})"]
+    out += booking_clicks(end)
     try:
         hits = goat("stats/hits", limit=10, **rng).get("hits", [])
         out += ["", "**Top pages**", ""] + [f"- {h.get('path')}: {h.get('count', 0)}" for h in hits]
     except Exception as ex:  # noqa: BLE001
         out += ["", f"**Top pages:** couldn't read ({str(ex)[:160]})"]
+    return out
+
+
+def booking_clicks(end):
+    """Taps on the booking buttons (events book-<partner>), with searches run as the context."""
+    def counts(days, prefix):
+        rng = {"start": (end - dt.timedelta(days=days)).isoformat(), "end": end.isoformat()}
+        hits = goat("stats/hits", limit=100, filter=prefix, **rng).get("hits", [])
+        return {h.get("path", ""): h.get("count", 0) for h in hits if str(h.get("path", "")).startswith(prefix)}
+    try:
+        b7, b30 = counts(7, "book-"), counts(30, "book-")
+        s7, s30 = sum(counts(7, "find-spot-").values()), sum(counts(30, "find-spot-").values())
+    except Exception as ex:  # noqa: BLE001
+        return ["", f"**Booking clicks:** couldn't read ({str(ex)[:160]})"]
+    names = {"book-viator": "Viator", "book-opentable": "OpenTable", "book-quandoo": "Quandoo"}
+    out = ["", "**Booking clicks** (taps on the Book buttons; each partner reports actual bookings and earnings itself)", "",
+           "| | last 7 days | last 30 days |", "|---|---|---|"]
+    for k in sorted(set(b7) | set(b30)):
+        out.append(f"| {names.get(k, k)} | {b7.get(k, 0)} | {b30.get(k, 0)} |")
+    if not (b7 or b30):
+        out.append("| (no taps yet) | 0 | 0 |")
+    out.append(f"| total | {sum(b7.values())} | {sum(b30.values())} |")
+    out.append(f"| searches run (for scale) | {s7} | {s30} |")
     return out
 
 
