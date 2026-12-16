@@ -426,6 +426,22 @@
       "slot": 0,
       "ig_id": "17995815390083224",
       "music": "music-1-lofi-house.mp3"
+    },
+    {
+      "id": "australia-belconnen-tuggeranong-gungahlin-the-fair-middle",
+      "category": "australia",
+      "date": "2026-12-16",
+      "at": "2026-12-16T13:11:14Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18148795606721030",
+      "music": "music-2-pop-build.mp3"
     }
   ]
 }
