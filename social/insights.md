@@ -161,7 +161,13 @@ Visits in the last 30 days: 1433. Last 7 days: 574 (-3% on the week before).
 - Thailand: 7
 - Vietnam: 7
 
-**Booking clicks:** couldn't read (stats/hits: HTTP 400 {"error":"unknown parameter: \"filter\""})
+**Booking clicks** (taps on the Book buttons; each partner reports actual bookings and earnings itself)
+
+| | last 7 days | last 30 days |
+|---|---|---|
+| (no taps yet) | 0 | 0 |
+| total | 0 | 0 |
+| searches run (for scale) | 74 | 189 |
 
 **Top pages**
 
