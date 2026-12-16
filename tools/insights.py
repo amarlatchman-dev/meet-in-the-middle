@@ -166,7 +166,13 @@ def booking_clicks(end):
     """Taps on the booking buttons (events book-<partner>), with searches run as the context."""
     def counts(days, prefix):
         rng = {"start": (end - dt.timedelta(days=days)).isoformat(), "end": end.isoformat()}
-        hits = goat("stats/hits", limit=100, filter=prefix, **rng).get("hits", [])
+        hits, seen = [], []
+        for _ in range(10):  # 100 paths per page; later pages leave out the ones already read
+            page = goat("stats/hits", limit=100, **rng, **({"exclude_paths": ",".join(seen)} if seen else {}))
+            hits += page.get("hits", [])
+            seen += [str(h["path_id"]) for h in page.get("hits", []) if "path_id" in h]
+            if not page.get("more"):
+                break
         return {h.get("path", ""): h.get("count", 0) for h in hits if str(h.get("path", "")).startswith(prefix)}
     try:
         b7, b30 = counts(7, "book-"), counts(30, "book-")
