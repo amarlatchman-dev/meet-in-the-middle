@@ -6,7 +6,7 @@
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
 | classic | 10 | 2656 | 11.5 | 272 | 46 | 7 |
-| guess | 6 | 1617 | 7.0 | 77 | 14 | 2 |
+| guess | 6 | 1618 | 7.0 | 77 | 14 | 2 |
 | chat | 4 | 950 | 6.0 | 21 | 3 | 0 |
 | old | 18 | 506 | 7.4 | 121 | 10 | 6 |
 
@@ -16,7 +16,7 @@
 | ontario | 4 | 3027 | 9.9 | 156 | 22 | 5 |
 | australia | 8 | 2120 | 10.3 | 133 | 25 | 0 |
 | northamerica | 5 | 1477 | 9.2 | 35 | 14 | 4 |
-| india | 4 | 1063 | 6.2 | 70 | 6 | 0 |
+| india | 4 | 1064 | 6.2 | 70 | 6 | 0 |
 | uk | 3 | 841 | 8.4 | 2 | 1 | 0 |
 | newyork | 3 | 605 | 5.9 | 3 | 2 | 0 |
 | ? | 11 | 374 | 7.1 | 92 | 3 | 6 |
@@ -67,8 +67,8 @@
 | 2026-12-13 | 1358 | 10.0 | 0 | 0 | 0 | classic | Sydney | Start a group plan for your Sydney crew 📍 Share one link, ev |
 | 2026-12-14 | 1366 | 10.2 | 9 | 1 | 0 | classic | Toronto | When should everyone leave? 📍 Everyone gets their own leave- |
 | 2026-12-14 | 1437 | 10.6 | 0 | 0 | 0 | classic | Sydney | Bondi, Parramatta, Chatswood: where's fair? 📍 Halfwise finds |
-| 2026-12-15 | 1761 | 11.1 | 10 | 2 | 0 | classic | Houston | Sugar Land to the Heights, without the fight 📍 Everyone gets |
-| 2026-12-15 | 1313 | 5.8 | 45 | 2 | 0 | guess | Chennai | Guess before the reveal 👀 Where should these 4 friends in Ch |
+| 2026-12-15 | 1763 | 11.1 | 10 | 2 | 0 | classic | Houston | Sugar Land to the Heights, without the fight 📍 Everyone gets |
+| 2026-12-15 | 1314 | 5.8 | 45 | 2 | 0 | guess | Chennai | Guess before the reveal 👀 Where should these 4 friends in Ch |
 
 ## Where the audience is
 Followers: 33
@@ -88,7 +88,7 @@ Visits in the last 30 days: 1433. Last 7 days: 574 (-3% on the week before).
 | day | visits | reels posted that day (views) |
 |---|---|---|
 | 2026-12-16 | 1 |  |
-| 2026-12-15 | 105 | Houston (1761), Chennai (1313) |
+| 2026-12-15 | 105 | Houston (1763), Chennai (1314) |
 | 2026-12-14 | 79 | Toronto (1366), Sydney (1437) |
 | 2026-12-13 | 184 | Metro Vancouver (1699), Sydney (1358) |
 | 2026-12-12 | 37 | Durham & Scarborough (1386), Melbourne (1575) |
@@ -160,6 +160,8 @@ Visits in the last 30 days: 1433. Last 7 days: 574 (-3% on the week before).
 - Bangladesh: 7
 - Thailand: 7
 - Vietnam: 7
+
+**Booking clicks:** couldn't read (stats/hits: HTTP 400 {"error":"unknown parameter: \"filter\""})
 
 **Top pages**
 
