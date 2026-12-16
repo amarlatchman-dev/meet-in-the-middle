@@ -855,7 +855,8 @@
       "want": "food",
       "feature": "plan",
       "when": "19:00",
-      "tags": "#melbourne #melbournefood"
+      "tags": "#melbourne #melbournefood",
+      "cover": "social/covers/au-melbourne-plan.jpg"
     },
     {
       "id": "australia-scarborough-armadale-rockingham-who-drives",
@@ -867,7 +868,8 @@
       "want": "food",
       "feature": "compare",
       "when": "18:30",
-      "tags": "#perth #perthlife"
+      "tags": "#perth #perthlife",
+      "cover": "social/covers/au-perth-who-drives.jpg"
     },
     {
       "id": "australia-penrith-cronulla-manly-who-drives",
@@ -879,7 +881,8 @@
       "want": "food",
       "feature": "compare",
       "when": "18:30",
-      "tags": "#sydney #sydneylife"
+      "tags": "#sydney #sydneylife",
+      "cover": "social/covers/au-sydney-who-drives.jpg"
     },
     {
       "id": "australia-ipswich-redcliffe-cleveland-the-fair-middle",
@@ -891,7 +894,8 @@
       "want": "food",
       "feature": "venue",
       "when": "18:30",
-      "tags": "#brisbane #brisbanefood"
+      "tags": "#brisbane #brisbanefood",
+      "cover": "social/covers/au-brisbane-middle.jpg"
     },
     {
       "id": "australia-surfers-coolangatta-nerang-where-do-we-eat",
@@ -903,7 +907,8 @@
       "want": "food",
       "feature": "top5",
       "when": "18:30",
-      "tags": "#goldcoast #goldcoastfood"
+      "tags": "#goldcoast #goldcoastfood",
+      "cover": "social/covers/au-gold-coast.jpg"
     },
     {
       "id": "australia-adelaide-4-mates-1-brunch-spot-0-arguments",
@@ -915,7 +920,8 @@
       "want": "coffee",
       "feature": "venue",
       "when": "10:30",
-      "tags": "#adelaide #adelaidecafe #brunch"
+      "tags": "#adelaide #adelaidecafe #brunch",
+      "cover": "social/covers/au-adelaide-brunch.jpg"
     },
     {
       "id": "australia-sydney-when-should-everyone-leave",
@@ -928,7 +934,8 @@
       "want": "food",
       "feature": "leave",
       "when": "19:00",
-      "tags": "#sydney #sydneytrains"
+      "tags": "#sydney #sydneytrains",
+      "cover": "social/covers/au-sydney-leave.jpg"
     },
     {
       "id": "australia-werribee-dandenong-epping-where-s-fair",
@@ -940,7 +947,8 @@
       "want": "food",
       "feature": "venue",
       "when": "18:30",
-      "tags": "#melbourne"
+      "tags": "#melbourne",
+      "cover": "social/covers/au-melbourne-fair.jpg"
     },
     {
       "id": "australia-northside-vs-southside-where-s-fair",
@@ -952,7 +960,8 @@
       "want": "food",
       "feature": "top5",
       "when": "19:00",
-      "tags": "#brisbane"
+      "tags": "#brisbane",
+      "cover": "social/covers/au-brisbane-north-south.jpg"
     },
     {
       "id": "australia-coffee-halfway-newtown-bondi-balmain-surry-hills",
@@ -964,7 +973,8 @@
       "want": "coffee",
       "feature": "venue",
       "when": "10:30",
-      "tags": "#sydney #sydneycafe #coffee"
+      "tags": "#sydney #sydneycafe #coffee",
+      "cover": "social/covers/au-sydney-coffee.jpg"
     }
   ]
 }
