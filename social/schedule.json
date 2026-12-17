@@ -859,6 +859,18 @@
       "cover": "social/covers/au-melbourne-plan.jpg"
     },
     {
+      "id": "australia-canberra-northside-vs-southside-where-do-we-eat",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Northsiders vs Southsiders: where do we eat?",
+      "people": "Mia@-35.1860,149.1330|Josh@-35.2380,149.0660|Zara@-35.4150,149.0650|Ben@-35.3450,149.0860",
+      "caption": "Gungahlin and Belco vs Tuggers and Woden. The top 5 places ranked by everyone's real drive time.",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "tags": "#canberra #canberralife"
+    },
+    {
       "id": "australia-scarborough-armadale-rockingham-who-drives",
       "category": "australia",
       "city": "Perth",
@@ -885,6 +897,18 @@
       "cover": "social/covers/au-sydney-who-drives.jpg"
     },
     {
+      "id": "australia-canberra-gungahlin-weston-creek-queanbeyan-who-drives",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Gungahlin, Weston Creek, Queanbeyan: who drives?",
+      "people": "Ruby@-35.1860,149.1330|Kai@-35.3350,149.0500|Sophie@-35.3530,149.2320",
+      "caption": "See everyone's drive time side by side, then pick the fairest spot.",
+      "want": "food",
+      "feature": "compare",
+      "when": "18:30",
+      "tags": "#canberra #queanbeyan"
+    },
+    {
       "id": "australia-ipswich-redcliffe-cleveland-the-fair-middle",
       "category": "australia",
       "city": "Brisbane",
@@ -909,6 +933,18 @@
       "when": "18:30",
       "tags": "#goldcoast #goldcoastfood",
       "cover": "social/covers/au-gold-coast.jpg"
+    },
+    {
+      "id": "australia-canberra-coffee-halfway-braddon-kingston-woden-belco",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Coffee halfway: Braddon, Kingston, Woden, Belco",
+      "people": "Lily@-35.2730,149.1340|Ethan@-35.3150,149.1460|Amira@-35.3450,149.0860|Finn@-35.2380,149.0660",
+      "caption": "The fairest café for all four, by real drive time.",
+      "want": "coffee",
+      "feature": "venue",
+      "when": "10:30",
+      "tags": "#canberra #canberracoffee #brunch"
     },
     {
       "id": "australia-adelaide-4-mates-1-brunch-spot-0-arguments",
@@ -938,6 +974,18 @@
       "cover": "social/covers/au-sydney-leave.jpg"
     },
     {
+      "id": "australia-canberra-belco-tuggers-queanbeyan-where-are-we-drinking",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Belco, Tuggers, Queanbeyan: where are we drinking?",
+      "people": "Jack@-35.2380,149.0660|Olivia@-35.4150,149.0650|Dev@-35.3530,149.2320",
+      "caption": "Halfwise finds the bar that's fair for all three.",
+      "want": "drinks",
+      "feature": "venue",
+      "when": "19:30",
+      "tags": "#canberra #canberranightlife"
+    },
+    {
       "id": "australia-werribee-dandenong-epping-where-s-fair",
       "category": "australia",
       "city": "Melbourne",
@@ -964,6 +1012,18 @@
       "cover": "social/covers/au-brisbane-north-south.jpg"
     },
     {
+      "id": "australia-canberra-friday-dinner-when-should-everyone-leave",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Friday dinner: when should everyone leave?",
+      "people": "Chloe@-35.1860,149.1330|Sam@-35.2500,149.1400|Priya@-35.3450,149.0860|Lachie@-35.4150,149.0650",
+      "caption": "Gungahlin, Dickson, Woden and Tuggeranong. Everyone gets their own leave-at time so you all arrive together.",
+      "want": "food",
+      "feature": "leave",
+      "when": "19:00",
+      "tags": "#canberra #canberrafood"
+    },
+    {
       "id": "australia-coffee-halfway-newtown-bondi-balmain-surry-hills",
       "category": "australia",
       "city": "Sydney",
@@ -975,6 +1035,18 @@
       "when": "10:30",
       "tags": "#sydney #sydneycafe #coffee",
       "cover": "social/covers/au-sydney-coffee.jpg"
+    },
+    {
+      "id": "australia-canberra-start-a-group-plan-for-your-canberra-crew",
+      "category": "australia",
+      "city": "Canberra",
+      "hook": "Start a group plan for your Canberra crew",
+      "people": "Hamish@-35.3050,149.0320|Grace@-35.2500,149.1400|Noor@-35.3350,149.0500|Matt@-35.3530,149.2320",
+      "caption": "Molonglo, Dickson, Weston Creek and Queanbeyan. One link, everyone adds where they're coming from, vote, lock it in. No sign-up.",
+      "want": "food",
+      "feature": "plan",
+      "when": "19:00",
+      "tags": "#canberra #canberralife"
     }
   ]
 }
