@@ -1,12 +1,24 @@
 # Reel report, 2026-12-17
 
+## At a glance
+
+- 2026-12-16 Scotland (guess): 1,377 views, 6.8 s watch, 4 shares
+- 2026-12-16 Canberra (classic): 1,887 views, 10.8 s watch, 64 shares
+- 2026-12-15 Houston (classic): 1,798 views, 11.0 s watch, 10 shares
+- 2026-12-15 Chennai (guess): 1,327 views, 5.8 s watch, 45 shares
+- 2026-12-14 Toronto (classic): 1,372 views, 10.2 s watch, 9 shares
+- 2026-12-14 Sydney (classic): 1,440 views, 10.6 s watch, 0 shares
+- Followers: 34
+- Website: Visits in the last 30 days: 1516. Last 7 days: 550 (-17% on the week before).
+- Booking button taps: 0 in 7 days, 0 in 30 days
+
 40 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
 
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 11 | 2590 | 11.4 | 336 | 49 | 8 |
-| guess | 7 | 1585 | 7.0 | 81 | 15 | 2 |
+| classic | 11 | 2591 | 11.4 | 336 | 49 | 8 |
+| guess | 7 | 1586 | 7.0 | 81 | 15 | 2 |
 | chat | 4 | 950 | 6.0 | 21 | 3 | 0 |
 | old | 18 | 506 | 7.4 | 121 | 10 | 6 |
 
@@ -14,10 +26,10 @@
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
 | ontario | 4 | 3030 | 9.9 | 156 | 22 | 5 |
-| australia | 9 | 2093 | 10.4 | 197 | 28 | 1 |
+| australia | 9 | 2095 | 10.4 | 197 | 28 | 1 |
 | northamerica | 5 | 1486 | 9.2 | 35 | 14 | 4 |
 | india | 4 | 1067 | 6.2 | 70 | 6 | 0 |
-| uk | 4 | 974 | 8.0 | 6 | 2 | 0 |
+| uk | 4 | 975 | 8.0 | 6 | 2 | 0 |
 | newyork | 3 | 605 | 5.9 | 3 | 2 | 0 |
 | ? | 11 | 374 | 7.1 | 92 | 3 | 6 |
 
@@ -25,7 +37,7 @@
 - 8118 views, 127 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
 - 5644 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
 - 2114 views, 10 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
-- 1875 views, 64 shares: [Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis](https://www.instagram.com/reel/DhArW8UiKtW/) (classic, australia, 2026-12-16)
+- 1887 views, 64 shares: [Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis](https://www.instagram.com/reel/DhArW8UiKtW/) (classic, australia, 2026-12-16)
 - 1843 views, 6 shares: [Guess before the reveal 👀 Where should these 4 friends in Br](https://www.instagram.com/reel/DgrOGagsyv0/) (guess, australia, 2026-12-08)
 
 ## Every reel
@@ -69,11 +81,11 @@
 | 2026-12-14 | 1440 | 10.6 | 0 | 0 | 0 | classic | Sydney | Bondi, Parramatta, Chatswood: where's fair? 📍 Halfwise finds |
 | 2026-12-15 | 1798 | 11.0 | 10 | 2 | 0 | classic | Houston | Sugar Land to the Heights, without the fight 📍 Everyone gets |
 | 2026-12-15 | 1327 | 5.8 | 45 | 2 | 0 | guess | Chennai | Guess before the reveal 👀 Where should these 4 friends in Ch |
-| 2026-12-16 | 1373 | 6.8 | 4 | 1 | 0 | guess | Scotland | Guess before the reveal 👀 Where should these 4 friends in Sc |
-| 2026-12-16 | 1875 | 10.8 | 64 | 4 | 1 | classic | Canberra | Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis |
+| 2026-12-16 | 1377 | 6.8 | 4 | 1 | 0 | guess | Scotland | Guess before the reveal 👀 Where should these 4 friends in Sc |
+| 2026-12-16 | 1887 | 10.8 | 64 | 4 | 1 | classic | Canberra | Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis |
 
 ## Where the audience is
-Followers: 33
+Followers: 34
 
 **Followers, by country:** no data yet
 
@@ -84,13 +96,13 @@ Followers: 33
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key check: me: HTTP 404 {"error":"not found"})
+(GoatCounter key works; site 140208)
 Visits in the last 30 days: 1516. Last 7 days: 550 (-17% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
 | 2026-12-17 | 6 |  |
-| 2026-12-16 | 78 | Scotland (1373), Canberra (1875) |
+| 2026-12-16 | 78 | Scotland (1377), Canberra (1887) |
 | 2026-12-15 | 105 | Houston (1798), Chennai (1327) |
 | 2026-12-14 | 79 | Toronto (1372), Sydney (1440) |
 | 2026-12-13 | 184 | Metro Vancouver (1704), Sydney (1359) |
