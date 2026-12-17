@@ -474,6 +474,22 @@
       "slot": 0,
       "ig_id": "18142246567654363",
       "music": "music-1-lofi-house.mp3"
+    },
+    {
+      "id": "newyork-coffee-halfway-between-brooklyn-and-the-bronx",
+      "category": "newyork",
+      "date": "2026-12-17",
+      "at": "2026-12-17T23:06:38Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "17995766891862086",
+      "music": "music-2-pop-build.mp3"
     }
   ]
 }
