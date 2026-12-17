@@ -217,6 +217,25 @@ def audience(ig, token):
     return out
 
 
+def glance(rows, key, md):
+    """A short summary for the top of the report: the newest reels and the headline numbers below."""
+    out = ["## At a glance", ""]
+    since = (dt.date.today() - dt.timedelta(days=3)).isoformat()
+    for x in sorted((x for x in rows if x["when"] >= since), key=lambda x: x["when"], reverse=True):
+        out.append(f"- {x['when']} {x['city']} ({x['format']}): {x.get(key, 0) or 0:,.0f} {key}, "
+                   f"{(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} s watch, {x.get('shares', 0) or 0:.0f} shares")
+    pick = lambda start: next((l for l in md if l.startswith(start)), None)
+    fol, vis, book = pick("Followers:"), pick("Visits in the last 30 days"), pick("| total |")
+    if fol:
+        out.append(f"- {fol}")
+    if vis:
+        out.append(f"- Website: {vis}")
+    if book:
+        b = [c.strip() for c in book.strip("|").split("|")]
+        out.append(f"- Booking button taps: {b[1]} in 7 days, {b[2]} in 30 days")
+    return out + [""]
+
+
 def main():
     token = os.environ["META_TOKEN"]
     _, ig = find_accounts(token)
@@ -270,6 +289,7 @@ def main():
             f"{x.get('saved', 0) or 0:.0f} | {x.get('comments', 0) or 0:.0f} | {x['format']} | {x['city']} | {x['title'].replace('|', '/')} |" for x in sorted(rows, key=lambda x: x['when'])]]
     md += ["", "## Where the audience is", *audience(ig, token)]
     md += ["", "## Website (halfwise.app)", *website(rows)]
+    md[2:2] = glance(rows, key, md)
     if ERRORS and not any(x.get(key) for x in rows):
         md += ["", "## Couldn't read the stats", "Meta's answer:", "", "```", ERRORS[-1], "```"]
         try:  # which permissions the token really has (names only, never the token)

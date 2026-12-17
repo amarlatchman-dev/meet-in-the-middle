@@ -1,10 +1,10 @@
-name: Weekly reel report
+name: Reel report
 
 # Views, watch time, shares, saves and comments for the Instagram reels, by format
 # and by city group. Writes social/insights.md and the run's summary page.
 on:
   schedule:
-    - cron: "23 14 * * 1" # Mondays
+    - cron: "23 11 * * *" # daily, so "check analytics" is just reading social/insights.md
   workflow_dispatch:
 
 permissions:

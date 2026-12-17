@@ -119,12 +119,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/s" && cp reel-*.mp4 "$RUNNER_TEMP/s/" && cp reel-*.cover.jpg "$RUNNER_TEMP/s/" 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The branch holds only the newest 10 samples in a single commit (force-pushed), so it never grows.
           for attempt in 1 2 3; do
-            if git fetch -q origin reel-samples 2>/dev/null; then git checkout -q -f -B reel-samples origin/reel-samples
-            else git checkout -q --orphan reel-samples && git rm -rq --cached . >/dev/null 2>&1; fi
-            for f in "$RUNNER_TEMP"/s/*.mp4 "$RUNNER_TEMP"/s/*.jpg; do [ -e "$f" ] || continue; cp "$f" "$name-$(basename "$f")"; git add -f "$name-$(basename "$f")"; done
-            git commit -q -m "Reel sample $name [skip ci]"
-            git push -q origin reel-samples && exit 0
+            rm -rf "$RUNNER_TEMP/keep" && mkdir -p "$RUNNER_TEMP/keep"
+            if git fetch -q origin reel-samples 2>/dev/null; then
+              git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/keep"
+              ls "$RUNNER_TEMP/keep" | grep -o '^sample-[a-z]*-[0-9]*' | sort -t- -k3,3n -u | head -n -9 | while read -r old; do rm -f "$RUNNER_TEMP/keep/$old"-*; done
+            fi
+            for f in "$RUNNER_TEMP"/s/*.mp4 "$RUNNER_TEMP"/s/*.jpg; do [ -e "$f" ] || continue; cp "$f" "$RUNNER_TEMP/keep/$name-$(basename "$f")"; done
+            export GIT_INDEX_FILE="$RUNNER_TEMP/idx" && rm -f "$GIT_INDEX_FILE"
+            (cd "$RUNNER_TEMP/keep" && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add -A -f .)
+            commit=$(git commit-tree "$(git write-tree)" -m "Reel samples (newest 10) [skip ci]")
+            unset GIT_INDEX_FILE
+            git push -q -f origin "$commit:refs/heads/reel-samples" && exit 0
             sleep 3
           done
       - name: Keep the reel
