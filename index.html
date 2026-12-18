@@ -1288,7 +1288,7 @@ const CLASS_KMH = [100, 80, 60, 50, 45, 40, 30, 10, 60, 50, 45, 40, 35, 5];
 function buildLocalGraph(tiles, bbox, mode, transitTiles) {
   const [s, w, n, e] = bbox.map((v) => Math.round(v * 1e6));
   const merged = new Map(), seenSeg = new Set();
-  const lat = [], lon = [], sA = [], sB = [], eF = [], eT = [], eC = [], eL = [];
+  const lat = [], lon = [], sA = [], sB = [], eF = [], eT = [], eC = [], eL = [], busRoads = [];
   for (const D of tiles) {
     const local = new Int32Array(D.N).fill(-1);
     const inB = (i) => D.lat[i] >= s && D.lat[i] <= n && D.lon[i] >= w && D.lon[i] <= e;
@@ -1315,12 +1315,14 @@ function buildLocalGraph(tiles, bbox, mode, transitTiles) {
         seenSeg.add(key);
       }
       sA.push(la); sB.push(lb);
+      if (mode === "transit" && BUS_CLASSES.has(c)) busRoads.push(la, lb, d);
       if (ow >= 0) { eF.push(la); eT.push(lb); eC.push(cost); eL.push(d); }
       if (ow <= 0) { eF.push(lb); eT.push(la); eC.push(cost); eL.push(d); }
     }
   }
   const roadN = lat.length;
   if (mode === "transit" && transitTiles) addTransit(transitTiles, bbox, lat, lon, sA, sB, eF, eT, eC, eL, roadN);
+  if (mode === "transit") addBuses(busRoads, lat, lon, eF, eT, eC, eL);
   const N = lat.length, m = eF.length;
   const off = new Uint32Array(N + 1);
   for (let k = 0; k < m; k++) off[eF[k] + 1]++;
@@ -1339,8 +1341,32 @@ function buildLocalGraph(tiles, bbox, mode, transitTiles) {
     px: new Float32Array(N), py: new Float32Array(N),
   };
 }
+// Buses: most main roads in a city have a bus, so transit mode can ride trunk, primary and
+// secondary roads at a typical city-bus speed (stops included), after an average wait to board.
+// Without this, anyone away from a subway or train line could only walk, and "fair" spots
+// ended up right next to them. Schedule-free estimate, like the rail lines below.
+const BUS_CLASSES = new Set([1, 2, 3]); // trunk, primary, secondary (see tools/build_region.py CLASSES)
+const BUS_MS = 5;      // m/s, about 18 km/h including stops
+const BUS_WAIT = 420;  // s: average wait to board
+function addBuses(busRoads, lat, lon, eF, eT, eC, eL) {
+  const busNode = new Map(); // street node -> its bus-layer copy
+  const B = (r) => {
+    let b = busNode.get(r);
+    if (b === undefined) {
+      b = lat.length; busNode.set(r, b); lat.push(lat[r]); lon.push(lon[r]);
+      eF.push(r); eT.push(b); eC.push(BUS_WAIT); eL.push(0); // board
+      eF.push(b); eT.push(r); eC.push(0); eL.push(0);        // get off
+    }
+    return b;
+  };
+  for (let k = 0; k < busRoads.length; k += 3) {
+    const a = B(busRoads[k]), b = B(busRoads[k + 1]), d = busRoads[k + 2], c = d / BUS_MS;
+    eF.push(a); eT.push(b); eC.push(c); eL.push(d);
+    eF.push(b); eT.push(a); eC.push(c); eL.push(d);
+  }
+}
 // Rapid transit: track segments joined to the walking network at stations,
-// with an average wait to board. Schedule-free estimate; buses not included.
+// with an average wait to board. Schedule-free estimate.
 const T_SPEED = [9, 6.5, 4.5, 15];      // m/s: subway, light rail, streetcar, commuter rail (incl. stops)
 const T_WAIT = [240, 300, 360, 720];    // s: average wait to board
 function addTransit(tiles, bbox, lat, lon, sA, sB, eF, eT, eC, eL, roadN) {
@@ -1749,7 +1775,7 @@ function renderResults() {
     <table><tbody>${rows}</tbody></table>
     ${compareTable(R)}
     <p class="note">Longest trip ${fmtMin(mx)}, total for everyone ${fmtMin(tot)}, gap between longest and shortest ${fmtMin(mx - mn)}.
-    Everyone arrives at ${fmtClock(meetAt)}. Times are estimates for ${info.label} along ${escapeHtml(R.tier)}${R.mode === "drive" ? ", without live traffic" : ""}.${R.mode === "transit" ? " Transit uses subway, LRT, streetcar and rail lines with average waits; buses and timetables aren't included yet." : ""}${R.snapWarn.length ? " " + escapeHtml(R.snapWarn.join("; ")) + "." : ""}</p>`;
+    Everyone arrives at ${fmtClock(meetAt)}. Times are estimates for ${info.label} along ${escapeHtml(R.tier)}${R.mode === "drive" ? ", without live traffic" : ""}.${R.mode === "transit" ? " Transit uses subway, LRT, streetcar and rail lines, plus buses on main roads, with average waits; exact timetables aren't included." : ""}${R.snapWarn.length ? " " + escapeHtml(R.snapWarn.join("; ")) + "." : ""}</p>`;
   box.hidden = false;
   $("copy").addEventListener("click", async (e) => {
     track("copy-spot", "Copied meeting spot");

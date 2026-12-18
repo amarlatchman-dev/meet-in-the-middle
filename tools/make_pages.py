@@ -83,7 +83,7 @@ ABOUT = """<h1>Group plans, solved</h1>
 
 <h2>Where the data comes from</h2>
 <p>Roads, transit lines and places come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, the free map built by volunteers. Halfwise pre-builds the road network for major North American regions so results appear in a second or two. Outside those regions it asks the free OpenStreetMap routing service (OSRM) for travel times.</p>
-<p>Travel times are estimates. Driving times don't include live traffic. Transit estimates use subway, LRT, streetcar and commuter rail lines with average waits; buses and exact timetables aren't included yet.</p>
+<p>Travel times are estimates. Driving times don't include live traffic. Transit estimates use subway, LRT, streetcar and commuter rail lines, plus buses on main roads, with average waits; exact timetables aren't included.</p>
 
 <p><a class="cta" href="./">Find your spot</a></p>
 """
@@ -98,7 +98,7 @@ FAQ_ITEMS = [
     ("How does the invite link work?",
      "Tap Invite friends to share a link that contains the group: names, approximate locations, travel mode and meeting time. A friend opens it, adds their own location, and shares the updated link back to the group. Anyone with the link can see those locations, so only share it with people you trust."),
     ("How accurate are the travel times?",
-     "They're estimates. Driving uses speed limits and road types without live traffic. Transit uses rapid transit lines with average waits; buses and exact timetables aren't included yet. Use the Route links to check a trip in Google Maps before you leave."),
+     "They're estimates. Driving uses speed limits and road types without live traffic. Transit uses rapid transit lines and buses on main roads with average waits; exact timetables aren't included. Use the Route links to check a trip in Google Maps before you leave."),
     ("Which areas are covered?",
      "Major North American metros have a pre-built street map for instant results, including Toronto, Ottawa, Montreal, Vancouver, Calgary, New York, Chicago, Los Angeles, Houston, Dallas and many more. Elsewhere, Halfwise uses the free OpenStreetMap routing service. Transit mode only works inside the pre-built areas."),
     ("Why is a restaurant missing, or its hours wrong?",
