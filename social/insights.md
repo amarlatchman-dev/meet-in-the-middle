@@ -1,24 +1,23 @@
-# Reel report, 2026-12-18
+# Reel report, 2026-12-19
 
 ## At a glance
 
-- 2026-12-18 Toronto (classic): 1,432 views, 10.1 s watch, 0 shares
-- 2026-12-17 New York City (classic): 762 views, 8.2 s watch, 2 shares
-- 2026-12-17 Greater Toronto Area (classic): 1,449 views, 11.6 s watch, 5 shares
-- 2026-12-16 Scotland (guess): 1,425 views, 6.8 s watch, 4 shares
-- 2026-12-16 Canberra (classic): 1,962 views, 10.8 s watch, 69 shares
-- 2026-12-15 Houston (classic): 1,807 views, 11.0 s watch, 10 shares
-- 2026-12-15 Chennai (guess): 1,331 views, 5.8 s watch, 45 shares
+- 2026-12-19 Seattle (classic): 111 views, 4.4 s watch, 0 shares
+- 2026-12-18 Toronto (classic): 2,347 views, 10.5 s watch, 14 shares
+- 2026-12-17 New York City (classic): 765 views, 8.2 s watch, 2 shares
+- 2026-12-17 Greater Toronto Area (classic): 1,452 views, 11.6 s watch, 5 shares
+- 2026-12-16 Scotland (guess): 1,426 views, 6.7 s watch, 4 shares
+- 2026-12-16 Canberra (classic): 1,967 views, 10.8 s watch, 69 shares
 - Followers: 34
-- Website: Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
+- Website: Visits in the last 30 days: 1671. Last 7 days: 607 (-13% on the week before).
 - Booking button taps: 0 in 7 days, 0 in 30 days
 
-43 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
+44 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
 
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 14 | 2304 | 11.1 | 348 | 51 | 9 |
+| classic | 15 | 2220 | 10.7 | 362 | 52 | 9 |
 | guess | 7 | 1594 | 6.9 | 81 | 15 | 2 |
 | chat | 4 | 951 | 6.0 | 21 | 3 | 0 |
 | old | 18 | 506 | 7.4 | 121 | 10 | 6 |
@@ -26,20 +25,20 @@
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| ontario | 6 | 2505 | 10.2 | 161 | 23 | 6 |
-| australia | 9 | 2104 | 10.3 | 202 | 28 | 1 |
-| northamerica | 5 | 1488 | 9.2 | 35 | 14 | 4 |
+| ontario | 6 | 2660 | 10.3 | 175 | 24 | 6 |
+| australia | 9 | 2105 | 10.3 | 202 | 28 | 1 |
+| northamerica | 6 | 1258 | 8.4 | 35 | 14 | 4 |
 | india | 4 | 1068 | 6.2 | 70 | 6 | 0 |
 | uk | 4 | 988 | 8.0 | 6 | 2 | 0 |
-| newyork | 4 | 645 | 6.5 | 5 | 3 | 0 |
+| newyork | 4 | 646 | 6.5 | 5 | 3 | 0 |
 | ? | 11 | 374 | 7.1 | 92 | 3 | 6 |
 
 ## Top 5
-- 8143 views, 127 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
+- 8153 views, 127 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
 - 5644 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
+- 2347 views, 14 shares: [Driving vs the TTC: where do you meet? 📍 Transit mode uses s](https://www.instagram.com/reel/DhGDgpwNt--/) (classic, ontario, 2026-12-18)
 - 2114 views, 10 shares: [LA traffic, solved for the group 📍 Santa Monica, Pasadena, L](https://www.instagram.com/reel/Dgl4sxrB0in/) (classic, northamerica, 2026-12-06)
-- 1962 views, 69 shares: [Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis](https://www.instagram.com/reel/DhArW8UiKtW/) (classic, australia, 2026-12-16)
-- 1844 views, 6 shares: [Guess before the reveal 👀 Where should these 4 friends in Br](https://www.instagram.com/reel/DgrOGagsyv0/) (guess, australia, 2026-12-08)
+- 1967 views, 69 shares: [Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis](https://www.instagram.com/reel/DhArW8UiKtW/) (classic, australia, 2026-12-16)
 
 ## Every reel
 | posted | views | watch (s) | shares | saves | comments | format | city | title |
@@ -66,7 +65,7 @@
 | 2026-12-06 | 2114 | 11.9 | 10 | 6 | 2 | classic | Los Angeles | LA traffic, solved for the group 📍 Santa Monica, Pasadena, L |
 | 2026-12-07 | 212 | 5.2 | 0 | 0 | 0 | chat | Bengaluru | Every group chat, every weekend 😅 |
 | 2026-12-07 | 1732 | 7.2 | 9 | 2 | 0 | guess | Melbourne | Guess before the reveal 👀 Where should these 4 friends in Me |
-| 2026-12-08 | 8143 | 12.8 | 127 | 18 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
+| 2026-12-08 | 8153 | 12.8 | 127 | 18 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
 | 2026-12-08 | 1844 | 7.4 | 6 | 3 | 0 | guess | Brisbane & Gold Coast | Guess before the reveal 👀 Where should these 4 friends in Br |
 | 2026-12-09 | 1635 | 6.9 | 0 | 1 | 0 | guess | Montréal | Guess before the reveal 👀 Where should these 4 friends in Mo |
 | 2026-12-09 | 1309 | 5.1 | 19 | 2 | 0 | chat | Hyderabad | Every group chat, every weekend 😅 |
@@ -82,11 +81,12 @@
 | 2026-12-14 | 1443 | 10.6 | 0 | 0 | 0 | classic | Sydney | Bondi, Parramatta, Chatswood: where's fair? 📍 Halfwise finds |
 | 2026-12-15 | 1807 | 11.0 | 10 | 2 | 0 | classic | Houston | Sugar Land to the Heights, without the fight 📍 Everyone gets |
 | 2026-12-15 | 1331 | 5.8 | 45 | 2 | 0 | guess | Chennai | Guess before the reveal 👀 Where should these 4 friends in Ch |
-| 2026-12-16 | 1425 | 6.8 | 4 | 1 | 0 | guess | Scotland | Guess before the reveal 👀 Where should these 4 friends in Sc |
-| 2026-12-16 | 1962 | 10.8 | 69 | 4 | 1 | classic | Canberra | Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis |
-| 2026-12-17 | 762 | 8.2 | 2 | 1 | 0 | classic | New York City | Coffee halfway between Brooklyn and the Bronx 📍 Two friends, |
-| 2026-12-17 | 1449 | 11.6 | 5 | 0 | 1 | classic | Greater Toronto Area | Why the 'middle' isn't always fair 📍 Fairest, Balanced or Le |
-| 2026-12-18 | 1432 | 10.1 | 0 | 1 | 0 | classic | Toronto | Driving vs the TTC: where do you meet? 📍 Transit mode uses s |
+| 2026-12-16 | 1426 | 6.7 | 4 | 1 | 0 | guess | Scotland | Guess before the reveal 👀 Where should these 4 friends in Sc |
+| 2026-12-16 | 1967 | 10.8 | 69 | 4 | 1 | classic | Canberra | Belconnen, Tuggeranong, Gungahlin: the fair middle 📍 Halfwis |
+| 2026-12-17 | 765 | 8.2 | 2 | 1 | 0 | classic | New York City | Coffee halfway between Brooklyn and the Bronx 📍 Two friends, |
+| 2026-12-17 | 1452 | 11.6 | 5 | 0 | 1 | classic | Greater Toronto Area | Why the 'middle' isn't always fair 📍 Fairest, Balanced or Le |
+| 2026-12-18 | 2347 | 10.5 | 14 | 2 | 0 | classic | Toronto | Driving vs the TTC: where do you meet? 📍 Transit mode uses s |
+| 2026-12-19 | 111 | 4.4 | 0 | 0 | 0 | classic | Seattle | Capitol Hill vs Bellevue: coffee halfway 📍 Halfwise finds th |
 
 ## Where the audience is
 Followers: 34
@@ -100,14 +100,15 @@ Followers: 34
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key check: me: HTTP 404 {"error":"not found"})
-Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
+(GoatCounter key works; site 140208)
+Visits in the last 30 days: 1671. Last 7 days: 607 (-13% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-18 | 72 | Toronto (1432) |
-| 2026-12-17 | 51 | New York City (762), Greater Toronto Area (1449) |
-| 2026-12-16 | 78 | Scotland (1425), Canberra (1962) |
+| 2026-12-19 | 9 | Seattle (111) |
+| 2026-12-18 | 101 | Toronto (2347) |
+| 2026-12-17 | 51 | New York City (765), Greater Toronto Area (1452) |
+| 2026-12-16 | 78 | Scotland (1426), Canberra (1967) |
 | 2026-12-15 | 105 | Houston (1807), Chennai (1331) |
 | 2026-12-14 | 79 | Toronto (1375), Sydney (1443) |
 | 2026-12-13 | 184 | Metro Vancouver (1707), Sydney (1361) |
@@ -115,7 +116,7 @@ Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
 | 2026-12-11 | 61 | New York + New Jersey (1483), Adelaide (1715) |
 | 2026-12-10 | 107 | Greater Manchester (893), Perth (5644) |
 | 2026-12-09 | 131 | Montréal (1635), Hyderabad (1309) |
-| 2026-12-08 | 227 | Hamilton & Burlington (8143), Brisbane & Gold Coast (1844) |
+| 2026-12-08 | 227 | Hamilton & Burlington (8153), Brisbane & Gold Coast (1844) |
 | 2026-12-07 | 82 | Bengaluru (212), Melbourne (1732) |
 | 2026-12-06 | 52 | London (1476), Los Angeles (2114) |
 | 2026-12-05 | 39 | New York City (169) |
@@ -125,13 +126,13 @@ Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
 | 2026-12-01 | 44 |  |
 | 2026-11-30 | 43 | the west GTA (165) |
 | 2026-11-29 | 0 | Toronto (166) |
-| 2026-11-28 | 12 | Durham Region (169) |
 
 **Where visitors came from, by day** (UTC days; "ig" and l.instagram.com both count as Instagram)
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Fri Dec 18 | 73 | 12 | 0 | 0 | 8 | 93 | 78% |
+| Sat Dec 19 | 10 | 8 | 0 | 0 | 6 | 24 | 42% |
+| Fri Dec 18 | 84 | 12 | 0 | 0 | 11 | 107 | 79% |
 | Thu Dec 17 | 26 | 0 | 0 | 0 | 5 | 31 | 84% |
 | Wed Dec 16 | 66 | 9 | 1 | 3 | 7 | 86 | 77% |
 | Tue Dec 15 | 74 | 32 | 0 | 4 | 23 | 133 | 56% |
@@ -144,13 +145,12 @@ Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
 | Tue Dec 8 | 146 | 36 | 0 | 11 | 36 | 229 | 64% |
 | Mon Dec 7 | 46 | 15 | 0 | 0 | 5 | 66 | 70% |
 | Sun Dec 6 | 40 | 0 | 0 | 0 | 13 | 53 | 75% |
-| Sat Dec 5 | 32 | 0 | 0 | 0 | 17 | 49 | 65% |
 
 **Where visitors came from, by week** (Monday to Sunday)
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Dec 14–Dec 18 (so far) | 263 | 60 | 1 | 7 | 63 | 394 | 67% |
+| Dec 14–Dec 19 (so far) | 284 | 68 | 1 | 7 | 72 | 432 | 66% |
 | Dec 7–Dec 13 | 526 | 78 | 1 | 16 | 184 | 805 | 65% |
 | Nov 30–Dec 6 | 126 | 2 | 1 | 0 | 130 | 259 | 49% |
 | Nov 23–Nov 29 | 16 | 0 | 5 | 0 | 33 | 54 | 30% |
@@ -159,19 +159,20 @@ Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
 
 **Where visitors came from (last 30 days, top 10)**
 
-- l.instagram.com: 727
-- (direct / unknown): 450
-- ig: 248
-- Google: 140
+- l.instagram.com: 734
+- (direct / unknown): 459
+- ig: 254
+- Google: 148
 - api.halfwise.app: 23
+- instagram.com: 8
 - www.facebook.com: 8
 
 **Countries**
 
-- Canada: 642
+- Canada: 663
 - Australia: 450
-- United States: 204
-- India: 129
+- United States: 213
+- India: 137
 - United Kingdom: 113
 - Hong Kong: 14
 - Spain: 13
@@ -185,17 +186,17 @@ Visits in the last 30 days: 1633. Last 7 days: 606 (-13% on the week before).
 |---|---|---|
 | (no taps yet) | 0 | 0 |
 | total | 0 | 0 |
-| searches run (for scale) | 86 | 222 |
+| searches run (for scale) | 85 | 227 |
 
 **Top pages**
 
-- /: 414
-- add-person: 195
-- find-spot-drive: 155
+- /: 423
+- add-person: 200
+- find-spot-drive: 158
 - tour-done: 97
-- group-size-2: 81
-- tour-skip: 78
+- group-size-2: 83
+- tour-skip: 81
 - use-my-location: 67
-- tab-results: 63
-- find-spot-transit: 59
-- group-size-3: 57
+- tab-results: 65
+- find-spot-transit: 61
+- group-size-3: 59
