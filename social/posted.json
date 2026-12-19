@@ -521,6 +521,21 @@
       "format": "classic",
       "ig_id": "18136975477684017",
       "music": "music-1-lofi-house.mp3"
+    },
+    {
+      "id": "northamerica-capitol-hill-vs-bellevue-coffee-halfway",
+      "category": "northamerica",
+      "date": "2026-12-19",
+      "at": "2026-12-19T15:14:22Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "18175482868427253",
+      "music": "music-2-pop-build.mp3"
     }
   ]
 }
