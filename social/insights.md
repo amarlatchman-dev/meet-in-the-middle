@@ -2,7 +2,7 @@
 
 ## At a glance
 
-- 2026-12-19 Seattle (classic): 111 views, 4.4 s watch, 0 shares
+- 2026-12-19 Seattle (classic): 113 views, 4.4 s watch, 0 shares
 - 2026-12-18 Toronto (classic): 2,347 views, 10.5 s watch, 14 shares
 - 2026-12-17 New York City (classic): 765 views, 8.2 s watch, 2 shares
 - 2026-12-17 Greater Toronto Area (classic): 1,452 views, 11.6 s watch, 5 shares
@@ -17,7 +17,7 @@
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 15 | 2220 | 10.7 | 362 | 52 | 9 |
+| classic | 15 | 2221 | 10.7 | 362 | 52 | 9 |
 | guess | 7 | 1594 | 6.9 | 81 | 15 | 2 |
 | chat | 4 | 951 | 6.0 | 21 | 3 | 0 |
 | old | 18 | 506 | 7.4 | 121 | 10 | 6 |
@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|---|
 | ontario | 6 | 2660 | 10.3 | 175 | 24 | 6 |
 | australia | 9 | 2105 | 10.3 | 202 | 28 | 1 |
-| northamerica | 6 | 1258 | 8.4 | 35 | 14 | 4 |
+| northamerica | 6 | 1259 | 8.4 | 35 | 14 | 4 |
 | india | 4 | 1068 | 6.2 | 70 | 6 | 0 |
 | uk | 4 | 988 | 8.0 | 6 | 2 | 0 |
 | newyork | 4 | 646 | 6.5 | 5 | 3 | 0 |
@@ -86,7 +86,7 @@
 | 2026-12-17 | 765 | 8.2 | 2 | 1 | 0 | classic | New York City | Coffee halfway between Brooklyn and the Bronx 📍 Two friends, |
 | 2026-12-17 | 1452 | 11.6 | 5 | 0 | 1 | classic | Greater Toronto Area | Why the 'middle' isn't always fair 📍 Fairest, Balanced or Le |
 | 2026-12-18 | 2347 | 10.5 | 14 | 2 | 0 | classic | Toronto | Driving vs the TTC: where do you meet? 📍 Transit mode uses s |
-| 2026-12-19 | 111 | 4.4 | 0 | 0 | 0 | classic | Seattle | Capitol Hill vs Bellevue: coffee halfway 📍 Halfwise finds th |
+| 2026-12-19 | 113 | 4.4 | 0 | 0 | 0 | classic | Seattle | Capitol Hill vs Bellevue: coffee halfway 📍 Halfwise finds th |
 
 ## Where the audience is
 Followers: 34
@@ -105,7 +105,7 @@ Visits in the last 30 days: 1671. Last 7 days: 607 (-13% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-19 | 9 | Seattle (111) |
+| 2026-12-19 | 9 | Seattle (113) |
 | 2026-12-18 | 101 | Toronto (2347) |
 | 2026-12-17 | 51 | New York City (765), Greater Toronto Area (1452) |
 | 2026-12-16 | 78 | Scotland (1426), Canberra (1967) |
