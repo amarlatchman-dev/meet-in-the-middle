@@ -568,6 +568,21 @@
       "slot": 2,
       "ig_id": "18140244949669496",
       "music": "music-1-lofi-house.mp3"
+    },
+    {
+      "id": "australia-melbourne-plan-your-next-hangout-in-30-seconds",
+      "category": "australia",
+      "date": "2026-12-20",
+      "at": "2026-12-20T23:11:38Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "17974079418198678",
+      "music": "music-2-pop-build.mp3"
     }
   ]
 }
