@@ -868,7 +868,8 @@
       "want": "food",
       "feature": "top5",
       "when": "19:00",
-      "tags": "#canberra #canberralife"
+      "tags": "#canberra #canberralife",
+      "cover": "social/covers/cbr-northside-southside.jpg"
     },
     {
       "id": "australia-scarborough-armadale-rockingham-who-drives",
@@ -906,7 +907,8 @@
       "want": "food",
       "feature": "compare",
       "when": "18:30",
-      "tags": "#canberra #queanbeyan"
+      "tags": "#canberra #queanbeyan",
+      "cover": "social/covers/cbr-who-drives.jpg"
     },
     {
       "id": "australia-ipswich-redcliffe-cleveland-the-fair-middle",
@@ -944,7 +946,8 @@
       "want": "coffee",
       "feature": "venue",
       "when": "10:30",
-      "tags": "#canberra #canberracoffee #brunch"
+      "tags": "#canberra #canberracoffee #brunch",
+      "cover": "social/covers/cbr-coffee.jpg"
     },
     {
       "id": "australia-adelaide-4-mates-1-brunch-spot-0-arguments",
@@ -983,7 +986,8 @@
       "want": "drinks",
       "feature": "venue",
       "when": "19:30",
-      "tags": "#canberra #canberranightlife"
+      "tags": "#canberra #canberranightlife",
+      "cover": "social/covers/cbr-drinks.jpg"
     },
     {
       "id": "australia-werribee-dandenong-epping-where-s-fair",
@@ -1021,7 +1025,8 @@
       "want": "food",
       "feature": "leave",
       "when": "19:00",
-      "tags": "#canberra #canberrafood"
+      "tags": "#canberra #canberrafood",
+      "cover": "social/covers/cbr-leave.jpg"
     },
     {
       "id": "australia-coffee-halfway-newtown-bondi-balmain-surry-hills",
@@ -1046,7 +1051,8 @@
       "want": "food",
       "feature": "plan",
       "when": "19:00",
-      "tags": "#canberra #canberralife"
+      "tags": "#canberra #canberralife",
+      "cover": "social/covers/cbr-group-plan.jpg"
     }
   ]
 }
