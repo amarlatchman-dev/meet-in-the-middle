@@ -583,6 +583,22 @@
       "slot": 0,
       "ig_id": "17974079418198678",
       "music": "music-2-pop-build.mp3"
+    },
+    {
+      "id": "hangout-spots-that-cost-0",
+      "category": "ontario",
+      "date": "2026-12-21",
+      "at": "2026-12-21T17:13:46Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "17880935364580539",
+      "music": "music-3-chillhop.mp3"
     }
   ]
 }
