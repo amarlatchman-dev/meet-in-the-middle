@@ -3,13 +3,13 @@
 ## At a glance
 
 - 2026-12-22 Washington, DC (guess): 1,376 views, 7.0 s watch, 11 shares
-- 2026-12-21 Greater Toronto Area (classic): 1,366 views, 9.0 s watch, 2 shares
+- 2026-12-21 Greater Toronto Area (classic): 1,367 views, 8.9 s watch, 2 shares
 - 2026-12-20 Melbourne (classic): 1,485 views, 10.1 s watch, 1 shares
 - 2026-12-20 Boston (guess): 1,337 views, 6.7 s watch, 0 shares
 - 2026-12-19 Toronto (classic): 1,661 views, 8.6 s watch, 20 shares
 - 2026-12-19 Seattle (classic): 649 views, 6.9 s watch, 0 shares
 - Followers: 34
-- Website: Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
+- Website: Visits in the last 30 days: 1745. Last 7 days: 409 (-42% on the week before).
 - Booking button taps: 0 in 7 days, 0 in 30 days
 
 49 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
@@ -90,7 +90,7 @@
 | 2026-12-19 | 649 | 6.9 | 0 | 0 | 0 | classic | Seattle | Capitol Hill vs Bellevue: coffee halfway 📍 Halfwise finds th |
 | 2026-12-20 | 1485 | 10.1 | 1 | 1 | 0 | classic | Melbourne | Plan your next hangout in 30 seconds 📍 Richmond, Footscray,  |
 | 2026-12-20 | 1337 | 6.7 | 0 | 0 | 0 | guess | Boston | Guess before the reveal 👀 Where should these 4 friends in Bo |
-| 2026-12-21 | 1366 | 9.0 | 2 | 2 | 0 | classic | Greater Toronto Area | Hangout spots that cost $0 📍 Parks, libraries, malls and mor |
+| 2026-12-21 | 1367 | 8.9 | 2 | 2 | 0 | classic | Greater Toronto Area | Hangout spots that cost $0 📍 Parks, libraries, malls and mor |
 | 2026-12-22 | 1376 | 7.0 | 11 | 1 | 0 | guess | Washington, DC | Guess before the reveal 👀 Where should these 4 friends in Wa |
 
 ## Where the audience is
@@ -106,12 +106,12 @@ Followers: 34
 
 ## Website (halfwise.app)
 (GoatCounter key works; site 140208)
-Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
+Visits in the last 30 days: 1745. Last 7 days: 409 (-42% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-22 | 2 | Washington, DC (1376) |
-| 2026-12-21 | 27 | Greater Toronto Area (1366) |
+| 2026-12-22 | 9 | Washington, DC (1376) |
+| 2026-12-21 | 27 | Greater Toronto Area (1367) |
 | 2026-12-20 | 95 | Melbourne (1485), Boston (1337) |
 | 2026-12-19 | 48 | Toronto (1661), Seattle (649) |
 | 2026-12-18 | 101 | Toronto (2375) |
@@ -136,7 +136,7 @@ Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Tue Dec 22 | 13 | 2 | 0 | 1 | 0 | 16 | 81% |
+| Tue Dec 22 | 13 | 9 | 0 | 1 | 0 | 23 | 57% |
 | Mon Dec 21 | 45 | 6 | 0 | 1 | 21 | 73 | 62% |
 | Sun Dec 20 | 26 | 0 | 0 | 6 | 5 | 37 | 70% |
 | Sat Dec 19 | 25 | 14 | 1 | 0 | 21 | 61 | 41% |
@@ -155,7 +155,7 @@ Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Dec 21–Dec 22 (so far) | 58 | 8 | 0 | 2 | 21 | 89 | 65% |
+| Dec 21–Dec 22 (so far) | 58 | 15 | 0 | 2 | 21 | 96 | 60% |
 | Dec 14–Dec 20 | 325 | 74 | 2 | 13 | 92 | 506 | 64% |
 | Dec 7–Dec 13 | 526 | 78 | 1 | 16 | 184 | 805 | 65% |
 | Nov 30–Dec 6 | 126 | 2 | 1 | 0 | 130 | 259 | 49% |
@@ -167,7 +167,7 @@ Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
 - l.instagram.com: 779
 - (direct / unknown): 460
 - ig: 264
-- Google: 162
+- Google: 169
 - api.halfwise.app: 31
 - www.facebook.com: 9
 - instagram.com: 8
@@ -191,17 +191,17 @@ Visits in the last 30 days: 1738. Last 7 days: 402 (-43% on the week before).
 |---|---|---|
 | (no taps yet) | 0 | 0 |
 | total | 0 | 0 |
-| searches run (for scale) | 57 | 230 |
+| searches run (for scale) | 60 | 233 |
 
 **Top pages**
 
-- /: 422
-- add-person: 208
-- find-spot-drive: 163
+- /: 423
+- add-person: 209
+- find-spot-drive: 164
 - tour-done: 103
-- tour-skip: 92
-- group-size-2: 78
+- tour-skip: 93
+- group-size-2: 79
 - tab-results: 71
 - use-my-location: 65
 - group-size-3: 62
-- find-spot-transit: 59
+- find-spot-transit: 60
