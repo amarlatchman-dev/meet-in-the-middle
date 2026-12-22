@@ -20,7 +20,7 @@ Start a new chat for each topic; this file carries the context so a long chat is
 
 ## Reels: how posting works
 - Cloudflare cron dispatches `daily-social.yml` hourly at :07; GitHub's own backup cron runs at :37. The run exits in ~20 s unless a post is due (2 a day, 9 am to 10 pm in the category's timezone).
-- Format rotation: `formats` = classic, classic, guess. Classic reels get about twice the views and watch time of guess and chat.
+- Format rotation: `formats` = classic, classic, guess. Voiceover test: `"voiceover": "alternate"` puts the voice on every other post until `voice_test_until` (2027-01-05); each post logs `"voice"` and the report has a "Voice test" table. Classic reels get about twice the views and watch time of guess and chat.
 - Order: never-posted entries first, in list order, per category; `min_gap_posts` spaces categories (9999 = dropped: India, world). `"paused": true` skips an entry.
 - New entry fields: `id` (category-slug), `category`, `city`, `hook`, `people` (`Name@lat,lon|...`), `caption`, `want` (food/coffee/drinks/any/...), `feature` (venue/top5/compare/leave/plan/...), `when`, `tags`, optional `mode`, `cover`. Keep every person inside a pre-built region (`tools/regions.json` clip) so places load offline.
 - A reel that ends with no venue fails on purpose; the run retries and then moves on to the next entry.

@@ -262,12 +262,15 @@ def main():
         r = match(m)
         rows.append({**insights(m["id"], token), "when": m["timestamp"][:10], "link": m.get("permalink", ""),
                      "format": r.get("format", "old"), "category": r.get("category", "?"), "city": city_of.get(r.get("id"), "?"),
+                     **({"voice": f"{r.get('format', 'old')}, voice {'on' if r['voice'] else 'off'}"} if "voice" in r else {}),
                      "title": (m.get("caption") or "").split("\n")[0][:60]})
     key = "views" if any("views" in x for x in rows) else "reach"
 
     def table(group):
         agg = defaultdict(lambda: defaultdict(float))
         for x in rows:
+            if group not in x:
+                continue
             a = agg[x[group]]
             a["posts"] += 1
             for k in (key, "shares", "saved", "comments", "total_interactions", "ig_reels_avg_watch_time"):
@@ -283,6 +286,8 @@ def main():
     md = [f"# Reel report, {dt.date.today().isoformat()}", "",
           f"{len(rows)} reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.", "",
           "## By format", table("format"), "", "## By city group", table("category"), "",
+          *(["## Voice test (alternating posts, from Dec 22)", "Newest reels are still gathering views; compare once each side has 5+ posts a few days old.",
+             table("voice"), ""] if any("voice" in x for x in rows) else []),
           "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top], "",
           "## Every reel", f"| posted | {key} | watch (s) | shares | saves | comments | format | city | title |", "|---|---|---|---|---|---|---|---|---|",
           *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "

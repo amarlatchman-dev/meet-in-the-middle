@@ -272,10 +272,27 @@ SFX = ROOT / "social" / "sfx"
 TRACK_DROPS = {"music-2-pop-build.mp3": 10.0}
 VOICE = ROOT / "social" / "voice"
 # Spoken hook at the start of the reel (Dot's Canadian reads), picked by format. Off unless
-# schedule.json "voiceover" is true or a manual run sets VOICEOVER=1.
+# schedule.json "voiceover" is true, false or "alternate" (A/B test, see voice_wanted), or a manual run sets VOICEOVER=1.
 VOICE_HOOKS = {"fair": "hook-1.wav", "unfair": "hook-2.wav", "chat": "hook-3.wav", "guess": "hook-4.wav", "classic": "hook-5.wav"}
 VOICE_AT = 0.3  # seconds into the reel
 SFX_FILES = {"reveal": ("reveal.wav", -6, 0.4), "lock": ("locked-in.wav", -6, 0.0), "pop": ("pop.wav", -9, 0.0)}
+
+
+VOICE_TEST = False
+
+
+def voice_wanted(sched, log):
+    """schedule.json "voiceover": true/false, or "alternate" for an A/B test until "voice_test_until"
+    (every other post gets the voice; each post's choice is logged as "voice" so the report can compare)."""
+    global VOICE_TEST
+    v = sched.get("voiceover")
+    if v != "alternate":
+        return bool(v)
+    if dt.date.today().isoformat() > sched.get("voice_test_until", "9999"):
+        return True  # test over: back to voice on until schedule.json says otherwise
+    VOICE_TEST = True
+    tested = [r for r in log.get("posted", []) if "voice" in r]
+    return not tested or not tested[-1]["voice"]
 
 
 def add_music(video, n, voice=None):
@@ -521,8 +538,8 @@ def main():
         break
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
-    voice = None
-    if sched.get("voiceover") or os.environ.get("VOICEOVER") == "1":
+    voice, voice_on = None, voice_wanted(sched, log)
+    if voice_on or os.environ.get("VOICEOVER") == "1":
         voice = VOICE / VOICE_HOOKS.get(fmt, "hook-1.wav")
         voice = voice if voice.exists() else None
     music = add_music(video, len(log.get("posted", [])), voice)
@@ -598,7 +615,7 @@ def main():
             except Exception as ex:
                 print(f"::warning::Facebook story: {ex}")
     if any(p in done for p in ("instagram", "facebook")):  # log it even if one platform failed, so it isn't posted again tomorrow
-        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, "format": fmt, **({"slot": ROT_SLOT} if ROT_SLOT is not None else {}), **({"ig_id": ig_id} if ig_id else {}), **({"music": music} if music else {})})
+        log.setdefault("posted", []).append({"id": e["id"], "category": post_category(sched, e), "date": today, "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "platforms": done, "format": fmt, **({"slot": ROT_SLOT} if ROT_SLOT is not None else {}), **({"ig_id": ig_id} if ig_id else {}), **({"music": music} if music else {}), **({"voice": bool(voice)} if VOICE_TEST else {})})
         LOG.write_text(json.dumps(log, indent=2) + "\n")
         print(f"Logged {e['id']} as posted on {today}")
     for f in failures:
