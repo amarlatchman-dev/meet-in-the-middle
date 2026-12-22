@@ -599,6 +599,22 @@
       "slot": 1,
       "ig_id": "17880935364580539",
       "music": "music-3-chillhop.mp3"
+    },
+    {
+      "id": "northamerica-dc-maryland-virginia-the-fair-middle",
+      "category": "northamerica",
+      "date": "2026-12-21",
+      "at": "2026-12-22T00:12:31Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "guess",
+      "slot": 2,
+      "ig_id": "17958824742319194",
+      "music": "music-1-lofi-house.mp3"
     }
   ]
 }
