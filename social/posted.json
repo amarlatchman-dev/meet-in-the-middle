@@ -632,6 +632,23 @@
       "ig_id": "18151013941594496",
       "music": "music-2-pop-build.mp3",
       "voice": true
+    },
+    {
+      "id": "australia-canberra-northside-vs-southside-where-do-we-eat",
+      "category": "australia",
+      "date": "2026-12-22",
+      "at": "2026-12-23T01:11:08Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18121792757042909",
+      "music": "music-3-chillhop.mp3",
+      "voice": false
     }
   ]
 }
