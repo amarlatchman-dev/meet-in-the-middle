@@ -666,6 +666,23 @@
       "ig_id": "17920559187471835",
       "music": "music-1-lofi-house.mp3",
       "voice": true
+    },
+    {
+      "id": "newyork-free-things-to-do-fair-for-the-whole-group",
+      "category": "newyork",
+      "date": "2026-12-23",
+      "at": "2026-12-24T02:15:17Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "17925569037524863",
+      "music": "music-2-pop-build.mp3",
+      "voice": false
     }
   ]
 }
