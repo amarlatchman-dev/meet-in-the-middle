@@ -683,6 +683,23 @@
       "ig_id": "17925569037524863",
       "music": "music-2-pop-build.mp3",
       "voice": false
+    },
+    {
+      "id": "northamerica-calgary-crew-one-fair-spot",
+      "category": "northamerica",
+      "date": "2026-12-24",
+      "at": "2026-12-24T20:12:51Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "17888945931526683",
+      "music": "music-3-chillhop.mp3",
+      "voice": true
     }
   ]
 }
