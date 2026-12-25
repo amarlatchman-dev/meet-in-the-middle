@@ -700,6 +700,23 @@
       "ig_id": "17888945931526683",
       "music": "music-3-chillhop.mp3",
       "voice": true
+    },
+    {
+      "id": "escape-room-night-fair-for-everyone",
+      "category": "ontario",
+      "date": "2026-12-24",
+      "at": "2026-12-25T03:15:47Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "guess",
+      "slot": 2,
+      "ig_id": "18136215709890313",
+      "music": "music-1-lofi-house.mp3",
+      "voice": false
     }
   ]
 }
