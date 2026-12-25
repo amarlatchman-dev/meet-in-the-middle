@@ -717,6 +717,23 @@
       "ig_id": "18136215709890313",
       "music": "music-1-lofi-house.mp3",
       "voice": false
+    },
+    {
+      "id": "northamerica-loop-evanston-oak-park-where-s-fair",
+      "category": "northamerica",
+      "date": "2026-12-25",
+      "at": "2026-12-25T21:13:35Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "18115146626245154",
+      "music": "music-2-pop-build.mp3",
+      "voice": true
     }
   ]
 }
