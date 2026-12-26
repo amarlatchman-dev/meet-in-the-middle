@@ -48,7 +48,7 @@ It covers reels by format and city group, every reel, followers, website visits 
 - After Dec 29, covers are automatic.
 
 ## Money
-Booking buttons in `index.html` (`PARTNERS`): Viator is on (PID P00337834, attractions only). OpenTable is waiting on Partnerize approval; fill in `PARTNERS.opentable` when it's approved. Taps are counted as `book-<partner>` events.
+Booking buttons in `index.html` (`PARTNERS`): Viator is on (PID P00337834, attractions only). OpenTable is waiting on Partnerize approval; fill in `PARTNERS.opentable` when it's approved. The Partnerize profile lists the United States only (Dec 26), so set `countries: ["US"]` unless the approval covers more. Taps are counted as `book-<partner>` events.
 Declined Dec 26, 2026 (site too small): Impact publisher account (so Quandoo too) and the Ticketmaster affiliate program. Reapply when traffic is well above ~10k visits a month. Ticketmaster developer key (for an events tab, no commission) was pending review; setup prompt in `docs/ticketmaster-setup.md`.
 
 ## Rules
