@@ -186,6 +186,10 @@ def engagement_section():
             if not page.get("more"):
                 break
         rows = defaultdict(lambda: defaultdict(int))
+        pages = {h.get("path"): h.get("count", 0) for h in hits if not h.get("event")}
+        evs = sum(h.get("count", 0) for h in hits if h.get("event"))
+        out += [f"*{label}*: page views {sum(pages.values())} (" + ", ".join(f"{k} {v}" for k, v in sorted(pages.items(), key=lambda kv: -kv[1])[:6]) +
+                f"); in-app events {evs}. GoatCounter's \"visits\" totals above count both."]
         for h in hits:
             path = str(h.get("path", ""))
             if path == "/" or path.startswith("/?") or path == "/index.html":
