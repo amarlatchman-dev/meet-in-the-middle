@@ -134,7 +134,7 @@ def website(rows):
         week = sum(v for d, v in days.items() if d > (end - dt.timedelta(days=8)).isoformat())
         prev = sum(v for d, v in days.items() if (end - dt.timedelta(days=15)).isoformat() < d <= (end - dt.timedelta(days=8)).isoformat())
         change = f" ({'+' if week >= prev else ''}{(week - prev) / prev * 100:.0f}% on the week before)" if prev else ""
-        out += [f"Visits in the last 30 days: {tot.get('total', sum(days.values()))}. Last 7 days: {week}{change}.", "",
+        out += [f"Visits plus in-app events (GoatCounter counts both) in the last 30 days: {tot.get('total', sum(days.values()))}. Last 7 days: {week}{change}.", "",
                 "| day | visits | reels posted that day (views) |", "|---|---|---|"]
         reels = defaultdict(list)
         for x in rows:
@@ -278,10 +278,14 @@ def glance(rows, key, md):
         out.append(f"- {x['when']} {x['city']} ({x['format']}): {x.get(key, 0) or 0:,.0f} {key}, "
                    f"{(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} s watch, {x.get('shares', 0) or 0:.0f} shares")
     pick = lambda start: next((l for l in md if l.startswith(start)), None)
-    fol, vis, book = pick("Followers:"), pick("Visits in the last 30 days"), pick("| total |")
+    fol, vis, book = pick("Followers:"), pick("Visits plus in-app events"), pick("| total |")
     if fol:
         out.append(f"- {fol}")
-    if vis:
+    pv = pick("*Last 7 days*: page views")
+    if pv:
+        out.append("- Website (people who opened it, last 7 days): " + pv.split("page views ")[1].split(" ")[0] +
+                   "; in-app actions: " + pv.split("in-app events ")[1].split(".")[0])
+    elif vis:
         out.append(f"- Website: {vis}")
     if book:
         b = [c.strip() for c in book.strip("|").split("|")]
