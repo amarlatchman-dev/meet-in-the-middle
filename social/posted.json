@@ -785,6 +785,23 @@
       "ig_id": "18122959295012818",
       "music": "music-2-pop-build.mp3",
       "voice": false
+    },
+    {
+      "id": "northamerica-la-traffic-solved-for-the-group",
+      "category": "northamerica",
+      "date": "2026-12-27",
+      "at": "2026-12-27T23:13:13Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18125496200105293",
+      "music": "music-3-chillhop.mp3",
+      "voice": true
     }
   ]
 }
