@@ -153,12 +153,61 @@ def website(rows):
             out += ["", f"**{title}**", ""] + ([f"- {s.get('name') or '(direct / unknown)'}: {s.get('count', 0)}" for s in st] or ["- none yet"])
         except Exception as ex:  # noqa: BLE001
             out += ["", f"**{title}:** couldn't read ({str(ex)[:160]})"]
+    try:
+        out += engagement_section()
+    except Exception as ex:  # noqa: BLE001
+        out += ["", f"**Do visitors use it?** couldn't read ({str(ex)[:160]})"]
     out += booking_clicks(end)
     try:
         hits = goat("stats/hits", limit=10, **rng).get("hits", [])
         out += ["", "**Top pages**", ""] + [f"- {h.get('path')}: {h.get('count', 0)}" for h in hits]
     except Exception as ex:  # noqa: BLE001
         out += ["", f"**Top pages:** couldn't read ({str(ex)[:160]})"]
+    return out
+
+
+def engagement_section():
+    """Per traffic source: how many visitors opened the app page, and how many went on to use it
+    (events carry the referrer of the visit they happened in)."""
+    import time
+    groups = [("Ran a search", lambda p: p.startswith("find-spot-")),
+              ("Added people / used location", lambda p: p in ("add-person", "use-my-location", "place-use", "group-run", "group-load")),
+              ("Opened a venue / booking", lambda p: p in ("venue-pick", "copy-spot", "send-group") or p.startswith("book-")),
+              ("Group plans", lambda p: p.startswith("plan-") or p == "invite")]
+    today = dt.date.today()
+    out = ["", "**Do visitors use it?** (unique visitors per source; an event counts once per visitor per day)", ""]
+    for label, a in (("Last 7 days", today - dt.timedelta(days=6)), ("Today (UTC)", today)):
+        rng = {"start": f"{a.isoformat()}T00:00:00Z", "end": f"{today.isoformat()}T23:59:59Z"}
+        hits, seen = [], []
+        for _ in range(10):
+            page = goat("stats/hits", limit=100, **rng, **({"exclude_paths": ",".join(seen)} if seen else {}))
+            hits += page.get("hits", [])
+            seen += [str(h["path_id"]) for h in page.get("hits", []) if "path_id" in h]
+            if not page.get("more"):
+                break
+        rows = defaultdict(lambda: defaultdict(int))
+        for h in hits:
+            path = str(h.get("path", ""))
+            if path == "/" or path.startswith("/?") or path == "/index.html":
+                key = "Opened the app"
+            else:
+                key = next((g for g, f in groups if f(path)), None)
+            if not key or "path_id" not in h:
+                continue
+            time.sleep(0.3)
+            refs = goat(f"stats/hits/{h['path_id']}", limit=100, **rng).get("refs", [])
+            for r in refs:
+                rows[source_of(r.get("name"))][key] += r.get("count", 0)
+        cols = ["Opened the app"] + [g for g, _ in groups]
+        out += [f"*{label}*", "", "| source | " + " | ".join(cols) + " | searched % |", "|---" * (len(cols) + 2) + "|"]
+        for src in SOURCES:
+            r = rows.get(src)
+            if not r:
+                continue
+            opened = r.get("Opened the app", 0)
+            pct = f"{100 * r.get('Ran a search', 0) / opened:.0f}%" if opened else "–"
+            out.append(f"| {src} | " + " | ".join(str(r.get(c, 0)) for c in cols) + f" | {pct} |")
+        out.append("")
     return out
 
 
