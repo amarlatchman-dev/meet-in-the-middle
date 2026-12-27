@@ -2,7 +2,7 @@
 
 ## At a glance
 
-- 2026-12-26 York Region (guess): 2,826 views, 7.2 s watch, 30 shares
+- 2026-12-26 York Region (guess): 2,827 views, 7.2 s watch, 28 shares
 - 2026-12-26 Perth (classic): 2,579 views, 11.0 s watch, 7 shares
 - 2026-12-25 Chicago (classic): 1,789 views, 11.4 s watch, 0 shares
 - 2026-12-25 Toronto (guess): 1,565 views, 6.0 s watch, 3 shares
@@ -18,14 +18,14 @@
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
 | classic | 24 | 2065 | 10.5 | 416 | 80 | 12 |
-| guess | 12 | 1647 | 6.8 | 126 | 29 | 2 |
+| guess | 12 | 1647 | 6.8 | 124 | 29 | 2 |
 | chat | 4 | 952 | 6.0 | 21 | 3 | 0 |
 | old | 10 | 549 | 7.4 | 30 | 8 | 0 |
 
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| ontario | 11 | 2263 | 9.2 | 239 | 40 | 6 |
+| ontario | 11 | 2263 | 9.2 | 237 | 40 | 6 |
 | australia | 12 | 2058 | 10.4 | 217 | 37 | 3 |
 | northamerica | 10 | 1466 | 8.8 | 49 | 22 | 4 |
 | uk | 5 | 1084 | 7.7 | 7 | 5 | 0 |
@@ -37,7 +37,7 @@
 Newest reels are still gathering views; compare once each side has 5+ posts a few days old.
 | voice | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| guess, voice on | 2 | 2144 | 6.8 | 31 | 8 | 0 |
+| guess, voice on | 2 | 2145 | 6.8 | 29 | 8 | 0 |
 | classic, voice off | 3 | 1937 | 10.8 | 19 | 14 | 3 |
 | classic, voice on | 3 | 1746 | 10.2 | 7 | 11 | 0 |
 | guess, voice off | 1 | 1565 | 6.0 | 3 | 5 | 0 |
@@ -45,7 +45,7 @@ Newest reels are still gathering views; compare once each side has 5+ posts a fe
 ## Top 5
 - 8184 views, 132 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
 - 5648 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
-- 2826 views, 30 shares: [Guess before the reveal 👀 Where should these 4 friends in Yo](https://www.instagram.com/reel/DhbZqJ4N1gF/) (guess, ontario, 2026-12-26)
+- 2827 views, 28 shares: [Guess before the reveal 👀 Where should these 4 friends in Yo](https://www.instagram.com/reel/DhbZqJ4N1gF/) (guess, ontario, 2026-12-26)
 - 2579 views, 7 shares: [Scarborough, Armadale, Rockingham: who drives? 📍 See everyon](https://www.instagram.com/reel/DhZditxhDWv/) (classic, australia, 2026-12-26)
 - 2382 views, 14 shares: [Driving vs the TTC: where do you meet? 📍 Transit mode uses s](https://www.instagram.com/reel/DhGDgpwNt--/) (classic, ontario, 2026-12-18)
 
@@ -100,7 +100,7 @@ Newest reels are still gathering views; compare once each side has 5+ posts a fe
 | 2026-12-24 | 1590 | 10.6 | 5 | 6 | 1 | classic | New York City | Free things to do, fair for the whole group 📍 Upper West Sid |
 | 2026-12-25 | 1789 | 11.4 | 0 | 1 | 0 | classic | Chicago | Loop, Evanston, Oak Park: where's fair? 📍 Halfwise finds the |
 | 2026-12-25 | 1565 | 6.0 | 3 | 5 | 0 | guess | Toronto | Guess before the reveal 👀 Where should these 4 friends in To |
-| 2026-12-26 | 2826 | 7.2 | 30 | 5 | 0 | guess | York Region | Guess before the reveal 👀 Where should these 4 friends in Yo |
+| 2026-12-26 | 2827 | 7.2 | 28 | 5 | 0 | guess | York Region | Guess before the reveal 👀 Where should these 4 friends in Yo |
 | 2026-12-26 | 2579 | 11.0 | 7 | 4 | 0 | classic | Perth | Scarborough, Armadale, Rockingham: who drives? 📍 See everyon |
 
 ## Where the audience is
@@ -121,7 +121,7 @@ Visits in the last 30 days: 2039. Last 7 days: 365 (-34% on the week before).
 | day | visits | reels posted that day (views) |
 |---|---|---|
 | 2026-12-27 | 0 |  |
-| 2026-12-26 | 117 | York Region (2826), Perth (2579) |
+| 2026-12-26 | 117 | York Region (2827), Perth (2579) |
 | 2026-12-25 | 21 | Chicago (1789), Toronto (1565) |
 | 2026-12-24 | 34 | Calgary (2025), New York City (1590) |
 | 2026-12-23 | 107 | Leeds & Bradford (1463), Canberra (1643) |
@@ -197,6 +197,7 @@ Visits in the last 30 days: 2039. Last 7 days: 365 (-34% on the week before).
 
 **Do visitors use it?** (unique visitors per source; an event counts once per visitor per day)
 
+*Last 7 days*: page views 77 (/ 77); in-app events 348. GoatCounter's "visits" totals above count both.
 *Last 7 days*
 
 | source | Opened the app | Ran a search | Added people / used location | Opened a venue / booking | Group plans | searched % |
@@ -207,6 +208,7 @@ Visits in the last 30 days: 2039. Last 7 days: 365 (-34% on the week before).
 | Halfwise links | 1 | 0 | 0 | 0 | 0 | 0% |
 | Direct / unknown | 9 | 9 | 7 | 0 | 0 | 100% |
 
+*Today (UTC)*: page views 6 (/ 6); in-app events 36. GoatCounter's "visits" totals above count both.
 *Today (UTC)*
 
 | source | Opened the app | Ran a search | Added people / used location | Opened a venue / booking | Group plans | searched % |
