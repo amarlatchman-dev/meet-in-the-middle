@@ -170,7 +170,8 @@ def engagement_section():
     """Per traffic source: how many visitors opened the app page, and how many went on to use it
     (events carry the referrer of the visit they happened in)."""
     import time
-    groups = [("Ran a search", lambda p: p.startswith("find-spot-")),
+    groups = [("Stayed 10 s", lambda p: p == "stay-10s"), ("Stayed 30 s", lambda p: p == "stay-30s"),
+              ("Ran a search", lambda p: p.startswith("find-spot-")),
               ("Added people / used location", lambda p: p in ("add-person", "use-my-location", "place-use", "group-run", "group-load")),
               ("Opened a venue / booking", lambda p: p in ("venue-pick", "copy-spot", "send-group") or p.startswith("book-")),
               ("Group plans", lambda p: p.startswith("plan-") or p == "invite")]

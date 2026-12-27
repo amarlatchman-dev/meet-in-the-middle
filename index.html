@@ -954,6 +954,17 @@ function refresh() { updateUnits(); renderList(); syncMarkers(); save(); if ($("
 function track(name, title) {
   try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true }); } catch (e) {}
 }
+// How long visitors stay: one event each at 10 s and 30 s of time with the page visible (not counting background tabs)
+(function stayTimer() {
+  let seen = 0;
+  const marks = [[10, "stay-10s", "Stayed 10 seconds"], [30, "stay-30s", "Stayed 30 seconds"]];
+  const t = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    seen++;
+    while (marks.length && seen >= marks[0][0]) { const [, n, title] = marks.shift(); track(n, title); }
+    if (!marks.length) clearInterval(t);
+  }, 1000);
+})();
 let trackedAdd = false;
 function addPerson(lat, lon, label) {
   if (!trackedAdd) { trackedAdd = true; track("add-person", "Added a person"); }
