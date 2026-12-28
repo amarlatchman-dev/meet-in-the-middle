@@ -173,7 +173,8 @@ def engagement_section():
     groups = [("Stayed 10 s", lambda p: p == "stay-10s"), ("Stayed 30 s", lambda p: p == "stay-30s"),
               ("Ran a search", lambda p: p.startswith("find-spot-")),
               ("Added people / used location", lambda p: p in ("add-person", "use-my-location", "place-use", "group-run", "group-load")),
-              ("Opened a venue / booking", lambda p: p in ("venue-pick", "copy-spot", "send-group") or p.startswith("book-")),
+              ("Looked at a place", lambda p: p in ("venue-open", "venue-reviews", "venue-website", "venue-directions")),
+              ("Picked / sent / booked", lambda p: p in ("venue-pick", "copy-spot", "send-group") or p.startswith("book-")),
               ("Group plans", lambda p: p.startswith("plan-") or p == "invite")]
     today = dt.date.today()
     out = ["", "**Do visitors use it?** (separate counts per source, not a funnel: each column is counted on its own, once per visitor per day per event, so a column can exceed Opened the app)", ""]

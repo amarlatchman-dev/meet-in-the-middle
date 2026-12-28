@@ -1937,6 +1937,7 @@ function play(skipSolo, instant) {
       if (!routeLayers.length) startRoutes(); setRouteProgress(1); showMeetMarker();
       anim.running = false; $("replay").hidden = false; $("skip").hidden = true;
       if (sheetState !== "full") setSheet("half");
+      if (!REEL) showTopPlace();
       const nm = R.place ? R.place.main : "the middle";
       if (!REEL_V2) setHud(`Meet near ${nm}`, hudLine, "#ffffff");
       if (REEL) reelFinale(R);
@@ -2168,21 +2169,19 @@ function syncAffiliateNote() {
 }
 syncAffiliateNote();
 
-function renderVenues() {
-  const box = $("venues"), R = result;
-  venueLayer.clearLayers();
-  if (!R || !R.venues) { box.hidden = true; return; }
-  const want = WANTS[settings.want] || WANTS.any;
-  if (!R.venues.length) {
-    box.hidden = false;
-    box.innerHTML = `<div class="vh"><span class="label">Best places for your group</span></div><p class="note">No ${want.label === "Anything" ? "" : escapeHtml(want.label.toLowerCase()) + " "}places found near the meeting spot. Try another option above, or use the meeting spot below.</p>`;
-    return;
-  }
-  const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
-  box.hidden = false;
-  const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
-  box.innerHTML = sendCardHtml() + saveCardHtml() + `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
-    shown.map((v, i) => {
+function reviewsLink(v) {
+  // Google Maps search for the place by name near its location: photos, reviews, menus and hours
+  const city = (((result && result.place && result.place.area) || "").split(", ").pop() || "").trim();
+  const street = v.tags && v.tags["addr:street"] ? `${v.tags["addr:housenumber"] || ""} ${v.tags["addr:street"]}`.trim() : "";
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([v.name, street || city].filter(Boolean).join(", "));
+}
+function websiteLink(v) {
+  const w = v.tags && (v.tags.website || v.tags["contact:website"] || v.tags.url);
+  if (!w || !/^https?:\/\/[^\s"<>]+$/i.test(w)) return "";
+  const menu = v.tags["website:menu"] && /^https?:\/\//i.test(v.tags["website:menu"]) ? v.tags["website:menu"] : null;
+  return `<a class="vdir" href="${escapeHtml(menu || w)}" target="_blank" rel="noopener" onclick="track('venue-website','Opened a venue website')">${menu ? "Menu" : "Website"}</a>`;
+}
+function venueCardHtml(v, i, R, at, travel) {
       const times = v.t.map((s, k) => `<span style="--c:${R.people[k].color}">${escapeHtml((people.find((q) => q.id === R.people[k].id) || R.people[k]).name)} ${Math.round(s / 60)}</span>`).join("");
       const st = v.open === true ? `<span class="st-open">Open at ${fmtClock(at)}</span>` : v.open === false ? `<span class="st-closed">Closed at ${fmtClock(at)}</span>` : "Hours not listed";
       const picked = R.picked === i, longest = Math.round(Math.max(...v.t) / 60);
@@ -2196,14 +2195,44 @@ function renderVenues() {
           <div class="vtimes" aria-label="Travel time in minutes">${times}</div>
           <div class="vact">
             <button data-pick="${i}"${picked ? " disabled" : ""}>${picked ? "Picked ✓" : "Pick this"}</button>
+            <a class="vdir vrev" href="${escapeHtml(reviewsLink(v))}" target="_blank" rel="noopener" onclick="track('venue-reviews','Opened photos and reviews')">★ Photos &amp; reviews</a>
             <a class="vdir" href="https://www.google.com/maps/dir/?api=1&destination=${v.lat.toFixed(6)},${v.lon.toFixed(6)}&travelmode=${travel}" target="_blank" rel="noopener" onclick="track('venue-directions','Opened directions to a venue')" aria-label="Directions to ${escapeHtml(v.name)}">↗ Directions</a>
+            ${websiteLink(v)}
             ${bookingLink(v)}
             ${plan ? planVenueButtons(v) : ""}
           </div>
           ${plan ? planVoteLine(v) : ""}
         </div>
       </article>`;
-    }).join("") + (R.venues.length > shown.length ? `<button class="vmore" id="vmore">Show ${R.venues.length - shown.length} more</button>` : "");
+}
+// On phones the half-height sheet would otherwise open on the header and group summary, with the
+// places below the fold: scroll so the result tabs and the best place are what people see first.
+function showTopPlace() {
+  if (!isPhone()) return;
+  setTimeout(() => {
+    const tabs = $("rtabs"), pn = $("panel");
+    if (!tabs || tabs.hidden || !pn) return;
+    const top = pn.scrollTop + tabs.getBoundingClientRect().top - pn.getBoundingClientRect().top - 8;
+    pn.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }, 400);
+}
+function renderVenues() {
+  const box = $("venues"), R = result;
+  venueLayer.clearLayers();
+  if (!R || !R.venues) { box.hidden = true; return; }
+  const want = WANTS[settings.want] || WANTS.any;
+  if (!R.venues.length) {
+    box.hidden = false;
+    box.innerHTML = `<div class="vh"><span class="label">Best places for your group</span></div><p class="note">No ${want.label === "Anything" ? "" : escapeHtml(want.label.toLowerCase()) + " "}places found near the meeting spot. Try another option above, or use the meeting spot below.</p>`;
+    return;
+  }
+  const at = meetDate(), travel = (MODE_INFO[R.mode] || MODE_INFO.drive).gmaps;
+  box.hidden = false;
+  const shown = R.showAllVenues || R.picked >= 3 ? R.venues : R.venues.slice(0, 3);
+  const cards = shown.map((v, i) => venueCardHtml(v, i, R, at, travel));
+  box.innerHTML = `<div class="vh"><span class="label">Best places for your group<span class="vinfo" tabindex="0" title="Ranked by each person's estimated ${escapeHtml((MODE_INFO[R.mode] || MODE_INFO.drive).label)} time and your fairness choice, then whether it's open when you meet. Tap a place to see everyone's minutes." aria-label="How places are ranked">i</span></span><span class="label">${escapeHtml(want.label)}</span></div>` +
+    cards[0] + sendCardHtml() + cards.slice(1).join("") +
+    (R.venues.length > shown.length ? `<button class="vmore" id="vmore">Show ${R.venues.length - shown.length} more</button>` : "") + saveCardHtml();
   R.venues.forEach((v, i) => {
     L.marker([v.lat, v.lon], { zIndexOffset: 950, title: v.name, icon: L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="vpin${R.picked === i ? " picked" : ""}">${i + 1}</div>` }) })
       .bindTooltip(escapeHtml(v.name), { direction: "top", offset: [0, -12] })
@@ -2217,7 +2246,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("#venues button[data-pick]"); if (b) return pickVenue(+b.dataset.pick);
   if (e.target.closest("#vmore")) { result.showAllVenues = true; return renderVenues(); }
   const c = e.target.closest("#venues .venue[data-card]");
-  if (c && !e.target.closest("a, button")) { const i = +c.dataset.card; result.openVenue = result.openVenue === i ? null : i; renderVenues(); }
+  if (c && !e.target.closest("a, button")) { const i = +c.dataset.card; result.openVenue = result.openVenue === i ? null : i; if (result.openVenue === i) track("venue-open", "Opened a venue card"); renderVenues(); }
 });
 async function pickVenue(i) {
   const R = result, v = R && R.venues && R.venues[i];
