@@ -281,9 +281,10 @@ SFX_FILES = {"reveal": ("reveal.wav", -6, 0.4), "lock": ("locked-in.wav", -6, 0.
 VOICE_TEST = False
 
 
-def voice_wanted(sched, log):
-    """schedule.json "voiceover": true/false, or "alternate" for an A/B test until "voice_test_until"
-    (every other post gets the voice; each post's choice is logged as "voice" so the report can compare)."""
+def voice_wanted(sched, log, category=None, fmt=None):
+    """schedule.json "voiceover": true/false, or "alternate" for an A/B test until "voice_test_until".
+    Alternates within each category and format (so e.g. Australian classic reels are half on, half off);
+    each post's choice is logged as "voice" so the report can compare."""
     global VOICE_TEST
     v = sched.get("voiceover")
     if v != "alternate":
@@ -291,7 +292,8 @@ def voice_wanted(sched, log):
     if dt.date.today().isoformat() > sched.get("voice_test_until", "9999"):
         return True  # test over: back to voice on until schedule.json says otherwise
     VOICE_TEST = True
-    tested = [r for r in log.get("posted", []) if "voice" in r]
+    tested = [r for r in log.get("posted", []) if "voice" in r
+              and (category is None or r.get("category") == category) and (fmt is None or r.get("format") == fmt)]
     return not tested or not tested[-1]["voice"]
 
 
@@ -538,7 +540,7 @@ def main():
         break
     if not video:
         sys.exit("Recording failed for 4 entries in a row")
-    voice, voice_on = None, voice_wanted(sched, log)
+    voice, voice_on = None, voice_wanted(sched, log, post_category(sched, e), fmt)
     if voice_on or os.environ.get("VOICEOVER") == "1":
         voice = VOICE / VOICE_HOOKS.get(fmt, "hook-1.wav")
         voice = voice if voice.exists() else None

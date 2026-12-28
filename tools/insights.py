@@ -176,7 +176,7 @@ def engagement_section():
               ("Opened a venue / booking", lambda p: p in ("venue-pick", "copy-spot", "send-group") or p.startswith("book-")),
               ("Group plans", lambda p: p.startswith("plan-") or p == "invite")]
     today = dt.date.today()
-    out = ["", "**Do visitors use it?** (unique visitors per source; an event counts once per visitor per day)", ""]
+    out = ["", "**Do visitors use it?** (separate counts per source, not a funnel: each column is counted on its own, once per visitor per day per event, so a column can exceed Opened the app)", ""]
     for label, a in (("Last 7 days", today - dt.timedelta(days=6)), ("Today (UTC)", today)):
         rng = {"start": f"{a.isoformat()}T00:00:00Z", "end": f"{today.isoformat()}T23:59:59Z"}
         hits, seen = [], []
@@ -204,14 +204,12 @@ def engagement_section():
             for r in refs:
                 rows[source_of(r.get("name"))][key] += r.get("count", 0)
         cols = ["Opened the app"] + [g for g, _ in groups]
-        out += [f"*{label}*", "", "| source | " + " | ".join(cols) + " | searched % |", "|---" * (len(cols) + 2) + "|"]
+        out += [f"*{label}*", "", "| source | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
         for src in SOURCES:
             r = rows.get(src)
             if not r:
                 continue
-            opened = r.get("Opened the app", 0)
-            pct = f"{100 * r.get('Ran a search', 0) / opened:.0f}%" if opened else "–"
-            out.append(f"| {src} | " + " | ".join(str(r.get(c, 0)) for c in cols) + f" | {pct} |")
+            out.append(f"| {src} | " + " | ".join(str(r.get(c, 0)) for c in cols) + " |")
         out.append("")
     return out
 
@@ -320,7 +318,8 @@ def main():
         r = match(m)
         rows.append({**insights(m["id"], token), "when": m["timestamp"][:10], "link": m.get("permalink", ""),
                      "format": r.get("format", "old"), "category": r.get("category", "?"), "city": city_of.get(r.get("id"), "?"),
-                     **({"voice": f"{r.get('format', 'old')}, voice {'on' if r['voice'] else 'off'}"} if "voice" in r else {}),
+                     **({"voice": f"{r.get('format', 'old')}, voice {'on' if r['voice'] else 'off'}",
+                         "voice_cat": f"{r.get('category', '?')}, {r.get('format', 'old')}, voice {'on' if r['voice'] else 'off'}"} if "voice" in r else {}),
                      "title": (m.get("caption") or "").split("\n")[0][:60]})
     key = "views" if any("views" in x for x in rows) else "reach"
 
@@ -344,8 +343,8 @@ def main():
     md = [f"# Reel report, {dt.date.today().isoformat()}", "",
           f"{len(rows)} reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.", "",
           "## By format", table("format"), "", "## By city group", table("category"), "",
-          *(["## Voice test (alternating posts, from Dec 22)", "Newest reels are still gathering views; compare once each side has 5+ posts a few days old.",
-             table("voice"), ""] if any("voice" in x for x in rows) else []),
+          *(["## Voice test (from Dec 22; alternating within each city group and format from Dec 28, until Jan 12)", "Newest reels are still gathering views; compare once each side has 5+ posts a few days old.",
+             table("voice"), "", "By city group (compare on vs off within the same group):", table("voice_cat"), ""] if any("voice" in x for x in rows) else []),
           "## Top 5", *[f"- {x.get(key, 0):.0f} {key}, {x.get('shares', 0):.0f} shares: [{x['title']}]({x['link']}) ({x['format']}, {x['category']}, {x['when']})" for x in top], "",
           "## Every reel", f"| posted | {key} | watch (s) | shares | saves | comments | format | city | title |", "|---|---|---|---|---|---|---|---|---|",
           *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "
