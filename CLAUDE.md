@@ -15,7 +15,7 @@ Start a new chat for each topic; this file carries the context so a long chat is
 | Analytics | `social/insights.md`, rebuilt daily at 11:23 UTC by `reel-report.yml`. Read "At a glance" first |
 | Reel covers | `social/covers/*.jpg` (Dot's), else automatic (`record_reel.js --cover-title`, pushed to the `covers` branch) |
 | Voiceover clips | `social/voice/hook-1..5.wav` |
-| Design tasks for Dot | `design/` (BRIEF.md, README.md, delivered/, review/) |
+| Design tasks (Muse; Dot before Dec 29) | `design/` (BRIEF.md, README.md, delivered/, review/) |
 | Setup docs | `docs/` (R2, social accounts, website, group plans) |
 
 ## Reels: how posting works
@@ -40,12 +40,11 @@ Rail lines come from OpenStreetMap (`addTransit`); buses are modelled on trunk/p
 Read `social/insights.md` (updated daily). To refresh now: dispatch `reel-report.yml` the same way (no inputs) and `git pull` about a minute later.
 It covers reels by format and city group, every reel, followers, website visits and sources (GoatCounter), and booking-button taps.
 
-## Dot (ChatGPT designer), until Dec 29, 2026
-- Tasks are GitHub issues labelled `dot-task`. Deliveries come as draft PRs touching `design/delivered/`. `design-check.yml` checks file names and sizes.
-- Review: look at every image against the issue's "Done when" list. Post the review with `event=COMMENT` and set labels `approved` or `changes-requested`.
-- Merge: `POST /pulls/{n}/ccr/ready_for_review`, then `PUT /pulls/{n}/merge merge_method=squash`. Close the issue.
-- Ask Amar before putting anything live (covers on reels, audio, Instagram).
-- After Dec 29, covers are automatic.
+## Designer: Muse (Meta's AI), from Dec 29, 2026 (Dot, ChatGPT, did this until then)
+- Briefs follow the Dot format in `design/` (BRIEF.md for brand rules; each task has exact file names, sizes, text and a "Done when" list). Write each brief as a GitHub issue labelled `dot-task` so there's one record, and give Amar a copy to paste into Muse.
+- If Muse can't open pull requests, Amar sends the images back (in chat or a Google Drive folder); Claude reviews them the same way and commits them to `design/delivered/<issue>-<name>/`.
+- Review: look at every image against the "Done when" list; ask for numbered fixes.
+- Ask Amar before putting anything live (covers on reels, audio, Instagram). Reel covers are automatic unless a task says otherwise.
 
 ## Money
 Booking buttons in `index.html` (`PARTNERS`): Viator is on (PID P00337834, attractions only). OpenTable is waiting on Partnerize approval; fill in `PARTNERS.opentable` when it's approved. The Partnerize profile lists the United States only (Dec 26), so set `countries: ["US"]` unless the approval covers more. Taps are counted as `book-<partner>` events.
