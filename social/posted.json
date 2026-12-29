@@ -836,6 +836,23 @@
       "ig_id": "18144047383630458",
       "music": "music-2-pop-build.mp3",
       "voice": false
+    },
+    {
+      "id": "australia-ipswich-redcliffe-cleveland-the-fair-middle",
+      "category": "australia",
+      "date": "2026-12-29",
+      "at": "2026-12-29T07:11:02Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18165752704510489",
+      "music": "music-3-chillhop.mp3",
+      "voice": true
     }
   ]
 }
