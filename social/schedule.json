@@ -1054,6 +1054,20 @@
       "when": "19:00",
       "tags": "#canberra #canberralife",
       "cover": "social/covers/cbr-group-plan.jpg"
+    },
+    {
+      "city": "Toronto",
+      "hook": "Same 10 friends, but everyone takes the TTC",
+      "people": "A@43.6383,-79.4201|B@43.6623,-79.3307|C@43.6703,-79.4070|D@43.7064,-79.3986|E@43.7680,-79.4130|F@43.6790,-79.3470|G@43.6650,-79.4700|H@43.7350,-79.3440|I@43.6455,-79.5240|J@43.6150,-79.4980",
+      "mode": "transit",
+      "want": "food",
+      "feature": "top5",
+      "when": "19:00",
+      "caption": "You asked why nobody takes the TTC, so we ran it again by transit 🚇 Halfwise uses subway, streetcar and bus times to find the fair spot.",
+      "tags": "#toronto #ttc #transit #friends #groupchat",
+      "id": "ontario-10-friends-ttc-reply",
+      "category": "ontario",
+      "paused": true
     }
   ]
 }
