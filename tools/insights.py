@@ -299,7 +299,7 @@ def main():
     if not ig:
         sys.exit("Instagram account isn't linked to the Page")
     media = g("GET", f"{ig}/media", access_token=token, limit=50,
-              fields="id,caption,timestamp,permalink,media_product_type")["data"]
+              fields="id,caption,timestamp,permalink,media_product_type,media_type")["data"]
     log = json.loads(LOG.read_text()).get("posted", []) if LOG.exists() else []
     by_id = {r["ig_id"]: r for r in log if r.get("ig_id")}
 
@@ -350,6 +350,9 @@ def main():
           "## Every reel", f"| posted | {key} | watch (s) | shares | saves | comments | format | city | title |", "|---|---|---|---|---|---|---|---|---|",
           *[f"| {x['when']} | {x.get(key, 0) or 0:.0f} | {(x.get('ig_reels_avg_watch_time', 0) or 0) / 1000:.1f} | {x.get('shares', 0) or 0:.0f} | "
             f"{x.get('saved', 0) or 0:.0f} | {x.get('comments', 0) or 0:.0f} | {x['format']} | {x['city']} | {x['title'].replace('|', '/')} |" for x in sorted(rows, key=lambda x: x['when'])]]
+    others = [m for m in media if m.get("media_product_type") not in ("REELS", None)]
+    md += ["", "## Other posts (carousels and photos)", *([f"- {m['timestamp'][:10]} {m.get('media_type', '?').replace('CAROUSEL_ALBUM', 'carousel').lower()}: "
+                                                         f"[{(m.get('caption') or '').split(chr(10))[0][:60]}]({m.get('permalink', '')})" for m in others] or ["- none yet"])]
     md += ["", "## Where the audience is", *audience(ig, token)]
     md += ["", "## Website (halfwise.app)", *website(rows)]
     md[2:2] = glance(rows, key, md)
