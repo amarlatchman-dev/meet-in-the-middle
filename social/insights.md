@@ -2,11 +2,11 @@
 
 ## At a glance
 
-- 2026-12-29 Brisbane (classic): 1,223 views, 8.5 s watch, 1 shares
+- 2026-12-29 Brisbane (classic): 1,276 views, 8.7 s watch, 1 shares
 - 2026-12-29 Toronto (classic): 1,963 views, 10.0 s watch, 5 shares
-- 2026-12-28 Canberra (guess): 4,421 views, 7.9 s watch, 37 shares
+- 2026-12-28 Canberra (guess): 4,423 views, 7.9 s watch, 37 shares
 - 2026-12-27 Los Angeles (classic): 1,612 views, 10.1 s watch, 2 shares
-- 2026-12-27 Sydney (classic): 3,452 views, 10.4 s watch, 6 shares
+- 2026-12-27 Sydney (classic): 3,453 views, 10.4 s watch, 6 shares
 - 2026-12-26 York Region (guess): 3,048 views, 7.1 s watch, 30 shares
 - 2026-12-26 Perth (classic): 2,611 views, 11.0 s watch, 7 shares
 - Followers: 40
@@ -18,15 +18,15 @@
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 28 | 2070 | 10.4 | 448 | 85 | 14 |
-| guess | 13 | 1878 | 6.9 | 163 | 36 | 3 |
+| classic | 28 | 2072 | 10.4 | 448 | 85 | 14 |
+| guess | 13 | 1879 | 6.9 | 163 | 36 | 3 |
 | old | 4 | 1122 | 7.6 | 28 | 6 | 0 |
 | chat | 4 | 952 | 6.0 | 21 | 3 | 0 |
 
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| australia | 15 | 2260 | 10.1 | 279 | 46 | 4 |
+| australia | 15 | 2263 | 10.1 | 279 | 46 | 4 |
 | ontario | 12 | 2259 | 9.3 | 244 | 42 | 8 |
 | northamerica | 10 | 1612 | 9.0 | 51 | 23 | 4 |
 | uk | 4 | 1316 | 7.6 | 7 | 5 | 0 |
@@ -37,15 +37,15 @@
 Newest reels are still gathering views; compare once each side has 5+ posts a few days old.
 | voice | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| guess, voice off | 2 | 2998 | 7.0 | 40 | 11 | 1 |
+| guess, voice off | 2 | 2999 | 7.0 | 40 | 11 | 1 |
 | guess, voice on | 2 | 2256 | 6.8 | 31 | 9 | 0 |
 | classic, voice off | 5 | 2254 | 10.6 | 30 | 18 | 5 |
-| classic, voice on | 5 | 1618 | 9.8 | 10 | 12 | 0 |
+| classic, voice on | 5 | 1629 | 9.9 | 10 | 12 | 0 |
 
 By city group (compare on vs off within the same group):
 | voice_cat | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| australia, guess, voice off | 1 | 4421 | 7.9 | 37 | 6 | 1 |
+| australia, guess, voice off | 1 | 4423 | 7.9 | 37 | 6 | 1 |
 | ontario, guess, voice on | 1 | 3048 | 7.1 | 30 | 6 | 0 |
 | australia, classic, voice off | 3 | 2571 | 10.8 | 20 | 11 | 2 |
 | ontario, classic, voice off | 1 | 1963 | 10.0 | 5 | 1 | 2 |
@@ -54,13 +54,13 @@ By city group (compare on vs off within the same group):
 | ontario, guess, voice off | 1 | 1575 | 6.0 | 3 | 5 | 0 |
 | uk, guess, voice on | 1 | 1464 | 6.5 | 1 | 3 | 0 |
 | ontario, classic, voice on | 1 | 1425 | 8.9 | 4 | 4 | 0 |
-| australia, classic, voice on | 1 | 1223 | 8.5 | 1 | 0 | 0 |
+| australia, classic, voice on | 1 | 1276 | 8.7 | 1 | 0 | 0 |
 
 ## Top 5
 - 8191 views, 132 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
 - 5653 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
-- 4421 views, 37 shares: [Guess before the reveal 👀 Where should these 3 friends in Ca](https://www.instagram.com/reel/Dhe00P9MHwK/) (guess, australia, 2026-12-28)
-- 3452 views, 6 shares: [Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the ](https://www.instagram.com/reel/DhcJK_SOSQO/) (classic, australia, 2026-12-27)
+- 4423 views, 37 shares: [Guess before the reveal 👀 Where should these 3 friends in Ca](https://www.instagram.com/reel/Dhe00P9MHwK/) (guess, australia, 2026-12-28)
+- 3453 views, 6 shares: [Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the ](https://www.instagram.com/reel/DhcJK_SOSQO/) (classic, australia, 2026-12-27)
 - 3048 views, 30 shares: [Guess before the reveal 👀 Where should these 4 friends in Yo](https://www.instagram.com/reel/DhbZqJ4N1gF/) (guess, ontario, 2026-12-26)
 
 ## Every reel
@@ -111,10 +111,13 @@ By city group (compare on vs off within the same group):
 | 2026-12-26 | 3048 | 7.1 | 30 | 6 | 0 | guess | York Region | Guess before the reveal 👀 Where should these 4 friends in Yo |
 | 2026-12-26 | 2611 | 11.0 | 7 | 4 | 0 | classic | Perth | Scarborough, Armadale, Rockingham: who drives? 📍 See everyon |
 | 2026-12-27 | 1612 | 10.1 | 2 | 1 | 0 | classic | Los Angeles | LA traffic, solved for the group 📍 Culver City, Koreatown, S |
-| 2026-12-27 | 3452 | 10.4 | 6 | 3 | 0 | classic | Sydney | Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the  |
-| 2026-12-28 | 4421 | 7.9 | 37 | 6 | 1 | guess | Canberra | Guess before the reveal 👀 Where should these 3 friends in Ca |
-| 2026-12-29 | 1223 | 8.5 | 1 | 0 | 0 | classic | Brisbane | Ipswich, Redcliffe, Cleveland: the fair middle 📍 Halfwise fi |
+| 2026-12-27 | 3453 | 10.4 | 6 | 3 | 0 | classic | Sydney | Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the  |
+| 2026-12-28 | 4423 | 7.9 | 37 | 6 | 1 | guess | Canberra | Guess before the reveal 👀 Where should these 3 friends in Ca |
+| 2026-12-29 | 1276 | 8.7 | 1 | 0 | 0 | classic | Brisbane | Ipswich, Redcliffe, Cleveland: the fair middle 📍 Halfwise fi |
 | 2026-12-29 | 1963 | 10.0 | 5 | 1 | 2 | classic | Toronto | 10 friends, one fair spot 📍 Everyone floods out along the re |
+
+## Other posts (carousels and photos)
+- 2026-12-27 carousel: [Who drives? The argument every Aussie group chat has 🚗](https://www.instagram.com/p/DhcgH30iTjo/)
 
 ## Where the audience is
 Followers: 40
@@ -133,9 +136,9 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2352. L
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-29 | 42 | Brisbane (1223), Toronto (1963) |
-| 2026-12-28 | 176 | Canberra (4421) |
-| 2026-12-27 | 114 | Los Angeles (1612), Sydney (3452) |
+| 2026-12-29 | 42 | Brisbane (1276), Toronto (1963) |
+| 2026-12-28 | 176 | Canberra (4423) |
+| 2026-12-27 | 114 | Los Angeles (1612), Sydney (3453) |
 | 2026-12-26 | 117 | York Region (3048), Perth (2611) |
 | 2026-12-25 | 21 | Chicago (1799), Toronto (1575) |
 | 2026-12-24 | 34 | Calgary (2031), New York City (1592) |
