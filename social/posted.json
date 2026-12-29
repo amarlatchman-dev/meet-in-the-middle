@@ -819,6 +819,23 @@
       "ig_id": "18199096435410288",
       "music": "music-1-lofi-house.mp3",
       "voice": false
+    },
+    {
+      "id": "10-friends-one-fair-spot",
+      "category": "ontario",
+      "date": "2026-12-28",
+      "at": "2026-12-29T00:17:33Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "18144047383630458",
+      "music": "music-2-pop-build.mp3",
+      "voice": false
     }
   ]
 }
