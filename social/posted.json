@@ -864,6 +864,23 @@
       ],
       "format": "classic",
       "manual": "comment reply, posted by hand"
+    },
+    {
+      "id": "australia-canberra-coffee-halfway-braddon-kingston-woden-belco",
+      "category": "australia",
+      "date": "2026-12-30",
+      "at": "2026-12-30T08:15:04Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "guess",
+      "slot": 2,
+      "ig_id": "17873747640677065",
+      "music": "music-2-pop-build.mp3",
+      "voice": true
     }
   ]
 }
