@@ -2,14 +2,16 @@
 
 ## At a glance
 
-- 2026-12-30 Liverpool (classic): 1,458 views, 9.1 s watch, 9 shares
-- 2026-12-30 Canberra (guess): 1,341 views, 6.6 s watch, 2 shares
-- 2026-12-29 ? (old): 1,304 views, 9.1 s watch, 3 shares
-- 2026-12-29 Brisbane (classic): 1,617 views, 9.1 s watch, 1 shares
-- 2026-12-29 Toronto (classic): 2,224 views, 10.4 s watch, 5 shares
-- 2026-12-28 Canberra (guess): 4,479 views, 7.9 s watch, 37 shares
-- Followers: 40
-- Website (people who opened it, last 7 days): 109; in-app actions: 613
+- 2026-12-31 New York City (guess): 78 views, 6.4 s watch, 0 shares
+- 2026-12-31 Adelaide (classic): 1,755 views, 10.4 s watch, 2 shares
+- 2026-12-30 Liverpool (classic): 1,480 views, 9.0 s watch, 9 shares
+- 2026-12-30 Canberra (guess): 1,369 views, 6.6 s watch, 2 shares
+- 2026-12-29 ? (old): 1,307 views, 9.1 s watch, 3 shares
+- 2026-12-29 Brisbane (classic): 1,619 views, 9.1 s watch, 1 shares
+- 2026-12-29 Toronto (classic): 2,231 views, 10.4 s watch, 5 shares
+- 2026-12-28 Canberra (guess): 4,485 views, 7.9 s watch, 37 shares
+- Followers: 41
+- Website (people who opened it, last 7 days): 112; in-app actions: 639
 - Booking button taps: 0 in 7 days, 0 in 30 days
 
 48 reels. Formats: fair = plain fair spot, guess = guess the spot, unfair = usual spot vs fair spot, old = before the new format.
@@ -17,62 +19,61 @@
 ## By format
 | format | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| classic | 29 | 2075 | 10.4 | 457 | 85 | 16 |
-| guess | 14 | 1849 | 6.9 | 165 | 38 | 3 |
-| old | 1 | 1304 | 9.1 | 3 | 0 | 1 |
+| classic | 28 | 2084 | 10.3 | 447 | 81 | 14 |
+| guess | 15 | 1733 | 6.9 | 165 | 38 | 3 |
+| old | 1 | 1307 | 9.1 | 3 | 0 | 1 |
 | chat | 4 | 954 | 6.0 | 21 | 3 | 0 |
 
 ## By city group
 | category | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| ontario | 11 | 2381 | 9.3 | 226 | 41 | 10 |
-| australia | 15 | 2271 | 9.9 | 277 | 45 | 4 |
-| northamerica | 10 | 1614 | 9.0 | 51 | 23 | 4 |
-| uk | 5 | 1346 | 7.9 | 16 | 5 | 0 |
-| ? | 1 | 1304 | 9.1 | 3 | 0 | 1 |
-| newyork | 3 | 1287 | 8.5 | 9 | 8 | 1 |
+| ontario | 11 | 2382 | 9.3 | 226 | 41 | 10 |
+| australia | 16 | 2242 | 10.0 | 279 | 48 | 4 |
+| northamerica | 9 | 1558 | 8.6 | 41 | 17 | 2 |
+| uk | 4 | 1319 | 7.1 | 14 | 4 | 0 |
+| ? | 1 | 1307 | 9.1 | 3 | 0 | 1 |
+| newyork | 4 | 984 | 8.0 | 9 | 8 | 1 |
 | india | 3 | 954 | 5.3 | 64 | 4 | 0 |
 
 ## Voice test (from Dec 22; alternating within each city group and format from Dec 28, until Jan 12)
 Newest reels are still gathering views; compare once each side has 5+ posts a few days old.
 | voice | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| guess, voice off | 2 | 3031 | 7.0 | 40 | 11 | 1 |
-| classic, voice off | 5 | 2313 | 10.7 | 30 | 18 | 7 |
-| guess, voice on | 3 | 1965 | 6.7 | 33 | 11 | 0 |
-| classic, voice on | 6 | 1660 | 9.8 | 19 | 12 | 0 |
+| guess, voice off | 2 | 3034 | 7.0 | 40 | 11 | 1 |
+| classic, voice off | 6 | 2222 | 10.6 | 32 | 21 | 7 |
+| classic, voice on | 6 | 1664 | 9.8 | 19 | 12 | 0 |
+| guess, voice on | 4 | 1500 | 6.6 | 33 | 11 | 0 |
 
 By city group (compare on vs off within the same group):
 | voice_cat | posts | avg views | avg watch (s) | shares | saves | comments |
 |---|---|---|---|---|---|---|
-| australia, guess, voice off | 1 | 4479 | 7.9 | 37 | 6 | 1 |
+| australia, guess, voice off | 1 | 4485 | 7.9 | 37 | 6 | 1 |
 | ontario, guess, voice on | 1 | 3087 | 7.2 | 30 | 6 | 0 |
-| australia, classic, voice off | 3 | 2581 | 10.8 | 20 | 10 | 2 |
-| ontario, classic, voice off | 1 | 2224 | 10.4 | 5 | 2 | 4 |
+| australia, classic, voice off | 4 | 2376 | 10.7 | 22 | 13 | 2 |
+| ontario, classic, voice off | 1 | 2231 | 10.4 | 5 | 2 | 4 |
 | northamerica, classic, voice on | 3 | 1820 | 10.5 | 5 | 8 | 0 |
-| australia, classic, voice on | 1 | 1617 | 9.1 | 1 | 0 | 0 |
+| australia, classic, voice on | 1 | 1619 | 9.1 | 1 | 0 | 0 |
 | newyork, classic, voice off | 1 | 1597 | 10.6 | 5 | 6 | 1 |
-| ontario, guess, voice off | 1 | 1583 | 6.0 | 3 | 5 | 0 |
+| ontario, guess, voice off | 1 | 1584 | 6.0 | 3 | 5 | 0 |
+| uk, classic, voice on | 1 | 1480 | 9.0 | 9 | 0 | 0 |
 | uk, guess, voice on | 1 | 1468 | 6.5 | 1 | 3 | 0 |
-| uk, classic, voice on | 1 | 1458 | 9.1 | 9 | 0 | 0 |
 | ontario, classic, voice on | 1 | 1428 | 8.9 | 4 | 4 | 0 |
-| australia, guess, voice on | 1 | 1341 | 6.6 | 2 | 2 | 0 |
+| australia, guess, voice on | 1 | 1369 | 6.6 | 2 | 2 | 0 |
+| newyork, guess, voice on | 1 | 78 | 6.4 | 0 | 0 | 0 |
 
 ## Top 5
-- 8200 views, 132 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
+- 8201 views, 132 shares: [Plan your next hangout in 30 seconds 📍 Start a group plan, d](https://www.instagram.com/reel/DgsL_i2z8kG/) (classic, ontario, 2026-12-08)
 - 5655 views, 95 shares: [Freo, Joondalup, Midland: who drives? 📍 See everyone's trave](https://www.instagram.com/reel/DgwlYLAhEeJ/) (classic, australia, 2026-12-10)
-- 4479 views, 37 shares: [Guess before the reveal 👀 Where should these 3 friends in Ca](https://www.instagram.com/reel/Dhe00P9MHwK/) (guess, australia, 2026-12-28)
-- 3467 views, 6 shares: [Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the ](https://www.instagram.com/reel/DhcJK_SOSQO/) (classic, australia, 2026-12-27)
+- 4485 views, 37 shares: [Guess before the reveal 👀 Where should these 3 friends in Ca](https://www.instagram.com/reel/Dhe00P9MHwK/) (guess, australia, 2026-12-28)
+- 3471 views, 6 shares: [Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the ](https://www.instagram.com/reel/DhcJK_SOSQO/) (classic, australia, 2026-12-27)
 - 3087 views, 30 shares: [Guess before the reveal 👀 Where should these 4 friends in Yo](https://www.instagram.com/reel/DhbZqJ4N1gF/) (guess, ontario, 2026-12-26)
 
 ## Every reel
 | posted | views | watch (s) | shares | saves | comments | format | city | title |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-06 | 1477 | 11.1 | 2 | 1 | 0 | classic | London | North vs South London: who travels more? 📍 Camden, Wimbledon |
-| 2026-12-06 | 2120 | 11.9 | 10 | 6 | 2 | classic | Los Angeles | LA traffic, solved for the group 📍 Santa Monica, Pasadena, L |
 | 2026-12-07 | 213 | 5.2 | 0 | 0 | 0 | chat | Bengaluru | Every group chat, every weekend 😅 |
 | 2026-12-07 | 1735 | 7.2 | 9 | 2 | 0 | guess | Melbourne | Guess before the reveal 👀 Where should these 4 friends in Me |
-| 2026-12-08 | 8200 | 12.8 | 132 | 18 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
+| 2026-12-08 | 8201 | 12.8 | 132 | 18 | 5 | classic | Hamilton & Burlington | Plan your next hangout in 30 seconds 📍 Start a group plan, d |
 | 2026-12-08 | 1845 | 7.4 | 6 | 3 | 0 | guess | Brisbane & Gold Coast | Guess before the reveal 👀 Where should these 4 friends in Br |
 | 2026-12-09 | 1641 | 6.9 | 0 | 1 | 0 | guess | Montréal | Guess before the reveal 👀 Where should these 4 friends in Mo |
 | 2026-12-09 | 1312 | 5.1 | 19 | 2 | 0 | chat | Hyderabad | Every group chat, every weekend 😅 |
@@ -105,24 +106,26 @@ By city group (compare on vs off within the same group):
 | 2026-12-24 | 2037 | 10.2 | 3 | 6 | 0 | classic | Calgary | Calgary crew, one fair spot 📍 Halfwise finds the place that' |
 | 2026-12-24 | 1597 | 10.6 | 5 | 6 | 1 | classic | New York City | Free things to do, fair for the whole group 📍 Upper West Sid |
 | 2026-12-25 | 1803 | 11.3 | 0 | 1 | 0 | classic | Chicago | Loop, Evanston, Oak Park: where's fair? 📍 Halfwise finds the |
-| 2026-12-25 | 1583 | 6.0 | 3 | 5 | 0 | guess | Toronto | Guess before the reveal 👀 Where should these 4 friends in To |
+| 2026-12-25 | 1584 | 6.0 | 3 | 5 | 0 | guess | Toronto | Guess before the reveal 👀 Where should these 4 friends in To |
 | 2026-12-26 | 3087 | 7.2 | 30 | 6 | 0 | guess | York Region | Guess before the reveal 👀 Where should these 4 friends in Yo |
-| 2026-12-26 | 2622 | 11.0 | 7 | 4 | 0 | classic | Perth | Scarborough, Armadale, Rockingham: who drives? 📍 See everyon |
+| 2026-12-26 | 2625 | 11.0 | 7 | 4 | 0 | classic | Perth | Scarborough, Armadale, Rockingham: who drives? 📍 See everyon |
 | 2026-12-27 | 1620 | 10.1 | 2 | 1 | 0 | classic | Los Angeles | LA traffic, solved for the group 📍 Culver City, Koreatown, S |
-| 2026-12-27 | 3467 | 10.4 | 6 | 2 | 0 | classic | Sydney | Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the  |
-| 2026-12-28 | 4479 | 7.9 | 37 | 6 | 1 | guess | Canberra | Guess before the reveal 👀 Where should these 3 friends in Ca |
-| 2026-12-29 | 1304 | 9.1 | 3 | 0 | 1 | old | ? | You asked why nobody takes the TTC, so we ran it again by tr |
-| 2026-12-29 | 1617 | 9.1 | 1 | 0 | 0 | classic | Brisbane | Ipswich, Redcliffe, Cleveland: the fair middle 📍 Halfwise fi |
-| 2026-12-29 | 2224 | 10.4 | 5 | 2 | 4 | classic | Toronto | 10 friends, one fair spot 📍 Everyone floods out along the re |
-| 2026-12-30 | 1458 | 9.1 | 9 | 0 | 0 | classic | Liverpool | Liverpool vs the Wirral: where do we meet? 📍 Halfwise picks  |
-| 2026-12-30 | 1341 | 6.6 | 2 | 2 | 0 | guess | Canberra | Guess before the reveal 👀 Where should these 4 friends in Ca |
+| 2026-12-27 | 3471 | 10.4 | 6 | 2 | 0 | classic | Sydney | Penrith, Cronulla, Manly: who drives? 📍 Western Sydney, the  |
+| 2026-12-28 | 4485 | 7.9 | 37 | 6 | 1 | guess | Canberra | Guess before the reveal 👀 Where should these 3 friends in Ca |
+| 2026-12-29 | 1307 | 9.1 | 3 | 0 | 1 | old | ? | You asked why nobody takes the TTC, so we ran it again by tr |
+| 2026-12-29 | 1619 | 9.1 | 1 | 0 | 0 | classic | Brisbane | Ipswich, Redcliffe, Cleveland: the fair middle 📍 Halfwise fi |
+| 2026-12-29 | 2231 | 10.4 | 5 | 2 | 4 | classic | Toronto | 10 friends, one fair spot 📍 Everyone floods out along the re |
+| 2026-12-30 | 1480 | 9.0 | 9 | 0 | 0 | classic | Liverpool | Liverpool vs the Wirral: where do we meet? 📍 Halfwise picks  |
+| 2026-12-30 | 1369 | 6.6 | 2 | 2 | 0 | guess | Canberra | Guess before the reveal 👀 Where should these 4 friends in Ca |
+| 2026-12-31 | 78 | 6.4 | 0 | 0 | 0 | guess | New York City | Guess before the reveal 👀 Where should these 4 friends in Ne |
+| 2026-12-31 | 1755 | 10.4 | 2 | 3 | 0 | classic | Adelaide | 4 mates. 1 brunch spot. 0 arguments. 📍 Glenelg, Unley, Prosp |
 
 ## Other posts (carousels and photos)
 - 2026-12-31 carousel: [Why "meet in the middle" usually isn't fair 📍](https://www.instagram.com/p/Dhl8XmCDBJ9/)
 - 2026-12-27 carousel: [Who drives? The argument every Aussie group chat has 🚗](https://www.instagram.com/p/DhcgH30iTjo/)
 
 ## Where the audience is
-Followers: 40
+Followers: 41
 
 **Followers, by country:** no data yet
 
@@ -133,18 +136,18 @@ Followers: 40
 **People who engaged this month, by city:** no data yet
 
 ## Website (halfwise.app)
-(GoatCounter key works; site 140208)
-Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. Last 7 days: 705 (+50% on the week before).
+(GoatCounter key check: me: HTTP 404 {"error":"not found"})
+Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2559. Last 7 days: 734 (+56% on the week before).
 
 | day | visits | reels posted that day (views) |
 |---|---|---|
-| 2026-12-31 | 0 |  |
-| 2026-12-30 | 164 | Liverpool (1458), Canberra (1341) |
-| 2026-12-29 | 113 | ? (1304), Brisbane (1617), Toronto (2224) |
-| 2026-12-28 | 176 | Canberra (4479) |
-| 2026-12-27 | 114 | Los Angeles (1620), Sydney (3467) |
-| 2026-12-26 | 117 | York Region (3087), Perth (2622) |
-| 2026-12-25 | 21 | Chicago (1803), Toronto (1583) |
+| 2026-12-31 | 29 | New York City (78), Adelaide (1755) |
+| 2026-12-30 | 164 | Liverpool (1480), Canberra (1369) |
+| 2026-12-29 | 113 | ? (1307), Brisbane (1619), Toronto (2231) |
+| 2026-12-28 | 176 | Canberra (4485) |
+| 2026-12-27 | 114 | Los Angeles (1620), Sydney (3471) |
+| 2026-12-26 | 117 | York Region (3087), Perth (2625) |
+| 2026-12-25 | 21 | Chicago (1803), Toronto (1584) |
 | 2026-12-24 | 34 | Calgary (2037), New York City (1597) |
 | 2026-12-23 | 107 | Leeds & Bradford (1468), Canberra (1655) |
 | 2026-12-22 | 59 | Toronto (1428), Washington, DC (1393) |
@@ -164,7 +167,7 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Thu Dec 31 | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| Thu Dec 31 | 4 | 0 | 0 | 0 | 25 | 29 | 14% |
 | Wed Dec 30 | 153 | 8 | 0 | 38 | 10 | 209 | 73% |
 | Tue Dec 29 | 66 | 1 | 2 | 0 | 31 | 100 | 66% |
 | Mon Dec 28 | 151 | 12 | 0 | 0 | 10 | 173 | 87% |
@@ -183,7 +186,7 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 
 | | Instagram | Google | Facebook | Halfwise links | Direct / unknown | total | Instagram share |
 |---|---|---|---|---|---|---|---|
-| Dec 28–Dec 31 (so far) | 370 | 21 | 2 | 38 | 51 | 482 | 77% |
+| Dec 28–Dec 31 (so far) | 374 | 21 | 2 | 38 | 76 | 511 | 73% |
 | Dec 21–Dec 27 | 336 | 92 | 2 | 2 | 69 | 501 | 67% |
 | Dec 14–Dec 20 | 325 | 74 | 2 | 13 | 92 | 506 | 64% |
 | Dec 7–Dec 13 | 526 | 78 | 1 | 16 | 184 | 805 | 65% |
@@ -192,9 +195,9 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 
 **Where visitors came from (last 30 days, top 10)**
 
-- l.instagram.com: 1306
-- (direct / unknown): 478
-- ig: 362
+- l.instagram.com: 1308
+- (direct / unknown): 503
+- ig: 364
 - Google: 266
 - api.halfwise.app: 69
 - instagram.com: 8
@@ -202,10 +205,10 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 
 **Countries**
 
-- Australia: 938
+- Australia: 957
 - Canada: 718
 - United States: 354
-- United Kingdom: 203
+- United Kingdom: 213
 - India: 152
 - Germany: 20
 - South Korea: 15
@@ -215,22 +218,24 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 
 **Do visitors use it?** (separate counts per source, not a funnel: each column is counted on its own, once per visitor per day per event, so a column can exceed Opened the app)
 
-*Last 7 days*: page views 109 (/ 108, /about.html 1); in-app events 613. GoatCounter's "visits" totals above count both.
+*Last 7 days*: page views 112 (/ 111, /about.html 1); in-app events 639. GoatCounter's "visits" totals above count both.
 *Last 7 days*
 
 | source | Opened the app | Stayed 10 s | Stayed 30 s | Ran a search | Added people / used location | Looked at a place | Picked / sent / booked | Group plans |
 |---|---|---|---|---|---|---|---|---|
-| Instagram | 86 | 52 | 42 | 61 | 62 | 1 | 3 | 5 |
+| Instagram | 88 | 53 | 42 | 61 | 62 | 1 | 3 | 5 |
 | Google | 8 | 4 | 4 | 9 | 9 | 0 | 0 | 0 |
 | Facebook | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Halfwise links | 7 | 7 | 7 | 6 | 4 | 0 | 0 | 4 |
-| Direct / unknown | 5 | 7 | 7 | 9 | 7 | 0 | 0 | 0 |
+| Direct / unknown | 6 | 9 | 9 | 11 | 9 | 2 | 0 | 0 |
 
-*Today (UTC)*: page views 0 (); in-app events 0. GoatCounter's "visits" totals above count both.
+*Today (UTC)*: page views 3 (/ 3); in-app events 26. GoatCounter's "visits" totals above count both.
 *Today (UTC)*
 
 | source | Opened the app | Stayed 10 s | Stayed 30 s | Ran a search | Added people / used location | Looked at a place | Picked / sent / booked | Group plans |
 |---|---|---|---|---|---|---|---|---|
+| Instagram | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Direct / unknown | 1 | 2 | 2 | 2 | 2 | 2 | 0 | 0 |
 
 
 **Booking clicks** (taps on the Book buttons; each partner reports actual bookings and earnings itself)
@@ -239,17 +244,17 @@ Visits plus in-app events (GoatCounter counts both) in the last 30 days: 2530. L
 |---|---|---|
 | (no taps yet) | 0 | 0 |
 | total | 0 | 0 |
-| searches run (for scale) | 85 | 340 |
+| searches run (for scale) | 87 | 342 |
 
 **Top pages**
 
-- /: 509
-- add-person: 291
-- find-spot-drive: 239
-- tour-done: 146
-- tour-skip: 139
-- group-size-2: 119
+- /: 512
+- add-person: 293
+- find-spot-drive: 240
+- tour-done: 147
+- tour-skip: 140
+- group-size-2: 121
 - install-shown-ios-auto: 107
-- tab-results: 103
+- tab-results: 105
+- find-spot-transit: 89
 - group-size-3: 88
-- find-spot-transit: 88
