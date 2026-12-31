@@ -898,6 +898,23 @@
       "ig_id": "18114937016318447",
       "music": "music-3-chillhop.mp3",
       "voice": true
+    },
+    {
+      "id": "australia-adelaide-4-mates-1-brunch-spot-0-arguments",
+      "category": "australia",
+      "date": "2026-12-31",
+      "at": "2026-12-31T09:18:24Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18121357670463245",
+      "music": "music-1-lofi-house.mp3",
+      "voice": false
     }
   ]
 }
