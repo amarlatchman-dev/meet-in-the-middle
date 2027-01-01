@@ -949,6 +949,23 @@
       "ig_id": "18440903965157346",
       "music": "music-3-chillhop.mp3",
       "voice": true
+    },
+    {
+      "id": "northamerica-plateau-laval-longueuil-o-se-rejoindre",
+      "category": "northamerica",
+      "date": "2027-01-01",
+      "at": "2027-01-01T19:12:57Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 1,
+      "ig_id": "18001790799027114",
+      "music": "music-1-lofi-house.mp3",
+      "voice": false
     }
   ]
 }
