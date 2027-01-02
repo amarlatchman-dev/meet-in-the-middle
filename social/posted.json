@@ -983,6 +983,23 @@
       "ig_id": "17882987514636375",
       "music": "music-2-pop-build.mp3",
       "voice": false
+    },
+    {
+      "id": "st-catharines-to-niagara-falls-meet-halfway",
+      "category": "ontario",
+      "date": "2027-01-02",
+      "at": "2027-01-02T20:16:59Z",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "instagram_story",
+        "facebook_story"
+      ],
+      "format": "classic",
+      "slot": 0,
+      "ig_id": "17982591174173057",
+      "music": "music-3-chillhop.mp3",
+      "voice": true
     }
   ]
 }
